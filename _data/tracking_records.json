@@ -6,8 +6,10 @@
       "date": "2026-11-30",
       "meal": "脆皮鸡翅（带酱料）",
       "portion": "8个",
-      "kcal": null,
-      "note": "额外加餐，未替代计划内正餐；热量待补充。"
+      "kcal": 1100,
+      "note": "额外加餐，未替代计划内正餐。含酱估计约1100 kcal（约800–1300 kcal）；按8块常见翅中／翅根、脆皮裹粉估计，大小、裹粉和酱量未知。",
+      "estimateSource": "Comparable only, not the actual brand: Pizza Pizza Crispy Breaded Wings 650 kcal per 5 pieces, scaled to 8 (1040 kcal), plus sauce, rounded to 1100 kcal. Range is an approximate planning allowance, not a measured confidence interval.",
+      "sourceUrl": "https://www.pizzapizza.ca/about-us/nutrition/chicken-wings-bites/"
     }
   ],
   "currentBody": {},
