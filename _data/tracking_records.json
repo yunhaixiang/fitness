@@ -1,6 +1,15 @@
 {
   "body": [],
-  "cheatMeals": [],
+  "cheatMeals": [
+    {
+      "id": "cheat-2026-11-30-crispy-wings",
+      "date": "2026-11-30",
+      "meal": "脆皮鸡翅（带酱料）",
+      "portion": "8个",
+      "kcal": null,
+      "note": "额外加餐，未替代计划内正餐；热量待补充。"
+    }
+  ],
   "currentBody": {},
   "steps": []
 }
