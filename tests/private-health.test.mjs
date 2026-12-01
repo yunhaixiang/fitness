@@ -19,6 +19,7 @@ function database() {
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0003_private_profile.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0004_energy_profile.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0005_private_sleep_plan.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../cloudflare/migrations/0007_exercise_skips.sql', import.meta.url), 'utf8'));
   return {sql, async batch(statements) {
     sql.exec('BEGIN');
     try { const results = []; for (const statement of statements) results.push(await statement.run()); sql.exec('COMMIT'); return results; }
@@ -269,4 +270,22 @@ test('private sleep page injects its D1 plan after authentication and disables c
     assert.equal(response.headers.get('Cache-Control'),'private, no-store');
     assert.deepEqual(injected,plan);
   } finally {globalThis.HTMLRewriter = previous;}
+});
+
+
+test('whole-session skip records distinguish strength and cardio and remain private', async () => {
+  const e=env(),date=new Date().toISOString().slice(0,10);
+  const insert=e.DB.sql.prepare('INSERT INTO exercise_skips(date,kind,note,updated_at) VALUES (?,?,?,?) ON CONFLICT(date,kind) DO UPDATE SET note=excluded.note,updated_at=excluded.updated_at');
+  for(const kind of ['strength','strength','cardio'])insert.run(date,kind,'',new Date().toISOString());
+  const records=await readRecords(e.DB);assert.equal(records.exerciseSkips.length,2);
+  assert.deepEqual(new Set(records.exerciseSkips.map(r=>r.kind)),new Set(['strength','cardio']));
+  assert.ok(records.exerciseSkips.every(r=>r.status==='skipped'));
+  assert.throws(()=>insert.run(date,'unknown','',date));
+  assert.throws(()=>insert.run('2026-02-30','strength','',date));
+  assert.equal((await viewer.fetch(new Request('https://viewer.example/api/records'),e,{})).status,403);
+  const r=await viewer.fetch(new Request('https://viewer.example/api/records'),e,ctx(owner));
+  assert.equal(r.status,200);assert.equal(r.headers.get('Cache-Control'),'private, no-store');
+  assert.equal((await r.json()).exerciseSkips.length,2);
+  const published=JSON.parse(readFileSync('_data/tracking_records.json','utf8'));
+  assert.ok(!published.exerciseSkips?.length);
 });

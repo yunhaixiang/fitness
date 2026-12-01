@@ -66,6 +66,7 @@
       ['date', '日期'], ['weight', '体重 kg'], ['bf', '体脂率 %'], ['fatFreeMass', '去脂体重 kg'], ['fatMass', '脂肪重量 kg'], ['ffmi', 'FFMI kg/m²']
     ], chart: [['weight', '体重 kg'], ['bf', '体脂率 %'], ['fatFreeMass', '去脂体重 kg'], ['fatMass', '脂肪重量 kg'], ['ffmi', 'FFMI kg/m²']] },
     steps: { name: '步数', fields: [['date', '日期'], ['steps', '步数']], chart: [['steps', '步数']] },
+    exerciseSkips: { name: '运动跳过', fields: [['date', '日期'], ['kind', '运动类型'], ['status', '状态'], ['note', '备注']] },
     cheatMeals: { name: '放纵餐', fields: [
       ['date', '日期'], ['meal', '放纵餐'], ['portion', '份量'], ['kcal', '热量 kcal'], ['note', '备注']
     ] }
@@ -149,7 +150,10 @@
       for (const [key, label] of types[name].fields.slice(1)) {
         if (row[key] === '' || row[key] == null) continue;
         const term = document.createElement('dt'); term.textContent = label;
-        const value = document.createElement('dd'); value.textContent = ['fatFreeMass','fatMass','ffmi'].includes(key) ? Number(row[key]).toFixed(2) : row[key];
+        const value = document.createElement('dd');
+        const en=window.fitnessI18n?.language==='en';
+        const skipText={strength:en?'Strength Training':'力量训练',cardio:en?'Cardio':'有氧',skipped:en?'Skipped':'跳过'};
+        value.textContent = name==='exerciseSkips' && ['kind','status'].includes(key) ? skipText[row[key]] || row[key] : ['fatFreeMass','fatMass','ffmi'].includes(key) ? Number(row[key]).toFixed(2) : row[key];
         fields.append(term, value);
       }
       card.append(fields); return card;
@@ -262,5 +266,7 @@
   document.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => show(button.dataset.tab)));
   document.querySelectorAll('.chart-wrap').forEach((host) => host.previousElementSibling.addEventListener('change', () => { renderChart(host.dataset.chart); window.fitnessI18n?.apply(host); }));
   document.querySelector('#export-json').addEventListener('click', () => download(`fitness-backup-${today()}.json`, JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), records: storedRecords() }, null, 2), 'application/json'));
+  const hashTabs={'exercise-skips':'exerciseSkips','cheat-meals':'cheatMeals','steps':'steps','body':'body'};
+  if(hashTabs[location.hash.slice(1)])active=hashTabs[location.hash.slice(1)];
   show(active); renderAll();
 })();
