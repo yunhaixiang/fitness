@@ -9,7 +9,22 @@
       "kcal": 1100,
       "note": "额外加餐，未替代计划内正餐。含酱估计约1100 kcal（约800–1300 kcal）；按8块常见翅中／翅根、脆皮裹粉估计，大小、裹粉和酱量未知。",
       "estimateSource": "Comparable only, not the actual brand: Pizza Pizza Crispy Breaded Wings 650 kcal per 5 pieces, scaled to 8 (1040 kcal), plus sauce, rounded to 1100 kcal. Range is an approximate planning allowance, not a measured confidence interval.",
-      "sourceUrl": "https://www.pizzapizza.ca/about-us/nutrition/chicken-wings-bites/"
+      "sourceUrl": "https://www.pizzapizza.ca/about-us/nutrition/chicken-wings-bites/",
+      "mode": "extra",
+      "nutrition": {
+        "protein": 64,
+        "carbs": 45,
+        "fat": 75,
+        "saturatedFat": 18,
+        "fibre": 3,
+        "sugar": 12,
+        "addedSugar": 10,
+        "cholesterol": 265,
+        "sodium": 2300
+      },
+      "nutritionEstimated": true,
+      "nutritionEstimateNote": "Estimated whole meal, not measured: scale comparable crispy breaded wings (5 pieces: P40/C21/F47/SFA11/fibre2/sugar1 g, cholesterol165/sodium1260 mg) to 8 pieces; allow a modest sweet sauce portion and round. Retain the earlier 1100 kcal estimate; label rounding means 4/4/9 need not match exactly. Micronutrients absent from this comparable label remain unknown; not zero.",
+      "mealEn": "8 crispy wings with sauce"
     }
   ],
   "currentBody": {},

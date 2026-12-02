@@ -203,7 +203,7 @@
   const treats = document.querySelector('[data-diet-view="treats"]');
   if (treats) {
     const section = document.querySelector('.diet-cheat-section');
-    const weeklyDeficit = window.fitnessEnergyBudget?.weeklyDeficit ?? NaN;
+    const weeklyDeficit = window.fitnessPlannedEnergyBudget?.weeklyDeficit ?? NaN;
     const fmt = new Intl.NumberFormat(en ? 'en-CA' : 'zh-CN', { maximumFractionDigits: 0 });
     const nutrientFmt = new Intl.NumberFormat(en ? 'en-CA' : 'zh-CN', { maximumFractionDigits: 1 });
     const range = (low, high, suffix = '') => !Number.isFinite(low) || !Number.isFinite(high) ? '—' : `${fmt.format(low)}${high !== low ? `–${fmt.format(high)}` : ''}${suffix}`;

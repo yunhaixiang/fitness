@@ -894,3 +894,17 @@ html[lang="en"] .nutrient-tier-line{grid-template-columns:72px minmax(0,1fr)}
 .training-record-result.is-done{color:var(--text);font-weight:600}
 .training-record-set-weight{font-size:12px;color:var(--accent)}
 .training-history-record{border-top:1px solid var(--line);padding:12px 0}
+
+.energy-accounting{margin:16px 0 20px}
+.accounting-switch{display:flex;gap:6px;flex-wrap:wrap}
+.accounting-switch a{padding:7px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--muted)}
+.accounting-switch a[aria-current]{background:var(--accent);color:var(--bg);font-weight:700}
+.accounting-switch a[aria-disabled]{opacity:.45;cursor:default}
+.accounting-period{font-weight:600;margin:10px 0 4px!important}
+.accounting-note,.accounting-details{font-size:13px;color:var(--muted)}
+.accounting-note{margin:4px 0 10px!important}
+.accounting-details summary{cursor:pointer;color:var(--text)}
+.accounting-details dl{max-width:520px}.accounting-details dl>div{display:flex;gap:16px;justify-content:space-between;padding:4px 0}
+.accounting-details dd{margin:0;white-space:nowrap}
+.accounting-meal{border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
+.accounting-meal p{margin:5px 0!important}

@@ -399,7 +399,9 @@
     mount(tables[0], chart);
 
     const intakeHost = document.querySelector('[data-intake-chart]');
-    if (intakeHost) {
+    if (intakeHost && ['energy','protein','carbs','fat'].some(key => tables[1].querySelector(`[data-nutrient="${key}"]`)?.dataset.estimateIncomplete === 'true')) {
+      intakeHost.textContent = tr('营养估计不完整，暂不显示摄入比例。', 'Nutrition estimates are incomplete; intake proportions are unavailable.');
+    } else if (intakeHost) {
       // Normalize arc geometry only. Percentage labels use total food calories,
       // exactly like the merged nutrient cards; fibre/rounding can change the sum.
       const macros = [

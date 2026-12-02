@@ -29,6 +29,7 @@
     if (page === 'overview') plan = catalog.plans.find(p => p.id === catalog.default) || catalog.plans[0];
     const url = new URL(base + plan.pages[page], location.origin);
     if (plan.id !== catalog.default) url.searchParams.set('plan', plan.id);
+    if (new URL(location.href).searchParams.get('accounting') === 'plan') url.searchParams.set('accounting', 'plan');
     return url;
   };
   try { localStorage.removeItem(storageKey); } catch (_) { /* ignore legacy view preferences */ }

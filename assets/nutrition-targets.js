@@ -101,12 +101,12 @@
       const proxy = own.proxy, policy = proxy ? policies[proxy] : own;
       const current = data[key];
       const compared = data[proxy || key];
-      const state = classify(policy, compared?.values);
+      const state = row.dataset.estimateIncomplete === 'true' ? null : classify(policy, compared?.values);
       const card = el('article', 'visual-card visual-nutrient-card nutrient-tier-card');
       card.dataset.nutrient = key;
       if (state) card.dataset.tier = state;
       const head = el('div', 'nutrient-card-heading');
-      head.append(el('h3', '', val(row, 0)), el('span', `nutrient-tier-badge tier-${state || 'pending'}`, state ? (proxy ? (key === 'sugar' ? tr('参考添加糖：', 'Added sugar: ') : tr('参考饱和脂肪：', 'Saturated fat: ')) : '') + names[state] : tr('待同步', 'Awaiting data')));
+      head.append(el('h3', '', val(row, 0)), el('span', `nutrient-tier-badge tier-${state || 'pending'}`, state ? (proxy ? (key === 'sugar' ? tr('参考添加糖：', 'Added sugar: ') : tr('参考饱和脂肪：', 'Saturated fat: ')) : '') + names[state] : row.dataset.estimateIncomplete === 'true' ? tr('估计不完整', 'Incomplete estimate') : tr('待同步', 'Awaiting data')));
       card.append(head, el('strong', 'visual-metric-large', val(row, 1)));
       if (current && own.factor) {
         const [low, high] = current.values.map(v => fmt(v * own.factor / kcal * 100));
@@ -116,7 +116,7 @@
       if (proxy) bottom.append(el('p', 'nutrient-rule-note', key === 'sugar'
         ? tr('总糖不设独立上限；以下评价仅针对添加糖，不代表总糖达标。', 'No separate total-sugar limit. The rating below is for added sugar only.')
         : tr('以下仅评价饱和脂肪；胆固醇需结合血脂，不能据此判断达标。', 'The rating below is for saturated fat only; cholesterol needs blood-lipid context.')));
-      if (policy?.best && compared) {
+      if (policy?.best && compared && row.dataset.estimateIncomplete !== 'true') {
         if (proxy) bottom.append(el('strong', 'nutrient-proxy-value', tr('关联指标：', 'Linked metric: ') + (key === 'sugar' ? tr('添加糖 ', 'Added sugar ') : tr('饱和脂肪 ', 'Saturated fat ')) + compared.values.map(fmt).filter((v, i, a) => i === 0 || v !== a[0]).join('–') + ' ' + compared.unit));
         const track = el('div', 'visual-nutrient-track nutrient-tier-track');
         track.setAttribute('aria-hidden', 'true');
@@ -168,7 +168,9 @@
         const pendingTrack = el('div', 'visual-nutrient-track nutrient-tier-track is-pending');
         pendingTrack.setAttribute('aria-hidden', 'true');
         bottom.append(pendingTrack);
-        bottom.append(el('span', 'nutrient-rule-note', policy?.pending === 'profile'
+        bottom.append(el('span', 'nutrient-rule-note', row.dataset.estimateIncomplete === 'true'
+          ? tr('放纵餐该项尚无法可靠估计；计划值：', 'This extra meal nutrient cannot be reliably estimated. Plan: ') + row.dataset.planValue
+          : policy?.pending === 'profile'
           ? tr('等待私人资料中的年龄和性别。', 'Awaiting age and sex from your private profile.')
           : policy?.pending === 'energy' ? tr('等待体重、个人资料和步数计算消耗。', 'Awaiting weight, profile and steps to estimate expenditure.')
           : tr('等待最新有效体重；不会使用历史固定值代替。', 'Awaiting a valid latest weight; no fixed historical value is substituted.')));

@@ -4,21 +4,22 @@
   function resolve(catalog) {
     return catalog.plans.find((p) => p.id === catalog.default) || catalog.plans[0];
   }
-  function energy(baseline, plan, sessions, walking, metabolism = {}) {
+  function energy(baseline, plan, sessions, walking, metabolism = {}, adjustment = {}) {
     const valid = value => Number.isFinite(value) && value >= 0;
     const ratio = metabolism.exerciseWeightRatio;
-    const weeklyCardio = valid(ratio) && ratio > 0 ? plan.netKcal * sessions * ratio : null;
-    const weeklyStrength = valid(ratio) && ratio > 0 && valid(baseline.reference_strength_weekly) ? baseline.reference_strength_weekly * ratio : null;
+    const weeklyCardio = valid(ratio) && ratio > 0 ? plan.netKcal * Math.max(0, sessions - (adjustment.cardioSkips || 0)) * ratio : null;
+    const weeklyStrength = valid(ratio) && ratio > 0 && valid(baseline.reference_strength_weekly) ? baseline.reference_strength_weekly * ratio * Math.max(0, 1 - (adjustment.strengthSkips || 0) / (adjustment.strengthSessions || 4)) : null;
     const weeklyResting = valid(metabolism.dailyResting) && metabolism.dailyResting > 0 ? metabolism.dailyResting * 7 : null;
     const weeklyActivity = valid(metabolism.dailyActivity) ? metabolism.dailyActivity * 7 : null;
     const parts = [weeklyResting, weeklyActivity, weeklyStrength, weeklyCardio, walking?.weeklyKcal];
     const weeklyBurn = parts.every(valid) ? parts.reduce((sum, value) => sum + value, 0) : null;
-    const weeklyDeficit = weeklyBurn !== null && valid(baseline.intake_daily) ? weeklyBurn - baseline.intake_daily * 7 : null;
-    return {weeklyResting, weeklyActivity, weeklyStrength, weeklyCardio, weeklyBurn, weeklyDeficit,
+    const dailyIntake = valid(baseline.intake_daily) && adjustment.energyKnown !== false ? baseline.intake_daily + (adjustment.extraKcal || 0) / 7 : null;
+    const weeklyDeficit = weeklyBurn !== null && dailyIntake !== null ? weeklyBurn - dailyIntake * 7 : null;
+    return {dailyIntake, weeklyResting, weeklyActivity, weeklyStrength, weeklyCardio, weeklyBurn, weeklyDeficit,
       dailyBurn: weeklyBurn === null ? null : weeklyBurn / 7,
       dailyDeficit: weeklyDeficit === null ? null : weeklyDeficit / 7,
       fatEquivalent: weeklyDeficit === null ? null : weeklyDeficit / 7700,
-      intakeShare: weeklyBurn > 0 && valid(baseline.intake_daily) ? baseline.intake_daily / (weeklyBurn / 7) * 100 : null};
+      intakeShare: weeklyBurn > 0 && dailyIntake !== null ? dailyIntake / (weeklyBurn / 7) * 100 : null};
   }
   // Internal deficits stay positive; display net intake minus expenditure.
   function balance(deficit, digits = 0) {
@@ -60,7 +61,13 @@
   if (budgetNode) {
     const baseline = JSON.parse(budgetNode.textContent);
     const walking = JSON.parse(document.getElementById('walking-energy')?.textContent || '{}');
-    const budget = energy(baseline, plan, catalog.sessionsPerWeek, walking, metabolism);
+    const planned = energy(baseline, plan, catalog.sessionsPerWeek, walking, metabolism);
+    window.fitnessPlannedEnergyBudget = planned;
+    const accounting = window.fitnessAccounting;
+    const budget = accounting?.actual ? energy(baseline, plan, catalog.sessionsPerWeek, walking, metabolism, accounting.adjustment) : planned;
+    accounting?.render(budget, planned);
+    const intake = document.querySelector('.nutrition-key-intake strong');
+    if (intake) intake.dataset.energy = 'dailyIntake';
     window.fitnessEnergyBudget = budget;
     const walkingRow = document.querySelector('[data-energy-row="walking"]');
     const walkingLabel = walking.days ? tr(`步行（日均 ${format(walking.averageSteps)} 步；近7天已同步 ${walking.days}/7 天）`, `Walking (${format(walking.averageSteps)} Steps/Day; ${walking.days}/7 Days Synced)`) : tr('步行（等待完整日步数）', 'Walking (Awaiting Full-Day Steps)');

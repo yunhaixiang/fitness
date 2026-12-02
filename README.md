@@ -82,6 +82,19 @@ Cloudflare D1 与受 Access 保护的网站入口的部署及手机配置见 [Hu
 
 上次表现与历史记录使用统一摘要：日期、单一配重（双哑铃标每只）、三列第1／2／3组次数或未完成／跳过。历史不同配重仍逐组显示。进度比较明确指三组总次数变化。
 
-统计页“运动跳过”（`/tracker/#exercise-skips`）与放纵餐一样只读、通过对话维护，按周展示近8周的整次力量／有氧跳过。数据只存在D1 `exercise_skips`，(date,kind)唯一，同一天两类可分别记录，未记录不代表已完成或跳过。先应用0007迁移再部署。私人 `/api/records` 与页面注入提供 `exerciseSkips`，公开代码不包含实际记录。力量逐组跳过与整次跳过是不同粒度，不合并重复计数；整次力量跳过时同时将当天计划组标记skip。如补练，应通过对话撤销整次跳过并更新实际组。此版不改变固定计划和能量计算公式，后续实际赤字应按date+kind扣一次，不能再叠加逐组扣除。
+统计页“运动跳过”（`/tracker/#exercise-skips`）与放纵餐一样只读、通过对话维护，按周展示近8周的整次力量／有氧跳过。数据只存在D1 `exercise_skips`，(date,kind)唯一，同一天两类可分别记录，未记录不代表已完成或跳过。先应用0007迁移再部署。私人 `/api/records` 与页面注入提供 `exerciseSkips`，公开代码不包含实际记录。力量逐组跳过与整次跳过是不同粒度，不合并重复计数；整次力量跳过时同时将当天计划组标记skip。如补练，应通过对话撤销整次跳过并更新实际组。实际估算按date+kind扣一次，不再叠加逐组扣除。
 
 纯自重动作不显示配重输入，只记录次数与完成／跳过；训练记录中的weight=0表示无外部配重，不是体重。自重和自重＋哑铃动作的计划统计负重仍由最新私人Hume体重计算，缺测沿用最新有效记录。
+
+
+### Planned and estimated actual accounting
+
+`assets/energy-accounting.js` uses the latest seven **completed America/Toronto calendar dates**, the same window as walking. Today enters the totals tomorrow. The current meal plan is the baseline for all seven dates; there are no historical meal-plan snapshots. Missing food/workout records mean assumed plan adherence, not verified completion. Metabolism uses the latest private profile/weight, and missing step dates use the existing available-day average. This is a record-adjusted estimate, not measured expenditure or a full diary.
+
+Overview and nutrition default to Estimated actual when private records have loaded. `?accounting=plan` shows the untouched plan; unrelated meal plans are plan-only previews. Switching changes displayed daily/weekly balance, food energy, nutrient cards/tiers/shares and both breakdown charts together. Recipes/meal tables remain planned. Public pages cannot claim actual completeness without the injected `exerciseSkips` array.
+
+Cheat meals in `_data/tracking_records.json` require `mode: extra|replacement`, kcal for the entire food consumed, and a `nutrition` object keyed like the nutrient rows (g except sodium/cholesterol/calcium/potassium/iron in mg, vitamins/iodine in µg). For a replacement, `replacedNutrition` must specify the omitted planned meal, including `energy`; subtract it before adding the consumed food. Missing values are unknown, never zero. Explicit zero is supported. Source, approximation and uncertainty belong in the record. Unknown energy makes actual intake/deficit unavailable; unknown nutrients receive no rating or proportion. Exception rows are deduplicated by ID, while different meals on the same date add independently.
+
+Whole-session skips are deduplicated by date and kind and only count on scheduled weekdays from `_data/energy_accounting.json`. Strength subtracts the weekly budget divided by scheduled strength sessions (a per-session average, not a measured session); cardio subtracts current plan net kcal. Both scale with current/private reference weight. Skip deductions are capped at planned expenditure. Per-set logs are not subtracted again. Maintain weekday configuration if the weekly schedule changes.
+
+The Nov 30 unbranded crispy wings retain the earlier 1100 kcal estimate (rough range 800–1300), with rounded macro/sodium/cholesterol estimates based on comparable Pizza Pizza crispy wings scaled to eight pieces plus modest sweet sauce. These are not the actual product's label. Unreliable micronutrients remain unknown.
