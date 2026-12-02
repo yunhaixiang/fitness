@@ -90,7 +90,7 @@
     const option=(parent,value,text=String(value))=>{const o=el('option','',text);o.value=String(value);parent.append(o);};
     if(dumbbell){for(let value=0;value<=150;value+=5)option(w,value);const more=el('optgroup');more.label=tr('更高重量','Higher weights');for(let value=155;value<=2000;value+=5)option(more,value);w.append(more);}
     else{w.type='number';w.min=0;w.max=2000;w.step=.5;w.disabled=x.kind==='bodyweight';}
-    const weightLabel=el('label','training-exercise-weight',units(x));weightLabel.append(w);set.append(weightLabel);
+    if(x.kind!=='bodyweight'){const weightLabel=el('label','training-exercise-weight',units(x));weightLabel.append(w);set.append(weightLabel);}
     const legacy=el('small','training-hint');legacy.hidden=true;set.append(legacy);
     const grid=el('div','training-set-grid');for(const title of [tr('组','Set'),tr('次数','Reps'),tr('完成','Done'),tr('跳过','Skip')])grid.append(el('span','training-set-heading',title));
     const inputs=[];
