@@ -21,7 +21,7 @@ for(const [plan,nodes] of [['current',current],['historical',historical]]) {
   let done=complete(nodes,[],'egg-water-start');
   let view=derive(nodes,done);
   assert.ok(view.available.some(n=>n.id==='egg-water'));
-  assert.ok(view.available.some(n=>n.id==='prep-rice'));
+  assert.ok(view.available.some(n=>n.id===(nodes.some(x=>x.id==='prep-rice')?'prep-rice':'rice-start')));
   assert.ok(!view.available.some(n=>n.id===loading));
   assert.notEqual(view.recommended,'egg-water');
   done=complete(nodes,done,'egg-water');
@@ -32,7 +32,7 @@ for(const [plan,nodes] of [['current',current],['historical',historical]]) {
   assert.ok(derive(nodes,done).available.some(n=>n.id==='peel-eggs'));
  });
  test(`${plan}: starting the rice cooker leaves prep available without marking rice cooked`,()=>{
-  let done=complete(nodes,[],'prep-rice');done=complete(nodes,done,'rice-start');
+  let done=nodes.some(n=>n.id==='prep-rice')?complete(nodes,[],'prep-rice'):[];done=complete(nodes,done,'rice-start');
   const view=derive(nodes,done);
   assert.ok(!view.done.includes('rice'));
   assert.ok(view.available.some(n=>n.id==='rice'));
@@ -180,4 +180,25 @@ test('shared fish batch removes plain fish before resuming breaded fish',()=>{
  const undone=toggle(current,done,'first','fish',false);
  assert.ok(!undone.includes('breaded-fish-start'));
  assert.ok(!undone.includes('breaded-fish'));
+});
+
+
+test('Plan 2 launches background appliances before ingredient prep, without confirming readiness',()=>{
+ const nodes=historical;
+ let done=[];
+ const starts=[];
+ for(let i=0;i<4;i++){
+  const view=derive(nodes,done);const n=nodes.find(n=>n.id===view.recommended);
+  assert.equal(n.backgroundStart,true);
+  starts.push(n.id);done=complete(nodes,done,n.id);
+ }
+ assert.deepEqual(new Set(starts),new Set(['rice-start','oven-heat-start','egg-water-start','pasta-water-start']));
+ assert.ok(!done.includes('egg-water'));assert.ok(!done.includes('rice'));
+ assert.ok(!nodes.some(n=>n.id==='prep-rice'));
+ // Merged completion means cooker started, never just rice prepared.
+ assert.ok(!derive(nodes,['prep-rice']).done.includes('rice-start'));
+ assert.ok(derive(nodes,['prep-rice','rice-start','rice']).done.includes('rice'));
+ // Actual boiling is user-confirmed; load promptly even if other starts remain.
+ const ready=derive(nodes,['egg-water-start','egg-water']);
+ assert.equal(ready.recommended,'eggs-start');
 });

@@ -13,16 +13,8 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <h2 id="rice" data-en="Rice Cooker">电饭煲</h2>
 <ol>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🍚 干米120 g（约160 mL；首次称重核对刻度）淘洗沥干。</li><li>加💧 水约160 mL，放入电饭煲。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Rinse and drain 120 g (about 160 mL; calibrate the cup by weighing once) 🍚 dry rice.</li><li>Add about 160 mL 💧 water to the rice cooker.</li></ol>
-</li>
-<li class="cooking-task-source">
-<ol lang="zh-CN" class="cooking-source-zh">
-<li>启动White Rice白米模式，完成启动后勾选。</li>
-</ol>
-<ol lang="en" class="cooking-source-en" hidden>
-<li>Start White Rice mode and check this step once the cooker is running.</li>
-</ol>
+<ol class="cooking-source-zh" lang="zh"><li>🍚 干米120 g（约160 mL；首次称重核对刻度）淘洗沥干。</li><li>加💧 水约160 mL，放入电饭煲。</li><li>启动White Rice白米模式，完成启动后勾选。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Rinse and drain 120 g (about 160 mL; calibrate the cup by weighing once) 🍚 dry rice.</li><li>Add about 160 mL 💧 water to the rice cooker.</li><li>Start White Rice mode and check this step once the cooker is running.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol lang="zh-CN" class="cooking-source-zh">

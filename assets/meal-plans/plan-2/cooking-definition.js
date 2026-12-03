@@ -16,7 +16,8 @@
       "before": [],
       "link": "#cook-oven-heat-start",
       "minutes": 1,
-      "instant": true
+      "instant": true,
+      "backgroundStart": true
     },
     {
       "id": "prep-potato",
@@ -245,39 +246,22 @@
       "resource": "microwave"
     },
     {
-      "id": "prep-rice",
-      "label": [
-        "备白米",
-        "Prepare Rice"
-      ],
-      "note": [
-        "",
-        ""
-      ],
-      "group": "prep",
-      "before": [],
-      "link": "#cook-prep-rice",
-      "minutes": 3,
-      "displayGroup": "rice"
-    },
-    {
       "id": "rice-start",
       "label": [
-        "启动煮饭",
-        "Start Rice Cooker"
+        "淘米、加水并启动电饭煲",
+        "Rinse Rice, Add Water and Start Cooker"
       ],
       "note": [
-        "放好并启动后勾选",
-        "Check after loading and starting"
+        "启动白米模式后勾选",
+        "Check after starting White Rice mode"
       ],
       "group": "rice",
-      "before": [
-        "prep-rice"
-      ],
+      "before": [],
       "link": "#cook-rice-start",
-      "minutes": 1,
+      "minutes": 4,
       "instant": true,
-      "durationHint": 50
+      "durationHint": 50,
+      "backgroundStart": true
     },
     {
       "id": "rice",
@@ -314,7 +298,8 @@
       "link": "#cook-egg-water-start",
       "resource": "pot-1",
       "minutes": 1,
-      "instant": true
+      "instant": true,
+      "backgroundStart": true
     },
     {
       "id": "egg-water",
@@ -353,7 +338,8 @@
       "link": "#cook-pasta-water-start",
       "resource": "pot-2",
       "minutes": 1,
-      "instant": true
+      "instant": true,
+      "backgroundStart": true
     },
     {
       "id": "pasta-water",
@@ -827,7 +813,6 @@
       "rice",
       "rice",
       [
-        "prep-rice",
         "rice-start",
         "rice"
       ]

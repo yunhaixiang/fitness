@@ -36,10 +36,11 @@
       const score = (complete(id) ? 0 : (n.manual ? 5 : n.minutes || 0)) + Math.max(0, ...next.get(id).map(x => length(x.id)));
       memo.set(id, score); return score;
     };
-    // Use already-heated appliances promptly; otherwise prioritize the longest remaining chain.
+    // Use ready heat promptly, then launch short hands-on/background cooking steps
+    // before lengthy preparation. Confirmations still require the user to observe readiness.
     const urgent = n => ['fish-start', 'salmon-start', 'haddock-start'].includes(n.id) && done.has('air-heat') ? 2
       : ['eggs-pasta-start', 'eggs-start', 'pasta-start', 'dumplings-start', 'noodles-start'].includes(n.id) ? 1 : 0;
-    available.sort((a,b) => Number(!!a.confirmation) - Number(!!b.confirmation) || urgent(b) - urgent(a) || length(b.id) - length(a.id));
+    available.sort((a,b) => Number(!!a.confirmation) - Number(!!b.confirmation) || urgent(b) - urgent(a) || Number(!!b.backgroundStart) - Number(!!a.backgroundStart) || length(b.id) - length(a.id));
     return { done: [...done], active, available, recommended: available[0]?.id || null, ready: true, total: active.length };
   }
   function toggle(nodes, saved, half, id, checked) {
@@ -177,7 +178,7 @@
     if (view.recommended) {
       suggestion.append(create('strong', '', t('推荐下一步', 'Recommended Next')), action(view.available[0], true));
       const next = view.available[0];
-      const reason = ['fish-start','salmon-start','haddock-start','eggs-pasta-start','eggs-start','pasta-start','dumplings-start','noodles-start'].includes(next.id) ? t('加热已就绪，优先接着烹调。', 'The appliance is ready; continue cooking promptly.') : t('优先启动耗时较长的后续流程。', 'Start the longer remaining chain first.');
+      const reason = ['fish-start','salmon-start','haddock-start','eggs-pasta-start','eggs-start','pasta-start','dumplings-start','noodles-start'].includes(next.id) ? t('加热已就绪，优先接着烹调。', 'The appliance is ready; continue cooking promptly.') : next.backgroundStart ? t('先启动加热，等待期间可备料或做其他任务。', 'Start heating first; prepare ingredients or do other tasks while waiting.') : t('优先启动耗时较长的后续流程。', 'Start the longer remaining chain first.');
       suggestion.append(create('span', 'cooking-progress-reason', next.confirmation ? (next.waitKind === 'boil' ? t('水持续沸腾后再确认。', 'Confirm once the water is boiling steadily.') : next.waitKind === 'food' ? t('按步骤检查熟度或时间，再确认；等待期间可做其他任务。', 'Check doneness or the stated time before confirming; other tasks can be done while waiting.') : t('达到预热温度后再确认。', 'Confirm once the target temperature is reached.')) : reason));
       const others = view.available.slice(1);
       if (others.length) { readyList.append(create('strong', '', t('现在也可以做', 'Also Ready'))); const list = create('div', 'cooking-flow-chip-list'); others.forEach(n => list.append(action(n, false))); readyList.append(list); }
