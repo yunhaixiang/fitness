@@ -26,6 +26,13 @@ export async function readTraining(db, date) {
   const history = await db.prepare(`SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY exercise ORDER BY date DESC) AS rank FROM training_entries WHERE date < ?) WHERE rank <= 8 ORDER BY date DESC`).bind(date).all();
   return {entries:entries.results.map(unpack),history:history.results.map(unpack)};
 }
+export async function readTrainingProgress(db, now = new Date()) {
+  const through = todayToronto(now), start = new Date(through+'T12:00:00Z');
+  start.setUTCDate(start.getUTCDate()-55);
+  const from = start.toISOString().slice(0,10);
+  const rows = await db.prepare('SELECT * FROM training_entries WHERE date >= ? AND date <= ? ORDER BY date,exercise').bind(from,through).all();
+  return {from,through,entries:rows.results.map(unpack)};
+}
 export async function saveTraining(db, entry) {
   // Compare-and-swap prevents stale browser/device writes from replacing newer data.
   const row = await db.prepare(`INSERT INTO training_entries(date,exercise,plan,sets_json,effort,version,updated_at)
@@ -38,6 +45,7 @@ export async function saveTraining(db, entry) {
 export async function trainingHandler(request, env, email) {
   const url = new URL(request.url), owner = email === env.OWNER_EMAIL?.trim().toLowerCase();
   if (request.method === 'GET') {
+    if (url.searchParams.get('view') === 'progress') return json(await readTrainingProgress(env.DB));
     const date = url.searchParams.get('date') || todayToronto();
     if (!validDate(date) || date < '2020-01-01') return json({error:'Invalid date'},400);
     return json({...await readTraining(env.DB,date),canWrite:owner,today:todayToronto()});

@@ -75,7 +75,9 @@
   <script src="{{ '/assets/training-progress.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/training-log.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.strength %}<script src="{{ '/assets/training-dose.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script><script src="{{ '/assets/strength-volume.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
-  {% if page.tracker %}<script src="{{ '/assets/tracker.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {% if page.tracker %}<script src="{{ '/assets/tracker.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script type="application/json" id="training-statistics-catalog">{{ site.data.strength_exercises | jsonify }}</script>
+  <script src="{{ '/assets/training-statistics.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.sleep %}<script src="{{ '/assets/sleep.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   <script src="{{ '/assets/section-cards.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>

@@ -21,10 +21,11 @@ tracker: true
     <button type="button" role="tab" data-tab="body" aria-selected="true">身体组成</button>
     <button type="button" role="tab" data-tab="steps" aria-selected="false">步数</button>
     <button type="button" role="tab" data-tab="cheatMeals" aria-selected="false">放纵餐</button>
+    <button type="button" role="tab" data-tab="trainingProgress" aria-selected="false" data-en="Training Progress">训练进展</button>
     <button type="button" role="tab" data-tab="exerciseSkips" aria-selected="false" data-en="Skipped Workouts">运动跳过</button>
   </div>
   <div class="tracker-actions">
     <button class="small-button" type="button" id="export-json">导出备份</button>
   </div>
 </div>
-<div id="tracker-panels"></div>
+<div id="tracker-panels"><section id="panel-trainingProgress" class="tracker-panel" role="tabpanel"><div id="training-statistics" class="tracker-card"></div></section></div>

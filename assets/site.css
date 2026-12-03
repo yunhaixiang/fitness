@@ -908,3 +908,13 @@ html[lang="en"] .nutrient-tier-line{grid-template-columns:72px minmax(0,1fr)}
 .accounting-details dd{margin:0;white-space:nowrap}
 .accounting-meal{border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
 .accounting-meal p{margin:5px 0!important}
+.training-stats-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.training-stats-controls select,.training-stats-select{max-width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text)}
+.training-stats-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:15px 0}
+.training-stats-note,.training-stats-message{color:var(--muted);font-size:13px}
+.training-stats-select{margin:20px 0;width:100%}
+.training-stats-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.training-stats-chart{margin:16px 0}.training-stats-chart svg{width:100%;height:auto}.training-stats-chart figcaption{font-size:13px;color:var(--muted)}
+.training-stats-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.training-stats-table th,.training-stats-table td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.training-stats-history{overflow-x:auto}

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import {validateTraining,readTraining,saveTraining,todayToronto} from '../cloudflare/training.mjs';
+import {validateTraining,readTraining,readTrainingProgress,saveTraining,todayToronto} from '../cloudflare/training.mjs';
 import viewer from '../cloudflare/viewer.mjs';
 import catalog from '../_data/strength_exercises.json' with {type:'json'};
 import logic from '../assets/training-progress.js';
@@ -69,4 +69,19 @@ test('catalog IDs, defaults and dose ranges cover every home and gym table row',
  for(const id of ids){assert.equal(catalog[id].plan,plan);assert.ok(catalog[id].max>catalog[id].min);assert.equal(catalog[id].sets,3);}
  }
  assert.match(readFileSync('assets/site.js','utf8'),/dataset.trainingRecording \? \[\]/);
+});
+
+
+test('progress statistics are bounded to 56 Toronto dates and require Access identity',async()=>{
+ const d=db();
+ for(const date of ['2026-10-02','2026-10-03','2026-11-26','2026-11-27','2026-11-28'])await saveTraining(d,sample({date}));
+ const result=await readTrainingProgress(d,now);
+ assert.equal(result.from,'2026-10-03');assert.equal(result.through,'2026-11-27');
+ assert.deepEqual(result.entries.map(r=>r.date),['2026-10-03','2026-11-26','2026-11-27']);
+ const r=new Request('https://private.example/api/training?view=progress');
+ const e=env();
+ assert.equal((await viewer.fetch(r,e,context('outsider@example.com'))).status,403);
+ const allowed=await viewer.fetch(r,e,context('reader@example.com'));
+ assert.equal(allowed.status,200);assert.equal(allowed.headers.get('Cache-Control'),'private, no-store');
+ assert.ok(Array.isArray((await allowed.json()).entries));
 });

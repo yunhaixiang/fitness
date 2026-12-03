@@ -266,7 +266,7 @@
   document.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => show(button.dataset.tab)));
   document.querySelectorAll('.chart-wrap').forEach((host) => host.previousElementSibling.addEventListener('change', () => { renderChart(host.dataset.chart); window.fitnessI18n?.apply(host); }));
   document.querySelector('#export-json').addEventListener('click', () => download(`fitness-backup-${today()}.json`, JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), records: storedRecords() }, null, 2), 'application/json'));
-  const hashTabs={'exercise-skips':'exerciseSkips','cheat-meals':'cheatMeals','steps':'steps','body':'body'};
+  const hashTabs={'training-progress':'trainingProgress','exercise-skips':'exerciseSkips','cheat-meals':'cheatMeals','steps':'steps','body':'body'};
   if(hashTabs[location.hash.slice(1)])active=hashTabs[location.hash.slice(1)];
   show(active); renderAll();
 })();
