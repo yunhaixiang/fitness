@@ -47,8 +47,14 @@ export async function readRecords(db) {
   const latest = await db.prepare('SELECT weight, bf, measured_at FROM measurements ORDER BY measured_at DESC LIMIT 1').first();
   const {results} = await db.prepare("SELECT * FROM measurements WHERE date >= date('now', '-56 days') ORDER BY date").all();
   const {results: steps} = await db.prepare("SELECT * FROM daily_steps WHERE date >= date('now', '-56 days') ORDER BY date").all();
-  const {results: exerciseSkips} = await db.prepare("SELECT date,kind,note,updated_at FROM exercise_skips WHERE date >= date('now', '-56 days') ORDER BY date DESC,kind").all();
+  const {results: exerciseSkips} = await db.prepare("SELECT date,kind,note,updated_at FROM exercise_skips WHERE kind='cardio' AND date >= date('now', '-56 days') ORDER BY date DESC,kind").all();
+  const {results: trainingSessions} = await db.prepare(`SELECT t.date,t.plan,COUNT(*) AS completedSets
+    FROM training_entries t, json_each(t.sets_json) s
+    WHERE t.date >= date('now', '-56 days') AND json_extract(s.value,'$.state')='done'
+      AND json_type(s.value,'$.reps')='integer' AND json_extract(s.value,'$.reps') BETWEEN 1 AND 200
+    GROUP BY t.date,t.plan ORDER BY t.date,t.plan`).all();
   return {
+    trainingSessions,
     exerciseSkips: exerciseSkips.map(row => ({id: `exercise-skip-${row.date}-${row.kind}`, date: row.date, kind: row.kind, status: 'skipped', note: row.note, updatedAt: row.updated_at})),
     profile: profile ? Object.fromEntries(Object.entries({heightCm: profile.height_cm, ageYears: profile.age_years, sex: profile.sex, exerciseReferenceWeightKg: profile.exercise_reference_weight_kg}).filter(([,value]) => value != null)) : {},
     steps: steps.map(row => ({id: `apple-health-steps-${row.date}`, date: row.date, steps: row.steps, collectedAt: row.collected_at})),

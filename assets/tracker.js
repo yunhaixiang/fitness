@@ -66,7 +66,7 @@
       ['date', '日期'], ['weight', '体重 kg'], ['bf', '体脂率 %'], ['fatFreeMass', '去脂体重 kg'], ['fatMass', '脂肪重量 kg'], ['ffmi', 'FFMI kg/m²']
     ], chart: [['weight', '体重 kg'], ['bf', '体脂率 %'], ['fatFreeMass', '去脂体重 kg'], ['fatMass', '脂肪重量 kg'], ['ffmi', 'FFMI kg/m²']] },
     steps: { name: '步数', fields: [['date', '日期'], ['steps', '步数']], chart: [['steps', '步数']] },
-    exerciseSkips: { name: '运动跳过', fields: [['date', '日期'], ['kind', '运动类型'], ['status', '状态'], ['note', '备注']] },
+    exerciseSkips: { name: '有氧跳过', fields: [['date', '日期'], ['kind', '运动类型'], ['status', '状态'], ['note', '备注']] },
     cheatMeals: { name: '放纵餐', fields: [
       ['date', '日期'], ['meal', '放纵餐'], ['portion', '份量'], ['kcal', '热量 kcal'], ['note', '备注']
     ] }
@@ -91,7 +91,7 @@
     publishedCurrent = published.currentBody || {};
     heightCm = published.profile?.heightCm;
     for (const name of names) {
-      const canonical = Array.isArray(published[name]) ? published[name] : [];
+      const canonical = Array.isArray(published[name]) ? published[name].filter(row => name !== 'exerciseSkips' || row.kind === 'cardio') : [];
       const ids = new Set(canonical.map((row) => row.id).filter(Boolean));
       records[name] = [...canonical, ...records[name].filter((row) => !ids.has(row.id))];
     }

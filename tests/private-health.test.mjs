@@ -19,6 +19,7 @@ function database() {
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0003_private_profile.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0004_energy_profile.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0005_private_sleep_plan.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../cloudflare/migrations/0006_training_entries.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../cloudflare/migrations/0007_exercise_skips.sql', import.meta.url), 'utf8'));
   return {sql, async batch(statements) {
     sql.exec('BEGIN');
@@ -273,19 +274,34 @@ test('private sleep page injects its D1 plan after authentication and disables c
 });
 
 
-test('whole-session skip records distinguish strength and cardio and remain private', async () => {
+test('cardio skips remain private and legacy strength skips are hidden', async () => {
   const e=env(),date=new Date().toISOString().slice(0,10);
   const insert=e.DB.sql.prepare('INSERT INTO exercise_skips(date,kind,note,updated_at) VALUES (?,?,?,?) ON CONFLICT(date,kind) DO UPDATE SET note=excluded.note,updated_at=excluded.updated_at');
   for(const kind of ['strength','strength','cardio'])insert.run(date,kind,'',new Date().toISOString());
-  const records=await readRecords(e.DB);assert.equal(records.exerciseSkips.length,2);
-  assert.deepEqual(new Set(records.exerciseSkips.map(r=>r.kind)),new Set(['strength','cardio']));
+  const records=await readRecords(e.DB);assert.equal(records.exerciseSkips.length,1);
+  assert.deepEqual(new Set(records.exerciseSkips.map(r=>r.kind)),new Set(['cardio']));
   assert.ok(records.exerciseSkips.every(r=>r.status==='skipped'));
   assert.throws(()=>insert.run(date,'unknown','',date));
   assert.throws(()=>insert.run('2026-02-30','strength','',date));
   assert.equal((await viewer.fetch(new Request('https://viewer.example/api/records'),e,{})).status,403);
   const r=await viewer.fetch(new Request('https://viewer.example/api/records'),e,ctx(owner));
   assert.equal(r.status,200);assert.equal(r.headers.get('Cache-Control'),'private, no-store');
-  assert.equal((await r.json()).exerciseSkips.length,2);
+  assert.equal((await r.json()).exerciseSkips.length,1);
   const published=JSON.parse(readFileSync('_data/tracking_records.json','utf8'));
   assert.ok(!published.exerciseSkips?.length);
 });
+
+ test('private strength aggregates count only valid done sets, never pending or skipped defaults',async()=>{
+ const db=database(),date=new Date().toISOString().slice(0,10);
+ const insert=db.sql.prepare('INSERT INTO training_entries(date,exercise,plan,sets_json,updated_at) VALUES (?,?,?,?,?)');
+ const done={weight:25,reps:10,state:'done'}, pending={...done,state:'pending'}, skip={...done,state:'skip'};
+ insert.run(date,'a','home',JSON.stringify([done,pending,skip]),date);
+ insert.run(date,'b','home',JSON.stringify([done,done,done]),date);
+ insert.run(date,'c','gym',JSON.stringify([done,{...done,reps:null},{...done,reps:0}]),date);
+ insert.run(date,'d','home',JSON.stringify([skip,skip,skip]),date);
+ insert.run('2000-01-01','old','home',JSON.stringify([done,done,done]),date);
+ const rows=(await readRecords(db)).trainingSessions.map(r=>({...r}));
+ assert.deepEqual(rows,[{date,plan:'gym',completedSets:1},{date,plan:'home',completedSets:4}]);
+ db.sql.exec('DELETE FROM training_entries');
+ assert.deepEqual((await readRecords(db)).trainingSessions,[]);
+ });

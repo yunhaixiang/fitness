@@ -25,7 +25,21 @@
       if (!valid(meal.kcal) || !['extra','replacement'].includes(meal.mode) || meal.mode === 'replacement' && !valid(meal.replacedNutrition?.energy)) {energyKnown=false;continue;}
       extraKcal += meal.kcal - (meal.mode === 'replacement' ? meal.replacedNutrition.energy : 0);
     }
-    return {...window, meals, extraKcal, energyKnown, strengthSkips:count('strength',strengthDays),cardioSkips:count('cardio',cardioDays),strengthSessions:strengthDays.length};
+    // Completed set records are authoritative. Missing records mean no strength work.
+    // Deduplicate repeated snapshots, combine home/gym work, cap credit at one
+    // normal session per calendar day. Makeup days outside the schedule count too.
+    const snapshots = new Map(), days = new Map();
+    for (const row of records.trainingSessions || []) {
+      if (!inRange(row) || !['home','gym'].includes(row.plan) || !Number.isInteger(row.completedSets) || row.completedSets < 0) continue;
+      const key = row.date+':'+row.plan;
+      if (!snapshots.has(key) || row.completedSets > snapshots.get(key).completedSets) snapshots.set(key,row);
+    }
+    for (const row of snapshots.values()) days.set(row.date,(days.get(row.date)||0)+row.completedSets);
+    const setsPerSession = config.strengthSetsPerSession || 18;
+    const strengthCompletedSets = [...days.values()].reduce((n,sets)=>n+Math.min(setsPerSession,sets),0);
+    return {...window, meals, extraKcal, energyKnown, strengthKnown:Array.isArray(records.trainingSessions),
+      strengthCompletedSets, strengthEquivalentSessions:strengthCompletedSets/setsPerSession,
+      cardioSkips:count('cardio',cardioDays),strengthSessions:strengthDays.length};
   }
   function nutrient(values, key, adjustment) {
     if (key === 'energy') return adjustment.energyKnown ? values.map(v=>v+adjustment.extraKcal/7) : null;
@@ -46,7 +60,7 @@
   const catalog = read('meal-plan-catalog');
   const preview = window.fitnessMealPlan?.id && window.fitnessMealPlan.id !== catalog.default;
   // An injected array, including an empty one, establishes that private records loaded.
-  const available = Array.isArray(records.exerciseSkips) && !preview;
+  const available = Array.isArray(records.exerciseSkips) && Array.isArray(records.trainingSessions) && !preview;
   const actual = available && new URL(location.href).searchParams.get('accounting') !== 'plan';
   const adjustment = adjustments(records,period(),config);
   const en = window.fitnessI18n?.language === 'en', tr = (zh, english) => en ? english : zh;
@@ -77,16 +91,16 @@
     container.append(switcher);
     const periodText = `${adjustment.from} — ${adjustment.through}`;
     container.append(make('p',actual ? tr(`最近7个完整日 · ${periodText}`,`Last 7 complete days · ${periodText}`) : tr('计划平均值','Planned averages'),'accounting-period'));
-    container.append(make('p',preview ? tr('其他饮食计划仅供预览，实际记录只用于当前计划。','Alternative meal plans are previews; actual records apply to the current plan only.') : !available ? tr('实际记录未加载，仅显示计划。','Actual records unavailable; showing the plan only.') : actual ? tr('当前计划＋已记录调整；未记录部分按计划，今天的记录从明天计入。','Current plan plus recorded changes; unrecorded activity follows the plan. Today is included tomorrow.') : tr('未加入放纵餐及跳过运动；步行与代谢仍使用最新同步数据。','Excludes extra meals and skipped workouts; walking and metabolism still use latest synced data.'),'accounting-note'));
+    container.append(make('p',preview ? tr('其他饮食计划仅供预览，实际记录只用于当前计划。','Alternative meal plans are previews; actual records apply to the current plan only.') : !available ? tr('实际记录未加载，仅显示计划。','Actual records unavailable; showing the plan only.') : actual ? tr('饮食按计划加已记录调整；力量按完成组数计算，未记录算未练。今天从明天计入。','Food follows the plan plus recorded changes. Strength uses completed sets; no record means no workout. Today enters tomorrow.') : tr('未加入放纵餐及跳过运动；步行与代谢仍使用最新同步数据。','Excludes extra meals and skipped workouts; walking and metabolism still use latest synced data.'),'accounting-note'));
     const eyebrow = document.querySelector('.nutrition-overview-eyebrow');
     if(eyebrow)eyebrow.textContent=actual?tr('能量概览 · 实际估算','Energy overview · Estimated actual'):tr('能量概览 · 计划','Energy overview · Plan');
     if(actual) {
       const details=make('details',undefined,'accounting-details');
-      details.append(make('summary',tr(`已计入 ${adjustment.meals.length} 次放纵餐 · 跳过 ${adjustment.strengthSkips} 次力量、${adjustment.cardioSkips} 次有氧`,`Included: ${adjustment.meals.length} extra/replacement meals · ${adjustment.strengthSkips} strength and ${adjustment.cardioSkips} cardio skips`)));
+      details.append(make('summary',tr(`已计入 ${adjustment.meals.length} 次放纵餐 · 力量完成 ${adjustment.strengthCompletedSets} 组 · 有氧跳过 ${adjustment.cardioSkips} 次`,`Included: ${adjustment.meals.length} extra/replacement meals · ${adjustment.strengthCompletedSets} strength sets completed · ${adjustment.cardioSkips} cardio skips`)));
       const list=make('dl');
-      const removed=planned.weeklyBurn!==null&&budget.weeklyBurn!==null?planned.weeklyBurn-budget.weeklyBurn:null;
-      for(const [name,value] of [[tr('计划日均摄入','Planned daily intake'),`${fmt(planned.dailyIntake)} kcal`],[tr('本期饮食热量调整','Food calorie adjustment'),`${adjustment.energyKnown?fmt(adjustment.extraKcal):'—'} kcal`],[tr('跳过运动减少的消耗','Expenditure removed for skipped workouts'),`${fmt(removed)} kcal`]]){const line=make('div');line.append(make('dt',name),make('dd',value));list.append(line);}
-      details.append(list,make('p',tr('力量按每次平均计划消耗扣除，有氧按所选计划扣除；两者均按最新体重缩放。步行沿用同期已同步完整日的均值，缺少日期不当作零。','Strength skips use the mean planned session; cardio uses the selected plan, both scaled to latest weight. Walking uses available complete-day averages, not zeros for missing dates.')));
+      const removed=planned.weeklyBurn!==null&&budget.weeklyBurn!==null?budget.weeklyBurn-planned.weeklyBurn:null;
+      for(const [name,value] of [[tr('计划日均摄入','Planned daily intake'),`${fmt(planned.dailyIntake)} kcal`],[tr('本期饮食热量调整','Food calorie adjustment'),`${adjustment.energyKnown?fmt(adjustment.extraKcal):'—'} kcal`],[tr('运动消耗相对计划变化','Exercise expenditure change vs plan'),`${removed>0?'+':''}${fmt(removed)} kcal`]]){const line=make('div');line.append(make('dt',name),make('dd',value));list.append(line);}
+      details.append(list,make('p',tr('力量按完成组数占18组的比例估计，每天最多计一次完整训练；补练日也计入。未填写、未完成或跳过的组不计。有氧仍按计划减去跳过，消耗按最新体重缩放。','Strength uses completed sets divided by 18, capped at one full session per day; makeup days count. Missing, pending and skipped sets contribute zero. Cardio remains planned minus skips. Costs scale with latest weight.')));
       for(const meal of adjustment.meals){
         const item=make('div',undefined,'accounting-meal');
         item.append(make('strong',`${meal.date} · ${en ? meal.mealEn || tr('放纵餐','Extra/replacement meal') : meal.meal} · ≈${fmt(meal.kcal)} kcal`));
@@ -97,9 +111,9 @@
         details.append(item);
       }
       container.append(details);
-      for(const [kind,count] of [['strength',adjustment.strengthSkips],['cardio',adjustment.cardioSkips]]) {
+      for(const [kind,count] of [['strength',adjustment.strengthCompletedSets],['cardio',adjustment.cardioSkips]]) {
         const cell=document.querySelector(`[data-energy-row="${kind}"] td`);
-        if(cell) cell.textContent=(kind==='strength'?tr('力量训练','Strength training'):tr('有氧','Cardio'))+tr(`（已扣除跳过 ${count} 次）`,` (${count} skipped sessions removed)`);
+        if(cell) cell.textContent=(kind==='strength'?tr('力量训练','Strength training'):tr('有氧','Cardio'))+(kind==='strength'?tr(`（完成 ${count} 组）`,` (${count} completed sets)`):tr(`（已扣除跳过 ${count} 次）`,` (${count} skipped sessions removed)`));
       }
     }
     const anchor=document.querySelector('.overview-metrics,.nutrition-overview');

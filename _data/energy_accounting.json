@@ -8,5 +8,6 @@
   "cardioWeekdays": [
     0,
     6
-  ]
+  ],
+  "strengthSetsPerSession": 18
 }

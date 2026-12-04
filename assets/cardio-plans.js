@@ -8,7 +8,7 @@
     const valid = value => Number.isFinite(value) && value >= 0;
     const ratio = metabolism.exerciseWeightRatio;
     const weeklyCardio = valid(ratio) && ratio > 0 ? plan.netKcal * Math.max(0, sessions - (adjustment.cardioSkips || 0)) * ratio : null;
-    const weeklyStrength = valid(ratio) && ratio > 0 && valid(baseline.reference_strength_weekly) ? baseline.reference_strength_weekly * ratio * Math.max(0, 1 - (adjustment.strengthSkips || 0) / (adjustment.strengthSessions || 4)) : null;
+    const weeklyStrength = valid(ratio) && ratio > 0 && valid(baseline.reference_strength_weekly) ? (adjustment.strengthKnown === false ? null : baseline.reference_strength_weekly * ratio * (valid(adjustment.strengthEquivalentSessions) ? adjustment.strengthEquivalentSessions / (adjustment.strengthSessions || 4) : 1)) : null;
     const weeklyResting = valid(metabolism.dailyResting) && metabolism.dailyResting > 0 ? metabolism.dailyResting * 7 : null;
     const weeklyActivity = valid(metabolism.dailyActivity) ? metabolism.dailyActivity * 7 : null;
     const parts = [weeklyResting, weeklyActivity, weeklyStrength, weeklyCardio, walking?.weeklyKcal];

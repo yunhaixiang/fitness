@@ -5,6 +5,7 @@ const {energy}=require('../assets/cardio-plans.js');
 const config=require('../_data/energy_accounting.json');
 const window=period(new Date('2026-12-02T18:00:00Z'));
 const meal={id:'meal-a',date:'2026-11-30',mode:'extra',kcal:1100,nutrition:{protein:64,fat:75,saturatedFat:18,carbs:45,sodium:2300,fibre:0}};
+const fullTraining=['2026-11-26','2026-11-27','2026-11-30','2026-12-01'].map(date=>({date,plan:'home',completedSets:18}));
 const skip={date:'2026-11-30',kind:'strength',status:'skipped'};
 const base={intake_daily:1800,reference_strength_weekly:400}, cardio={netKcal:200}, metabolism={dailyResting:1600,dailyActivity:320,exerciseWeightRatio:.9};
 const budget=a=>energy(base,cardio,2,{weeklyKcal:700},metabolism,a);
@@ -13,25 +14,36 @@ test('accounting uses Toronto completed dates, including DST and year rollover',
  assert.deepEqual(period(new Date('2027-01-01T02:00:00Z')),{from:'2026-12-24',through:'2026-12-30'});
  assert.deepEqual(period(new Date('2026-11-02T05:30:00Z')),{from:'2026-10-26',through:'2026-11-01'});
 });
-test('extra meals and whole-session skips reduce deficit once; same-day separate meals add',()=>{
- const a=adjustments({cheatMeals:[meal,meal,{...meal,id:'meal-b',kcal:140}],exerciseSkips:[skip,skip]},window,config);
- assert.equal(a.extraKcal,1240);assert.equal(a.strengthSkips,1);assert.equal(a.meals.length,2);
+test('extra meals and completed strength adjust deficit once; legacy skips are ignored',()=>{
+ const a=adjustments({cheatMeals:[meal,meal,{...meal,id:'meal-b',kcal:140}],exerciseSkips:[skip,skip],trainingSessions:fullTraining.slice(0,3)},window,config);
+ assert.equal(a.extraKcal,1240);assert.equal(a.strengthEquivalentSessions,3);assert.equal(a.meals.length,2);
  assert.equal(budget(a).weeklyStrength,270);
  assert.equal(budget().weeklyDeficit-budget(a).weeklyDeficit,1330);
  assert.equal(budget(a).dailyIntake,1800+1240/7);
  assert.deepEqual(nutrient([100,110],'protein',a),[100+128/7,110+128/7]);
 });
-test('empty records reproduce plan; boundaries reject old, today and future entries',()=>{
- const a=adjustments({cheatMeals:[{...meal,date:'2026-11-24'},{...meal,id:'today',date:'2026-12-02'},{...meal,id:'future',date:'2026-12-03'}],exerciseSkips:[]},window,config);
+test('four logged sessions reproduce plan; empty logs mean no strength and missing logs are unknown',()=>{
+ const a=adjustments({cheatMeals:[{...meal,date:'2026-11-24'},{...meal,id:'today',date:'2026-12-02'},{...meal,id:'future',date:'2026-12-03'}],trainingSessions:fullTraining},window,config);
  assert.equal(a.extraKcal,0);assert.deepEqual(budget(a),budget());
  assert.deepEqual(nutrient([1,2],'iodine',a),[1,2]);
+ assert.equal(budget(adjustments({trainingSessions:[]},window,config)).weeklyStrength,0);
+ assert.equal(budget(adjustments({},window,config)).weeklyDeficit,null);
 });
-test('scheduled strength and cardio skips use weight-scaled costs; rest-day and per-set rows ignored',()=>{
- const a=adjustments({exerciseSkips:[skip,{date:'2026-11-29',kind:'cardio',status:'skipped'},{date:'2026-11-29',kind:'strength',status:'skipped'},{date:'2026-12-01',kind:'strength',status:'done'}],training:[{...skip,sets:[{state:'skip'}]}]},window,config);
- assert.equal(a.strengthSkips,1);assert.equal(a.cardioSkips,1);
- assert.equal(budget().weeklyDeficit-budget(a).weeklyDeficit,270);
- assert.equal(budget({...a,strengthSkips:99,cardioSkips:99}).weeklyStrength,0);
- assert.equal(budget({...a,strengthSkips:99,cardioSkips:99}).weeklyCardio,0);
+test('partial and makeup workouts count; duplicate snapshots and combined plans cap at 18 sets a day',()=>{
+ const row={date:'2026-11-29',plan:'home',completedSets:9};
+ const partial=adjustments({trainingSessions:[row]},window,config);
+ assert.equal(partial.strengthEquivalentSessions,.5);assert.equal(budget(partial).weeklyStrength,45);
+ const a=adjustments({trainingSessions:[row,row,{...row,completedSets:3},{...row,plan:'gym',completedSets:30},
+ {...row,date:'2026-11-24'},{...row,date:'2026-12-02'},{...row,date:'2026-12-03'},{...row,plan:'bad'},
+ {...row,date:'2026-11-28',completedSets:-1},{...row,date:'2026-11-28',completedSets:2.5}]},window,config);
+ assert.equal(a.strengthCompletedSets,18);assert.equal(a.strengthEquivalentSessions,1);
+});
+test('cardio skips remain scheduled, deduplicated and weight-scaled independently of strength',()=>{
+ const cardioSkip={date:'2026-11-29',kind:'cardio',status:'skipped'};
+ const a=adjustments({exerciseSkips:[skip,cardioSkip,cardioSkip,{...cardioSkip,date:'2026-11-30'}],trainingSessions:fullTraining},window,config);
+ assert.equal(a.cardioSkips,1);assert.equal(budget(a).weeklyStrength,360);
+ assert.equal(budget().weeklyDeficit-budget(a).weeklyDeficit,180);
+ assert.equal(budget({...a,cardioSkips:99}).weeklyCardio,0);
 });
 test('replacement subtracts omitted food instead of adding full meal on top',()=>{
  const a=adjustments({cheatMeals:[{...meal,mode:'replacement',replacedNutrition:{energy:700,protein:50}}]},window,config);
@@ -48,7 +60,7 @@ test('missing nutrient is unknown; explicit zero remains valid; unknown energy n
  assert.equal(unclassified.energyKnown,false);
 });
 test('actual may become surplus; missing walking or weight never yields fabricated deficit',()=>{
- const a=adjustments({cheatMeals:[{...meal,kcal:9000}]},window,config);
+ const a=adjustments({trainingSessions:fullTraining,cheatMeals:[{...meal,kcal:9000}]},window,config);
  assert.ok(budget(a).weeklyDeficit<0);
  assert.equal(energy(base,cardio,2,{weeklyKcal:null},metabolism,a).weeklyDeficit,null);
  assert.equal(energy(base,cardio,2,{weeklyKcal:700},{},a).weeklyDeficit,null);

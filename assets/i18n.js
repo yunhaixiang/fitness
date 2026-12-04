@@ -12,6 +12,7 @@
     '日均能量差': 'Daily Energy Balance', 'kcal／天': 'kcal/day', '日均赤字或盈余': 'Daily Deficit or Surplus', '每周赤字或盈余': 'Weekly Deficit or Surplus', '每周能量差等价脂肪': 'Fat Equivalent of Weekly Energy Balance', '每日能量与每周赤字或盈余': 'Daily Energy and Weekly Deficit or Surplus',
     '睡眠': 'Sleep', '每日': 'Daily', '选择星期': 'Choose a day',
     '当前体重': 'Current Weight', '当前体脂率': 'Current Body Fat', '当前数据': 'Current Metrics',
+    '有氧跳过': 'Skipped Cardio',
     '体重、体脂率和放纵餐记录': 'Weight, body fat and cheat meal records',
     '份量': 'Portion',
     '这里只展示记录；更新请通过对话提交。显示最近 8 周，原有浏览器记录仍可查看和导出。': 'Records are read-only. Send updates through our chat. The last eight weeks are shown; existing browser records remain available to view and export.',
