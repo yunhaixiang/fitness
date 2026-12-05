@@ -41,7 +41,8 @@
     "2026-11-27: Replace each175 g tilapia fillet in the four weekly potato meals with one160 g Coho salmon portion, using the existing Plan2 salmon size and nutrient composition proxies. All other food portions and seasonings retained. Salmon now8 portions /4 two-piece320 g trays weekly; remove tilapia from shopping. Existing user-confirmed salmon price$10.47/tray reused, not a new live quote. Apply fish-only delta to rounded historical potato estimates, reaggregate daily macros/minerals/energy; adjust historical D/B12/iodine/EPA+DHA totals by four fish deltas per week. Plan1 unchanged. Air fryer: four salmon portions per batch, check from8 minutes and continue until cooked through; split batches if needed.",
     "2026-11-27: Reduce each potato meal from340 g to255 g raw potatoes. Each cooking batch510 g, four meals1020 g weekly, exactly three680 g Little Yellows bags per two weeks. Alternate purchasing two bags and one bag weekly; existing$2.98/bag gives$4.47 average weekly cost. Salmon, oil, seasonings and all other ingredients unchanged. Subtract85 g using existing potato composition proxies and reaggregate rounded meals/daily energy and nutrients. Iodine decrease~0.24 mcg/day is below the displayed whole-microgram range precision; retain existing range. Plan1 unchanged.",
     "2026-11-28: Correct potato shopping to one purchase of three 680 g bags every two weeks, grouped as fortnightly. Supersedes alternating two/one weekly purchases. Portions and average weekly cost remain unchanged.",
-    "2026-12-05: Current Plan2 soy drink reduced from two1.89 L cartons to one weekly: retain270 mL daily breakfast, remove270 mL between-meal drink. Remove its card and reaggregate energy/macros/minerals from retained meals. Daily vitamin D/B12 decrease2.16/1.08 mcg using existing Canadian soy-label composition; iodine proxy decreases3.56 mcg, rounded displayed range112–127. Historical ALA range cannot be apportioned reliably because no brand-specific ALA composition is stored; mark unknown instead of retaining stale range. Shopping weekly cost decreases$4.98 using existing price (no new quote). Plan1 unchanged."
+    "2026-12-05: Current Plan2 soy drink reduced from two1.89 L cartons to one weekly: retain270 mL daily breakfast, remove270 mL between-meal drink. Remove its card and reaggregate energy/macros/minerals from retained meals. Daily vitamin D/B12 decrease2.16/1.08 mcg using existing Canadian soy-label composition; iodine proxy decreases3.56 mcg, rounded displayed range112–127. Historical ALA range cannot be apportioned reliably because no brand-specific ALA composition is stored; mark unknown instead of retaining stale range. Shopping weekly cost decreases$4.98 using existing price (no new quote). Plan1 unchanged.",
+    "2026-12-05: Replace two kiwis at each Wednesday–Saturday breakfast with one quarter of a907 g(2 lb) mandarin bag, one kiwi, and113.5 g green seedless grapes. Weekly purchases: one2 lb bag, four individual kiwis, one454 g grape pack. Mandarin edible yield75% is an assumption (~170 g daily); retain existing81.63 g edible SunGold kiwi proxy and treat grape pack mass as fruit for planning (stems unmeasured). Apply minus-one-kiwi plus mandarin/grape composition delta to the rounded historical breakfast, then reaggregate daily macro/mineral/energy totals. D/B12 remain unchanged; unquantified trace iodine contribution not asserted and changes below displayed range precision retained. ALA remains unknown. Mandarin$3.98 from Walmart Canada listing, grape$7.51 user-confirmed, kiwi$0.97 each reused from existing plan. Weekly grocery subtotal$150.86; current Plan2 only, Plan1 retained."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -477,5 +478,126 @@
     "vitaminD": 2.16,
     "vitaminB12": 1.08,
     "iodine": 3.5555544
+  },
+  "lateWeekFruitAllocation": {
+    "days": [
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "mandarinPackageGrams": 907,
+    "mandarinEdibleFraction": 0.75,
+    "mandarinDailyEdibleGrams": 170.0625,
+    "kiwisPerWeek": 4,
+    "kiwiEdibleGramsEach": 81.63,
+    "grapesWeeklyGrams": 454,
+    "grapesDailyGrams": 113.5,
+    "mandarinPer100g": {
+      "kcal": 53,
+      "protein": 0.81,
+      "carbs": 13.34,
+      "fat": 0.31,
+      "saturatedFat": 0.039,
+      "fibre": 1.8,
+      "sugar": 10.58,
+      "sodium": 2,
+      "cholesterol": 0,
+      "calcium": 37,
+      "iron": 0.15,
+      "potassium": 166
+    },
+    "grapePer100g": {
+      "kcal": 69,
+      "protein": 0.72,
+      "carbs": 18.1,
+      "fat": 0.16,
+      "saturatedFat": 0.054,
+      "fibre": 0.9,
+      "sugar": 15.48,
+      "sodium": 2,
+      "cholesterol": 0,
+      "calcium": 10,
+      "iron": 0.36,
+      "potassium": 191
+    },
+    "removedKiwiPer100g": {
+      "kcal": 63,
+      "protein": 1.02,
+      "carbs": 15.79,
+      "fat": 0.28,
+      "saturatedFat": 0.065,
+      "fibre": 1.4,
+      "sugar": 12.3,
+      "sodium": 3,
+      "cholesterol": 0,
+      "epaDha": 0,
+      "calcium": 17,
+      "iron": 0.21,
+      "potassium": 315,
+      "vitaminD": 0.0,
+      "vitaminB12": 0.0,
+      "iodine": 0.3
+    },
+    "dailyBreakfastDelta": {
+      "kcal": 117.02122500000002,
+      "protein": 1.3620802500000004,
+      "carbs": 30.340460500000002,
+      "fat": 0.48022975,
+      "saturatedFat": 0.07455487499999999,
+      "fibre": 2.9398050000000007,
+      "sugar": 25.521922500000002,
+      "sodium": 3.2223500000000005,
+      "cholesterol": 0.0,
+      "calcium": 60.396024999999995,
+      "iron": 0.49227075,
+      "potassium": 241.95425000000006
+    },
+    "previousBreakfast": {
+      "label": "周三—周六早餐（奇异果2个）",
+      "foodZh": "高纤维谷物早餐 35 g，无糖豆奶 270 mL，一水肌酸 5 g，奇异果 2 个",
+      "foodEn": "35 g high-fibre cereal, 270 mL unsweetened soy milk, 5 g creatine monohydrate, 2 kiwis",
+      "kcal": "274",
+      "protein": "12.7",
+      "fat": "6.1",
+      "saturatedFat": "0.7",
+      "carbs": "57.0",
+      "fibre": "21.6",
+      "sugar": "15.7",
+      "cholesterol": "0",
+      "sodium": "226",
+      "calcium": "512",
+      "iron": "6.3",
+      "potassium": "931",
+      "foodItems": [
+        {
+          "emoji": "🥣",
+          "zh": "高纤维谷物早餐 35 g",
+          "en": "High-fibre cereal 35 g"
+        },
+        {
+          "emoji": "🥛",
+          "zh": "无糖豆奶 270 mL",
+          "en": "Unsweetened soy milk 270 mL"
+        },
+        {
+          "emoji": "🥄",
+          "zh": "一水肌酸 5 g",
+          "en": "Creatine monohydrate 5 g"
+        },
+        {
+          "emoji": "🥝",
+          "zh": "奇异果 2个",
+          "en": "2 kiwis"
+        }
+      ]
+    },
+    "sources": {
+      "mandarinNutrition": "https://fdc.nal.usda.gov/food-details/169105/nutrients",
+      "mandarinNutritionMirror": "https://nutritiondatahub.com/food/tangerines-mandarin-oranges-raw-169105",
+      "grapeNutrition": "https://resources.finalsite.net/images/v1703097930/chambersburgk12paus/mpoindchub3gy2c7kvjt/grapes.pdf",
+      "mandarinPrice": "https://www.walmart.ca/en/c/kp/mandarin-oranges",
+      "grapePrice": "User provided CAD7.51 per454 g on2026-12-05"
+    }
   }
 }

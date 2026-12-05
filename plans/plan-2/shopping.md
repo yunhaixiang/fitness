@@ -91,11 +91,20 @@ visual: true
 <td data-en="1 Tray / Week; Buy Saturday; Divide Across Sunday–Tuesday Breakfasts (about 467 g Each)">每周1盒，周六购买；周日—周二早餐均分，每次约467 g</td>
 <td><a href="https://www.metro.ca/en/online-grocery/aisles/fruits-vegetables/fresh-cut-fruits-vegetables/fresh-fruit-carousel/p/204900">$14.89</a></td>
 </tr>
-<tr data-price-id="15" data-weekly-cost="7.76">
+<tr data-price-id="15" data-weekly-cost="3.88" data-purchase-group="weekly">
 <td>完整奇异果</td>
 <td><a href="https://www.walmart.ca/en/ip/kiwi/6000196794990">Zespri Kiwi</a><br>单颗售卖</td>
-<td style="text-align: right;">8个 / 周</td>
+<td data-en="4 / Week; 1 Each Wednesday–Saturday">4个 / 周；周三—周六每天1个</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/kiwi/6000196794990">$0.97</a></td>
+</tr>
+<tr data-price-id="mandarins-plan2" data-weekly-cost="3.98" data-purchase-group="weekly">
+<td data-en="Mandarin Oranges">小橘子</td>
+<td><a href="https://www.walmart.ca/en/ip/your-fresh-market-mandarin-oranges/6000199359369">Your Fresh Market Mandarin Oranges</a><br><span data-en="2 lb (about 907 g) / Bag">2 lb（约907 g）/ 袋</span></td>
+<td data-en="1 Bag / Week; ¼ Bag Each Wednesday–Saturday">1袋 / 周；周三—周六每天¼袋</td><td>$3.98</td>
+</tr>
+<tr data-price-id="green-grapes-plan2" data-weekly-cost="7.51" data-purchase-group="weekly">
+<td data-en="Green Seedless Grapes">无籽绿葡萄</td><td data-en="454 g / Pack">454 g / 盒</td>
+<td data-en="1 Pack / Week; About 114 g Each Wednesday–Saturday">1盒 / 周；周三—周六每天约114 g</td><td>$7.51</td>
 </tr>
 <tr data-price-id="16">
 <td>意面</td>
@@ -189,7 +198,7 @@ visual: true
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$143.25</td>
+<td style="text-align: right;">$150.86</td>
 </tr>
 </tbody>
 </table>
