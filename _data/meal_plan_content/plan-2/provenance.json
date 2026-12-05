@@ -42,7 +42,8 @@
     "2026-11-27: Reduce each potato meal from340 g to255 g raw potatoes. Each cooking batch510 g, four meals1020 g weekly, exactly three680 g Little Yellows bags per two weeks. Alternate purchasing two bags and one bag weekly; existing$2.98/bag gives$4.47 average weekly cost. Salmon, oil, seasonings and all other ingredients unchanged. Subtract85 g using existing potato composition proxies and reaggregate rounded meals/daily energy and nutrients. Iodine decrease~0.24 mcg/day is below the displayed whole-microgram range precision; retain existing range. Plan1 unchanged.",
     "2026-11-28: Correct potato shopping to one purchase of three 680 g bags every two weeks, grouped as fortnightly. Supersedes alternating two/one weekly purchases. Portions and average weekly cost remain unchanged.",
     "2026-12-05: Current Plan2 soy drink reduced from two1.89 L cartons to one weekly: retain270 mL daily breakfast, remove270 mL between-meal drink. Remove its card and reaggregate energy/macros/minerals from retained meals. Daily vitamin D/B12 decrease2.16/1.08 mcg using existing Canadian soy-label composition; iodine proxy decreases3.56 mcg, rounded displayed range112–127. Historical ALA range cannot be apportioned reliably because no brand-specific ALA composition is stored; mark unknown instead of retaining stale range. Shopping weekly cost decreases$4.98 using existing price (no new quote). Plan1 unchanged.",
-    "2026-12-05: Replace two kiwis at each Wednesday–Saturday breakfast with one quarter of a907 g(2 lb) mandarin bag, one kiwi, and113.5 g green seedless grapes. Weekly purchases: one2 lb bag, four individual kiwis, one454 g grape pack. Mandarin edible yield75% is an assumption (~170 g daily); retain existing81.63 g edible SunGold kiwi proxy and treat grape pack mass as fruit for planning (stems unmeasured). Apply minus-one-kiwi plus mandarin/grape composition delta to the rounded historical breakfast, then reaggregate daily macro/mineral/energy totals. D/B12 remain unchanged; unquantified trace iodine contribution not asserted and changes below displayed range precision retained. ALA remains unknown. Mandarin$3.98 from Walmart Canada listing, grape$7.51 user-confirmed, kiwi$0.97 each reused from existing plan. Weekly grocery subtotal$150.86; current Plan2 only, Plan1 retained."
+    "2026-12-05: Replace two kiwis at each Wednesday–Saturday breakfast with one quarter of a907 g(2 lb) mandarin bag, one kiwi, and113.5 g green seedless grapes. Weekly purchases: one2 lb bag, four individual kiwis, one454 g grape pack. Mandarin edible yield75% is an assumption (~170 g daily); retain existing81.63 g edible SunGold kiwi proxy and treat grape pack mass as fruit for planning (stems unmeasured). Apply minus-one-kiwi plus mandarin/grape composition delta to the rounded historical breakfast, then reaggregate daily macro/mineral/energy totals. D/B12 remain unchanged; unquantified trace iodine contribution not asserted and changes below displayed range precision retained. ALA remains unknown. Mandarin$3.98 from Walmart Canada listing, grape$7.51 user-confirmed, kiwi$0.97 each reused from existing plan. Weekly grocery subtotal$150.86; current Plan2 only, Plan1 retained.",
+    "2026-12-05: Replace each wrap’s half orange bell pepper85 g with30 g raw spinach. Reserve30 g from each existing284 g spinach bag before cooking; sauté remaining254 g and divide between two potato meals127 g each. Weekly spinach purchase remains568 g/two bags; oil and spices unchanged. Remove one weekly pepper and its$1.17 cost. Use existing raw-spinach composition and recorded pepper delta; reaggregate rounded meals. Weekly spinach nutrients conserved before rounding; cooking retention differences unmodeled. Trace iodine change below displayed precision; ALA remains unknown. Use prewashed ready-to-eat spinach as labeled; otherwise rinse and dry. Plan1 unchanged."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -598,6 +599,52 @@
       "grapeNutrition": "https://resources.finalsite.net/images/v1703097930/chambersburgk12paus/mpoindchub3gy2c7kvjt/grapes.pdf",
       "mandarinPrice": "https://www.walmart.ca/en/c/kp/mandarin-oranges",
       "grapePrice": "User provided CAD7.51 per454 g on2026-12-05"
+    }
+  },
+  "wrapSpinachAllocation": {
+    "gramsPerWrap": 30,
+    "gramsPerPotatoMeal": 127,
+    "gramsPerBatch": 284,
+    "gramsPerWeek": 568,
+    "wrapsPerWeek": 2,
+    "potatoMealsPerWeek": 4,
+    "mealDeltas": {
+      "wrap": {
+        "kcal": -19.449999999999996,
+        "protein": 0.01649999999999996,
+        "carbs": -4.0365,
+        "fat": -0.138,
+        "saturatedFat": -0.031249999999999993,
+        "fibre": -1.125,
+        "sugar": -3.444,
+        "sodium": 20.3,
+        "cholesterol": 0.0,
+        "epaDha": 0.0,
+        "calcium": 23.75,
+        "iron": 0.44749999999999995,
+        "potassium": -11.949999999999989,
+        "vitaminD": 0.0,
+        "vitaminB12": 0.0,
+        "iodine": 0.175
+      },
+      "potato": {
+        "kcal": -3.45,
+        "protein": -0.429,
+        "carbs": -0.5445,
+        "fat": -0.0585,
+        "saturatedFat": -0.00945,
+        "fibre": -0.33,
+        "sugar": -0.063,
+        "sodium": -11.85,
+        "cholesterol": 0.0,
+        "epaDha": 0.0,
+        "calcium": -14.85,
+        "iron": -0.4065,
+        "potassium": -83.7,
+        "vitaminD": -0.0,
+        "vitaminB12": -0.0,
+        "iodine": -0.3
+      }
     }
   }
 }

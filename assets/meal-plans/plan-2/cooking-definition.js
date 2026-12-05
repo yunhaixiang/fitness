@@ -730,8 +730,8 @@
     {
       "id": "prep-bread",
       "label": [
-        "切甜椒、铺卷饼皮、抹酱",
-        "Slice Pepper, Lay Out Tortilla and Spread Sauce"
+        "备菠菜、铺卷饼皮、抹酱",
+        "Prepare Spinach, Lay Out Tortilla and Spread Sauce"
       ],
       "note": [
         "",

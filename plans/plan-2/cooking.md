@@ -244,8 +244,8 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <h2 id="large-wok" data-en="Wok">大锅</h2>
 <ol>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🥬 菠菜1袋（284 g，每周2袋），加🫒 油1茶匙、🧄 蒜粉¼茶匙、🧅 洋葱粉¼茶匙。</li><li>炒约7分钟；均分到第3、7盘。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Sauté 1 bag (284 g; 2 bags per week) of 🥬 spinach with 1 tsp 🫒 oil, ¼ tsp 🧄 garlic powder and ¼ tsp 🧅 onion powder for about 7 minutes.</li><li>Divide equally between meals 3 and 7.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🥬 每批菠菜1袋（284 g），先留出30 g生菠菜给第4盘卷饼；若已在备卷饼时留出，不要重复取。剩余254 g加🫒 油1茶匙、🧄 蒜粉¼茶匙、🧅 洋葱粉¼茶匙。</li><li>炒约7分钟；均分到第3、7盘，每盘相当于127 g生菠菜。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Use 1 bag (284 g) of 🥬 spinach per batch. Reserve 30 g raw for wrap meal 4 unless already set aside during tortilla preparation. Sauté the remaining 254 g with 1 tsp 🫒 oil, ¼ tsp 🧄 garlic powder and ¼ tsp 🧅 onion powder for about 7 minutes.</li><li>Divide equally between meals 3 and 7, equivalent to 127 g raw spinach each.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol class="cooking-source-zh" lang="zh"><li>🫛🥕 豌豆胡萝卜1罐沥干。</li><li>锅内加🫒 油½茶匙，中火炒🍗 鸡肉末半包（227 g）至中心74°C。</li><li>加入豌豆胡萝卜、🧄 蒜粉¼茶匙、🧅 洋葱粉¼茶匙，炒热拌匀，均分到第2、6盘。</li><li>前半周备料时，剩下半包（227 g）生鸡肉末冷冻，留待后半周使用。</li></ol>
@@ -273,12 +273,12 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <ol class="cooking-source-en" lang="en" hidden><li>After 2 minutes, open carefully to avoid steam, stir and check that the centre of the 🥦 broccoli is hot. If needed, heat in additional 30-second intervals until hot throughout. Usually allow about 2–3 minutes total, adjusting for microwave power and doneness.</li><li>Drain excess 💧 water and divide equally between spaghetti meals 1 and 5 (62.5 g frozen weight each), without additional oil or salt.</li></ol>
 </li>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🫑 橙甜椒洗净擦干，取½个（约85 g）去籽、切细条；生切直接使用。剩余半个包好冷藏，留给下批卷饼。</li><li>第4盘铺🌯 大号全麦卷饼皮1片，抹🥣 Chipotle蛋黄酱1茶匙（5 mL）。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Wash and dry 🫑 orange bell pepper; deseed and thinly slice ½ pepper (about 85 g) to use raw. Wrap and refrigerate the remaining half for the next batch.</li><li>Lay 1 large whole-wheat 🌯 tortilla in meal container 4; spread with 1 tsp (5 mL) 🥣 Chipotle mayonnaise.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🥬 取本批284 g菠菜中预留的30 g生菠菜；如还没预留，先取出30 g，余下254 g留给炒菠菜。标注已洗、可即食的无需再洗；否则清洗后充分沥干。</li><li>第4盘铺🌯 大号全麦卷饼皮1片，抹🥣 Chipotle蛋黄酱1茶匙（5 mL）。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Use the 30 g raw 🥬 spinach reserved from this batch’s 284 g bag. If not reserved yet, set aside 30 g and leave 254 g for sautéing. Prewashed ready-to-eat leaves need no further washing; otherwise rinse and dry thoroughly.</li><li>Lay 1 large whole-wheat 🌯 tortilla in meal container 4; spread with 1 tsp (5 mL) 🥣 Chipotle mayonnaise.</li></ol>
 </li>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>将掰碎的🍗 鸡腿、🥚 水煮蛋和🫑 生橙甜椒条放入卷饼皮，卷好。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Add the shredded 🍗 thighs, broken-up 🥚 boiled eggs and 🫑 raw orange bell pepper strips to the tortilla and roll up.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>将干爽的🥬 生菠菜30 g铺在卷饼皮上，加入稍凉的🍗 鸡腿和🥚 水煮蛋，卷好。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Lay 30 g dry raw 🥬 spinach on the tortilla, add the slightly cooled shredded 🍗 thighs and broken-up 🥚 boiled eggs, then roll up.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol class="cooking-source-zh" lang="zh"><li>餐盒入冰箱；🥚 水煮蛋随本批餐冷藏。</li></ol>

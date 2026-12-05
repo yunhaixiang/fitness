@@ -76,7 +76,7 @@ visual: true
 <tr data-price-id="12" data-weekly-cost="7.22">
 <td>菠菜</td>
 <td><a href="https://www.instacart.ca/store/products/347630-popeye-spinach-10-oz">Popeye Superfood Spinach</a><br>284 g / 袋</td>
-<td style="text-align: right;">2袋 / 周</td>
+<td data-en="2 Bags / Week; Reserve 30 g per Bag for the Wrap, Split the Remaining 254 g Between Two Potato Meals">2袋 / 周；每袋留30 g给卷饼，其余254 g均分两顿土豆餐</td>
 <td style="text-align: right;"><a href="https://www.instacart.ca/store/products/347630-popeye-spinach-10-oz">$3.61</a></td>
 </tr>
 <tr data-price-id="13" data-weekly-cost="2.67">
@@ -190,7 +190,6 @@ visual: true
 <td style="text-align: right;">按需补</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/fr/ip/leanfit-sport-creatine-monohydrate-en-poudre-non-aromatis-300-g-5-g-de-cratine-par-portion-certification-informed-choice-cratine-micronise-et-de-quali/6000208594600">$32.97</a></td>
 </tr>
-<tr data-price-id="38" data-weekly-cost="1.17" data-purchase-group="weekly"><td data-en="Orange Bell Pepper">橙甜椒</td><td><a href="https://www.walmart.ca/en/ip/SUNSET-Orange-Pepper-Single-0-12-0-24-KG/6000197381989">SUNSET Orange Pepper</a><br><span data-en="Sold Individually · About 170 g Each">单颗售卖 · 每个约170 g</span></td><td data-en="1 / Week">1个 / 周</td><td><a href="https://www.walmart.ca/en/ip/SUNSET-Orange-Pepper-Single-0-12-0-24-KG/6000197381989">$1.17 / Avg.</a></td></tr>
 <tr data-price-id="43" data-weekly-cost="3.18" data-purchase-group="restock"><td data-en="Curry Roux">咖喱块</td><td><a href="https://www.walmart.ca/en/ip/S-B-Golden-curry-sauce-mix-medium-hot/6000198034558">S&amp;B Golden Curry Sauce Mix Medium Hot</a><br><span data-en="90 g">90 g</span></td><td data-en="72 g / Week; 4 Boxes / 5 Weeks">每周72 g；5周4盒</td><td><a href="https://www.walmart.ca/en/ip/S-B-Golden-curry-sauce-mix-medium-hot/6000198034558">$3.97</a></td></tr>
 <tr data-price-id="meatballs-plan2" data-weekly-cost="3.17" data-purchase-group="restock"><td data-en="Lean Beef Meatballs">瘦牛肉丸</td><td><a href="https://www.walmart.ca/en/ip/Our-Finest-Frozen-Lean-Angus-Meatballs-Appetizers/6000200192499">Our Finest Lean Angus Meatballs</a><br><span data-en="907 g / Bag; At Least 60 Meatballs">907 g / 袋，至少60颗</span></td><td data-en="12 / Week; 6 / Batch; About 1 Bag / 5 Weeks; Keep Frozen">每周12颗；每次做饭6颗；约5周1袋，剩余冷冻</td><td>$15.84</td></tr>
 <tr data-price-id="broccoli-plan2" data-weekly-cost="1.69" data-purchase-group="fortnightly"><td data-en="Frozen Broccoli">冷冻西兰花</td><td><a href="https://www.walmart.ca/en/ip/Great-Value-Frozen-Broccoli-Florets-500-g/6000198574939">Great Value Frozen Broccoli Florets</a><br>500 g / 袋</td><td data-en="1 Bag / 2 Weeks; 250 g / Week; 125 g / Batch; Keep Frozen">每两周1袋；每周250 g；每次做饭125 g；冷冻保存</td><td>$3.37</td></tr>
@@ -198,7 +197,7 @@ visual: true
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$150.86</td>
+<td style="text-align: right;">$149.69</td>
 </tr>
 </tbody>
 </table>
