@@ -6,7 +6,7 @@
     "pasta",
     "rice",
     "potato",
-    "wrap",
+    "bread",
     "pasta",
     "rice",
     "potato"
@@ -43,7 +43,8 @@
     "2026-11-28: Correct potato shopping to one purchase of three 680 g bags every two weeks, grouped as fortnightly. Supersedes alternating two/one weekly purchases. Portions and average weekly cost remain unchanged.",
     "2026-12-05: Current Plan2 soy drink reduced from two1.89 L cartons to one weekly: retain270 mL daily breakfast, remove270 mL between-meal drink. Remove its card and reaggregate energy/macros/minerals from retained meals. Daily vitamin D/B12 decrease2.16/1.08 mcg using existing Canadian soy-label composition; iodine proxy decreases3.56 mcg, rounded displayed range112–127. Historical ALA range cannot be apportioned reliably because no brand-specific ALA composition is stored; mark unknown instead of retaining stale range. Shopping weekly cost decreases$4.98 using existing price (no new quote). Plan1 unchanged.",
     "2026-12-05: Replace two kiwis at each Wednesday–Saturday breakfast with one quarter of a907 g(2 lb) mandarin bag, one kiwi, and113.5 g green seedless grapes. Weekly purchases: one2 lb bag, four individual kiwis, one454 g grape pack. Mandarin edible yield75% is an assumption (~170 g daily); retain existing81.63 g edible SunGold kiwi proxy and treat grape pack mass as fruit for planning (stems unmeasured). Apply minus-one-kiwi plus mandarin/grape composition delta to the rounded historical breakfast, then reaggregate daily macro/mineral/energy totals. D/B12 remain unchanged; unquantified trace iodine contribution not asserted and changes below displayed range precision retained. ALA remains unknown. Mandarin$3.98 from Walmart Canada listing, grape$7.51 user-confirmed, kiwi$0.97 each reused from existing plan. Weekly grocery subtotal$150.86; current Plan2 only, Plan1 retained.",
-    "2026-12-05: Replace each wrap’s half orange bell pepper85 g with30 g raw spinach. Reserve30 g from each existing284 g spinach bag before cooking; sauté remaining254 g and divide between two potato meals127 g each. Weekly spinach purchase remains568 g/two bags; oil and spices unchanged. Remove one weekly pepper and its$1.17 cost. Use existing raw-spinach composition and recorded pepper delta; reaggregate rounded meals. Weekly spinach nutrients conserved before rounding; cooking retention differences unmodeled. Trace iodine change below displayed precision; ALA remains unknown. Use prewashed ready-to-eat spinach as labeled; otherwise rinse and dry. Plan1 unchanged."
+    "2026-12-05: Replace each wrap’s half orange bell pepper85 g with30 g raw spinach. Reserve30 g from each existing284 g spinach bag before cooking; sauté remaining254 g and divide between two potato meals127 g each. Weekly spinach purchase remains568 g/two bags; oil and spices unchanged. Remove one weekly pepper and its$1.17 cost. Use existing raw-spinach composition and recorded pepper delta; reaggregate rounded meals. Weekly spinach nutrients conserved before rounding; cooking retention differences unmodeled. Trace iodine change below displayed precision; ALA remains unknown. Use prewashed ready-to-eat spinach as labeled; otherwise rinse and dry. Plan1 unchanged.",
+    "2026-12-05: User approved replacing meal4 wrap with three whole-wheat bread slices, half drained low-sodium tuna can55 g, one High Liner Signature Cuts Crispy Breaded Haddock fillet87 g, two boiled eggs, raw spinach30 g and Light mayonnaise3 tsp. Recompute sandwich directly from existing ingredient composition. Move both former wrap thighs to potato meals3/7, one116.25 g raw thigh each with its1/8 tsp oil and1/32 tsp iodized salt allocation; dry spices remain unquantified. Weekly8 thighs and12 eggs unchanged. Reaggregate all meal/daily macros and minerals; D/B12/iodine/EPA+DHA adjusted by net new ingredients with historical uncertainty retained. Unlabelled fish micronutrients remain generic estimates, notably iodine. Pantry prices copied from Plan1, not new live quotes. Plan1 retained. Separate haddock loading/removal tasks: frozen,400F,14–16min per manufacturer; air-fryer occupancy enforced independently of salmon, whose8min check remains unchanged."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -645,6 +646,76 @@
         "vitaminB12": -0.0,
         "iodine": -0.3
       }
+    }
+  },
+  "sandwichReplacement": {
+    "recipeUnits": {
+      "bread": 1.5,
+      "tuna": 1,
+      "breadedHaddock": 1,
+      "egg": 2,
+      "spinach": 0.3,
+      "lightMayo": 3
+    },
+    "perSandwich": {
+      "kcal": 685.9,
+      "protein": 43.958,
+      "carbs": 66.309,
+      "fat": 27.717000000000002,
+      "saturatedFat": 5.338900000000001,
+      "fibre": 9.16,
+      "sugar": 5.026000000000001,
+      "sodium": 1160.7,
+      "cholesterol": 427.0,
+      "epaDha": 0.32400285714285715,
+      "calcium": 213.311,
+      "iron": 6.6907499999999995,
+      "potassium": 763.7629999999999,
+      "vitaminD": 6.153535714285715,
+      "vitaminB12": 4.227335714285714,
+      "iodine": 181.477197038961
+    },
+    "addedPerPotatoMeal": {
+      "kcal": 172.4,
+      "protein": 21.622500000000002,
+      "carbs": 0.0,
+      "fat": 9.746250000000002,
+      "saturatedFat": 2.6350000000000007,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodium": 172.5625,
+      "cholesterol": 109.275,
+      "epaDha": 0.05812500000000001,
+      "calcium": 8.137500000000001,
+      "iron": 0.9416250000000002,
+      "potassium": 281.32500000000005,
+      "vitaminD": 0.0,
+      "vitaminB12": 0.709125,
+      "iodine": 15.0523896375
+    },
+    "weeklyChickenThighs": 8,
+    "weeklyEggs": 12,
+    "potatoMealNumbers": [
+      3,
+      7
+    ],
+    "dailyIngredientDelta": {
+      "kcal": 100.95238095238095,
+      "protein": 7.276190476190476,
+      "carbs": 10.333333333333332,
+      "fat": 3.666666666666667,
+      "saturatedFat": 0.31428571428571433,
+      "fibre": 1.5714285714285714,
+      "sugar": 0.9047619047619048,
+      "sodium": 182.85714285714286,
+      "cholesterol": 15.714285714285714,
+      "epaDha": 0.07542938775510204,
+      "calcium": 20.75507942857143,
+      "iron": 0.7499222857142857,
+      "potassium": 69.66464285714285,
+      "vitaminD": 1.3187244897959185,
+      "vitaminB12": 0.7786673469387756,
+      "iodine": 33.60300858256029
     }
   }
 }

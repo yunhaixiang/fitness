@@ -76,7 +76,7 @@ visual: true
 <tr data-price-id="12" data-weekly-cost="7.22">
 <td>菠菜</td>
 <td><a href="https://www.instacart.ca/store/products/347630-popeye-spinach-10-oz">Popeye Superfood Spinach</a><br>284 g / 袋</td>
-<td data-en="2 Bags / Week; Reserve 30 g per Bag for the Wrap, Split the Remaining 254 g Between Two Potato Meals">2袋 / 周；每袋留30 g给卷饼，其余254 g均分两顿土豆餐</td>
+<td data-en="2 Bags / Week; Reserve 30 g per Bag for the Sandwich, Split the Remaining 254 g Between Two Potato Meals">2袋 / 周；每袋留30 g给三明治，其余254 g均分两顿土豆餐</td>
 <td style="text-align: right;"><a href="https://www.instacart.ca/store/products/347630-popeye-spinach-10-oz">$3.61</a></td>
 </tr>
 <tr data-price-id="13" data-weekly-cost="2.67">
@@ -111,18 +111,6 @@ visual: true
 <td><a href="https://www.walmart.ca/en/ip/PRIMO-SPAGHETTI/1YCQ0A4KHLLW">Primo Spaghetti</a><br>454 g / 包</td>
 <td style="text-align: right;">按需补</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/PRIMO-SPAGHETTI/1YCQ0A4KHLLW">$1.27</a></td>
-</tr>
-<tr data-price-id="17">
-<td>全麦卷饼皮</td>
-<td><a href="https://www.walmart.ca/en/ip/Dempster-s-100-Whole-Wheat-Large-Tortillas/6000191270091">Dempster’s 100% Whole Wheat Large Tortillas</a><br>610 g / 袋，10片（61 g / 片）</td>
-<td style="text-align: right;">按需补</td>
-<td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Dempster-s-100-Whole-Wheat-Large-Tortillas/6000191270091">$4.32</a></td>
-</tr>
-<tr data-price-id="18">
-<td>Chipotle蛋黄酱</td>
-<td><a href="https://www.walmart.ca/en/ip/Hellmann-s-Chipotle-Mayonnaise-Mild-Dressing-340ml/5NDTYWNJRQ1Y">Hellmann’s Mild Chipotle Mayonnaise</a><br>340 mL / 瓶</td>
-<td style="text-align: right;">按需补</td>
-<td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Hellmann-s-Chipotle-Mayonnaise-Mild-Dressing-340ml/5NDTYWNJRQ1Y">$5.47</a></td>
 </tr>
 <tr data-price-id="19">
 <td>白米</td>
@@ -193,11 +181,20 @@ visual: true
 <tr data-price-id="43" data-weekly-cost="3.18" data-purchase-group="restock"><td data-en="Curry Roux">咖喱块</td><td><a href="https://www.walmart.ca/en/ip/S-B-Golden-curry-sauce-mix-medium-hot/6000198034558">S&amp;B Golden Curry Sauce Mix Medium Hot</a><br><span data-en="90 g">90 g</span></td><td data-en="72 g / Week; 4 Boxes / 5 Weeks">每周72 g；5周4盒</td><td><a href="https://www.walmart.ca/en/ip/S-B-Golden-curry-sauce-mix-medium-hot/6000198034558">$3.97</a></td></tr>
 <tr data-price-id="meatballs-plan2" data-weekly-cost="3.17" data-purchase-group="restock"><td data-en="Lean Beef Meatballs">瘦牛肉丸</td><td><a href="https://www.walmart.ca/en/ip/Our-Finest-Frozen-Lean-Angus-Meatballs-Appetizers/6000200192499">Our Finest Lean Angus Meatballs</a><br><span data-en="907 g / Bag; At Least 60 Meatballs">907 g / 袋，至少60颗</span></td><td data-en="12 / Week; 6 / Batch; About 1 Bag / 5 Weeks; Keep Frozen">每周12颗；每次做饭6颗；约5周1袋，剩余冷冻</td><td>$15.84</td></tr>
 <tr data-price-id="broccoli-plan2" data-weekly-cost="1.69" data-purchase-group="fortnightly"><td data-en="Frozen Broccoli">冷冻西兰花</td><td><a href="https://www.walmart.ca/en/ip/Great-Value-Frozen-Broccoli-Florets-500-g/6000198574939">Great Value Frozen Broccoli Florets</a><br>500 g / 袋</td><td data-en="1 Bag / 2 Weeks; 250 g / Week; 125 g / Batch; Keep Frozen">每两周1袋；每周250 g；每次做饭125 g；冷冻保存</td><td>$3.37</td></tr>
+<tr data-price-id="36" data-weekly-cost="0.83" data-purchase-group="restock"><td data-en="Whole-Wheat Bread">全麦面包</td><td><a href="https://www.walmart.ca/en/ip/Dempster-s-100-Whole-Wheat-Bread-675-g/6000191268657">Dempster’s 100% Whole Wheat Bread</a><br><span data-en="675 g">675 g</span></td><td data-en="6 Slices / Week; Freeze the Rest">每周6片；剩余冷冻</td><td><a href="https://www.walmart.ca/en/ip/Dempster-s-100-Whole-Wheat-Bread-675-g/6000191268657">$2.68</a></td></tr>
+<tr data-price-id="37" data-weekly-cost="1.24" data-purchase-group="weekly"><td data-en="Low-Sodium Tuna in Water">低钠水浸金枪鱼</td><td><a href="https://www.walmart.ca/en/ip/Clover-LEAF-Low-Sodium-Flaked-Light-Tuna-Skipjack-in-Water/10182386">Clover Leaf Low Sodium Flaked Light Tuna in Water</a><br>170 g</td><td data-en="1 Can / Week">1罐 / 周</td><td><a href="https://www.walmart.ca/en/ip/Clover-LEAF-Low-Sodium-Flaked-Light-Tuna-Skipjack-in-Water/10182386">$1.24</a></td></tr>
+<tr data-price-id="60" data-weekly-cost="5.10" data-purchase-group="restock"><td data-en="Crispy Breaded Haddock">裹粉黑线鳕</td><td><a href="https://www.walmart.ca/en/ip/High-Liner-Signature-Cuts-Crispy-Breaded-Haddock-425-g/6000199850269">High Liner Signature Cuts Crispy Breaded Haddock</a><br><span data-en="425 g · 5 Fillets">425 g · 5块</span></td><td data-en="1 Box / 2.5 Weeks · 2 Fillets / Week">1盒 / 2.5周 · 每周2块</td><td><a href="https://www.walmart.ca/en/ip/High-Liner-Signature-Cuts-Crispy-Breaded-Haddock-425-g/6000199850269">$12.74</a></td></tr>
+<tr data-price-id="48" data-purchase-group="restock">
+<td data-en="Light ½ Fat Mayonnaise">Light ½ Fat蛋黄酱</td>
+<td><a href="https://www.walmart.ca/en/ip/Hellmann-s-Light-Half-Fat-Mayonnaise-Type-Dressing-with-Canadian-Cage-Free-Eggs-750-mL-squeeze-bottle/206910">Hellmann’s Light ½ Fat Mayonnaise</a><br>750 mL / 瓶</td>
+<td style="text-align: right;">按需补</td>
+<td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Hellmann-s-Light-Half-Fat-Mayonnaise-Type-Dressing-with-Canadian-Cage-Free-Eggs-750-mL-squeeze-bottle/206910">$6.47</a></td>
+</tr>
 <tr>
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$149.69</td>
+<td style="text-align: right;">$156.86</td>
 </tr>
 </tbody>
 </table>

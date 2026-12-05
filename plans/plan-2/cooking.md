@@ -79,11 +79,11 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <li class="cooking-task-source">
 <ol lang="zh-CN" class="cooking-source-zh">
 <li>确认熟度后取出：400°F烤27分钟，中心达74°C。</li>
-<li>第4盘2块掰碎；第1、5盘各1块。</li>
+<li>第1、3、5、7盘各放1块鸡腿。</li>
 </ol>
 <ol lang="en" class="cooking-source-en" hidden>
 <li>Check doneness before removing: Roast at 400°F for 27 minutes, to 74°C in the centre.</li>
-<li>Shred 2 thighs for meal 4; place 1 thigh each in meals 1 and 5.</li>
+<li>Place 1 chicken thigh each in meals 1, 3, 5 and 7.</li>
 </ol>
 </li>
 <li class="cooking-task-source">
@@ -138,6 +138,14 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <ol lang="en" class="cooking-source-en" hidden>
 <li>Check doneness before removing: Air-fry 🐟 salmon at 400°F, checking from 8 minutes until cooked through; place one salmon fillet each in meals 1, 3, 5 and 7. Cook in batches if the basket is too small.</li>
 </ol>
+</li>
+<li class="cooking-task-source">
+<ol class="cooking-source-zh" lang="zh"><li>🐠 空气炸锅空闲并达到400°F后，放入冷冻裹粉黑线鳕1块，不额外加油或盐；保持单层，启动后可做其他任务。剩余鱼排保持冷冻。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>When the air fryer is free and at 400°F, load 1 frozen 🐠 breaded haddock fillet in a single layer, without extra oil or salt. Start cooking, then continue other tasks; keep unused fillets frozen.</li></ol>
+</li>
+<li class="cooking-task-source">
+<ol class="cooking-source-zh" lang="zh"><li>🐠 按包装400°F炸14–16分钟，检查熟透后取出，稍凉后用于第4盘三明治；实际按包装及熟度调整，不套用三文鱼8分钟的检查时间。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Air-fry 🐠 at 400°F for 14–16 minutes per package instructions. Check that it is cooked through, remove and cool slightly for sandwich meal 4; follow the actual package and doneness, not the salmon’s 8-minute check.</li></ol>
 </li>
 </ol>
 <h2 id="pot-one" data-en="Pot 1">煮锅一</h2>
@@ -244,8 +252,8 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <h2 id="large-wok" data-en="Wok">大锅</h2>
 <ol>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🥬 每批菠菜1袋（284 g），先留出30 g生菠菜给第4盘卷饼；若已在备卷饼时留出，不要重复取。剩余254 g加🫒 油1茶匙、🧄 蒜粉¼茶匙、🧅 洋葱粉¼茶匙。</li><li>炒约7分钟；均分到第3、7盘，每盘相当于127 g生菠菜。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Use 1 bag (284 g) of 🥬 spinach per batch. Reserve 30 g raw for wrap meal 4 unless already set aside during tortilla preparation. Sauté the remaining 254 g with 1 tsp 🫒 oil, ¼ tsp 🧄 garlic powder and ¼ tsp 🧅 onion powder for about 7 minutes.</li><li>Divide equally between meals 3 and 7, equivalent to 127 g raw spinach each.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🥬 每批菠菜1袋（284 g），先留出30 g生菠菜给第4盘三明治；若已在备三明治时留出，不要重复取。剩余254 g加🫒 油1茶匙、🧄 蒜粉¼茶匙、🧅 洋葱粉¼茶匙。</li><li>炒约7分钟；均分到第3、7盘，每盘相当于127 g生菠菜。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Use 1 bag (284 g) of 🥬 spinach per batch. Reserve 30 g raw for sandwich meal 4 unless already set aside during sandwich preparation. Sauté the remaining 254 g with 1 tsp 🫒 oil, ¼ tsp 🧄 garlic powder and ¼ tsp 🧅 onion powder for about 7 minutes.</li><li>Divide equally between meals 3 and 7, equivalent to 127 g raw spinach each.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol class="cooking-source-zh" lang="zh"><li>🫛🥕 豌豆胡萝卜1罐沥干。</li><li>锅内加🫒 油½茶匙，中火炒🍗 鸡肉末半包（227 g）至中心74°C。</li><li>加入豌豆胡萝卜、🧄 蒜粉¼茶匙、🧅 洋葱粉¼茶匙，炒热拌匀，均分到第2、6盘。</li><li>前半周备料时，剩下半包（227 g）生鸡肉末冷冻，留待后半周使用。</li></ol>
@@ -273,12 +281,12 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <ol class="cooking-source-en" lang="en" hidden><li>After 2 minutes, open carefully to avoid steam, stir and check that the centre of the 🥦 broccoli is hot. If needed, heat in additional 30-second intervals until hot throughout. Usually allow about 2–3 minutes total, adjusting for microwave power and doneness.</li><li>Drain excess 💧 water and divide equally between spaghetti meals 1 and 5 (62.5 g frozen weight each), without additional oil or salt.</li></ol>
 </li>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🥬 取本批284 g菠菜中预留的30 g生菠菜；如还没预留，先取出30 g，余下254 g留给炒菠菜。标注已洗、可即食的无需再洗；否则清洗后充分沥干。</li><li>第4盘铺🌯 大号全麦卷饼皮1片，抹🥣 Chipotle蛋黄酱1茶匙（5 mL）。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Use the 30 g raw 🥬 spinach reserved from this batch’s 284 g bag. If not reserved yet, set aside 30 g and leave 254 g for sautéing. Prewashed ready-to-eat leaves need no further washing; otherwise rinse and dry thoroughly.</li><li>Lay 1 large whole-wheat 🌯 tortilla in meal container 4; spread with 1 tsp (5 mL) 🥣 Chipotle mayonnaise.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🥬 取本批284 g菠菜中预留的30 g生菠菜；如还没预留，先取出30 g，余下254 g留给炒菠菜。标注已洗、可即食的无需再洗；否则清洗后充分沥干。</li><li>第4盘铺🍞 全麦面包3片，量好🥣 Light蛋黄酱3茶匙（15 mL），留待拌金枪鱼鸡蛋。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Use the 30 g raw 🥬 spinach reserved from this batch’s 284 g bag. If not reserved yet, set aside 30 g and leave 254 g for sautéing. Prewashed ready-to-eat leaves need no further washing; otherwise rinse and dry thoroughly.</li><li>Lay out 3 slices of 🍞 whole-wheat bread in meal container 4 and measure 3 tsp (15 mL) 🥣 Light mayonnaise for the tuna and egg filling.</li></ol>
 </li>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>将干爽的🥬 生菠菜30 g铺在卷饼皮上，加入稍凉的🍗 鸡腿和🥚 水煮蛋，卷好。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Lay 30 g dry raw 🥬 spinach on the tortilla, add the slightly cooled shredded 🍗 thighs and broken-up 🥚 boiled eggs, then roll up.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🐟 金枪鱼取½罐（沥干约55 g），与🥚 水煮蛋2个及备好的🥣 Light蛋黄酱拌匀；新开罐剩下的半罐转入密封盒冷藏，周三用完。</li><li>🍞 三片面包做双层：一层放金枪鱼鸡蛋，另一层放稍凉的🐠 裹粉黑线鳕1块及干爽的🥬 菠菜30 g。装不下的鸡蛋放在餐盒旁边。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Mix ½ can 🐟 tuna (about 55 g drained), 2 🥚 boiled eggs and the measured 🥣 Light mayonnaise. Transfer the unused half of a newly opened can to a sealed container, refrigerate and use on Wednesday.</li><li>Use the 3 🍞 bread slices for two layers: tuna and egg in one; 1 slightly cooled 🐠 breaded haddock fillet and 30 g dry 🥬 spinach in the other. Serve any egg that does not fit alongside.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol class="cooking-source-zh" lang="zh"><li>餐盒入冰箱；🥚 水煮蛋随本批餐冷藏。</li></ol>

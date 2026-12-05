@@ -542,8 +542,8 @@
     {
       "id": "salmon",
       "label": [
-        "确认两种鱼熟透、取出",
-        "Check and Remove Both Fish"
+        "确认三文鱼熟透、取出",
+        "Check and Remove Salmon"
       ],
       "note": [
         "按熟度确认；等待期间可做其他任务",
@@ -558,6 +558,48 @@
       "confirmation": true,
       "waitFor": "salmon-start",
       "waitKind": "food"
+    },
+    {
+      "id": "haddock-start",
+      "label": [
+        "放入裹粉黑线鳕",
+        "Load Breaded Haddock"
+      ],
+      "note": [
+        "冷冻直接入锅，400°F",
+        "Cook from frozen at 400°F"
+      ],
+      "group": "air",
+      "before": [
+        "air-heat"
+      ],
+      "link": "#cook-haddock-start",
+      "minutes": 1,
+      "instant": true,
+      "durationHint": 14,
+      "holdsResource": "air",
+      "releasesAt": "haddock"
+    },
+    {
+      "id": "haddock",
+      "label": [
+        "确认黑线鳕熟透、取出",
+        "Check and Remove Haddock"
+      ],
+      "note": [
+        "14–16分钟，按包装及熟度检查",
+        "14–16 minutes; follow package and check doneness"
+      ],
+      "group": "air",
+      "before": [
+        "haddock-start"
+      ],
+      "link": "#cook-haddock",
+      "minutes": 14,
+      "confirmation": true,
+      "waitFor": "haddock-start",
+      "waitKind": "food",
+      "resource": "air"
     },
     {
       "id": "spinach",
@@ -730,8 +772,8 @@
     {
       "id": "prep-bread",
       "label": [
-        "备菠菜、铺卷饼皮、抹酱",
-        "Prepare Spinach, Lay Out Tortilla and Spread Sauce"
+        "备菠菜、铺面包、量蛋黄酱",
+        "Prepare Spinach, Bread and Mayonnaise"
       ],
       "note": [
         "",
@@ -743,10 +785,10 @@
       "minutes": 2
     },
     {
-      "id": "wrap",
+      "id": "sandwich",
       "label": [
-        "卷饼",
-        "Wrap"
+        "组装三明治",
+        "Assemble Sandwich"
       ],
       "note": [
         "",
@@ -755,11 +797,11 @@
       "group": "finish",
       "before": [
         "prep-bread",
-        "chicken",
+        "haddock",
         "peel-eggs"
       ],
-      "link": "#cook-wrap",
-      "minutes": 1
+      "link": "#cook-sandwich",
+      "minutes": 4
     },
     {
       "id": "refrigerate",
@@ -782,7 +824,7 @@
         "spinach",
         "curry",
         "tomato",
-        "wrap",
+        "sandwich",
         "broccoli",
         "meatballs",
         "ground"
@@ -842,7 +884,9 @@
         "air-heat-start",
         "air-heat",
         "salmon-start",
-        "salmon"
+        "salmon",
+        "haddock-start",
+        "haddock"
       ]
     ],
     [
@@ -894,7 +938,7 @@
         "broccoli-start",
         "broccoli",
         "prep-bread",
-        "wrap",
+        "sandwich",
         "refrigerate",
         "clean"
       ]

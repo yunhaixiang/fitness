@@ -3,7 +3,7 @@
     "fruit_breakfast",
     "kiwi_breakfast",
     "potato",
-    "wrap",
+    "bread",
     "rice",
     "pasta"
   ],
@@ -98,33 +98,18 @@
     },
     "potato": {
       "label": "周一午／周三午／周四晚／周六晚",
-      "kcal": "702",
-      "protein": "55.6",
-      "fat": "26.3",
-      "saturatedFat": "7.7",
+      "kcal": "874",
+      "protein": "77.2",
+      "fat": "36.0",
+      "saturatedFat": "10.3",
       "carbs": "55.7",
       "fibre": "8.7",
       "sugar": "10.7",
-      "cholesterol": "128",
-      "sodium": "868",
-      "calcium": "198",
-      "iron": "7.1",
-      "potassium": "2867"
-    },
-    "wrap": {
-      "label": "周一晚／周五午",
-      "kcal": "699",
-      "protein": "61.7",
-      "fat": "35.4",
-      "saturatedFat": "8.6",
-      "carbs": "33.3",
-      "fibre": "4.6",
-      "sugar": "1.7",
-      "cholesterol": "605",
-      "sodium": "810",
-      "calcium": "137",
-      "iron": "6.0",
-      "potassium": "1081"
+      "cholesterol": "237",
+      "sodium": "1041",
+      "calcium": "206",
+      "iron": "8.0",
+      "potassium": "3148"
     },
     "rice": {
       "label": "周日晚／周二晚／周四午／周六午",
@@ -155,6 +140,21 @@
       "calcium": "112",
       "iron": "4.6",
       "potassium": "1705"
+    },
+    "bread": {
+      "label": "周一晚／周五午",
+      "kcal": "686",
+      "protein": "44.0",
+      "fat": "27.7",
+      "saturatedFat": "5.3",
+      "carbs": "66.3",
+      "fibre": "9.2",
+      "sugar": "5.0",
+      "cholesterol": "427",
+      "sodium": "1161",
+      "calcium": "213",
+      "iron": "6.7",
+      "potassium": "764"
     }
   }
 }

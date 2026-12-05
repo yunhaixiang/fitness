@@ -10,7 +10,7 @@ const {derive}=require('../assets/cooking-progress');
 test('restored repeating menu has fourteen meals, old quantities and independent nutrition',()=>{
  const schedule=read('_includes/meal-plans/plan-2/diet-schedule.html');
  const keys=[...schedule.matchAll(/data-nutrition-key="([^"]+)"/g)].map(x=>x[1]);
- const half=['pasta','rice','potato','wrap','pasta','rice','potato'];
+ const half=['pasta','rice','potato','bread','pasta','rice','potato'];
  assert.deepEqual(keys,[...half,...half]);
  assert.equal((schedule.match(/data-drink="sparkling-ice"/g)||[]).length,2);
  for(const k of keys)assert.ok(data.meals[k]);
@@ -52,7 +52,7 @@ test('restored shopping subtotal matches its own groceries, and current menu is 
  const sum=[...text.matchAll(/data-weekly-cost="([\d.]+)"/g)].reduce((s,m)=>s+ +m[1],0);
  const total=+text.split('每周合计')[1].match(/\$([\d.]+)/)[1];
  assert.ok(Math.abs(sum-total)<.01);
- assert.doesNotMatch(text,/金枪鱼|水饺|扁米粉/);
+ assert.doesNotMatch(text,/水饺|扁米粉/);
  assert.match(text,/4盒（8块）\/ 周/);
  assert.match(text,/12个 \/ 盒/);
  assert.match(text, /data-price-id="5" data-weekly-cost="3.93" data-purchase-group="weekly"/);
@@ -66,17 +66,21 @@ test('restored shopping subtotal matches its own groceries, and current menu is 
  assert.match(read('plans/plan-2/cooking.md'), /鸡蛋6个/);
 });
 
-test('Plan 2 uses eight salmon portions, no haddock, and twelve eggs weekly',()=>{
+test('Plan 2 uses eight salmon portions, two breaded haddock portions, and twelve eggs weekly',()=>{
  const schedule=read('_includes/meal-plans/plan-2/diet-schedule.html');
  assert.equal((schedule.match(/三文鱼1块/g)||[]).length,8);
  assert.equal((schedule.match(/水煮蛋2个/g)||[]).length*2,12);
  const shopping=read('plans/plan-2/shopping.md');
  const cooking=read('plans/plan-2/cooking.md');
- for(const text of [schedule,shopping,cooking,read('_includes/meal-plans/plan-2/nutrition-meal-summary.html')])assert.doesNotMatch(text,/haddock|黑线鳕|tilapia|罗非鱼/i);
+ for(const text of [schedule,shopping,cooking,read('_includes/meal-plans/plan-2/nutrition-meal-summary.html')])assert.doesNotMatch(text,/tilapia|罗非鱼/i);
  assert.match(shopping,/4盒（8块）\/ 周/);
  assert.match(cooking,/三文鱼4块（约640 g）/);
  assert.match(cooking,/放第1、3、5、7盘，各1块/);
- assert.ok(!definition.nodes.some(n=>n.id==='haddock'));
+ assert.ok(definition.nodes.some(n=>n.id==='haddock'));
+ assert.equal(+data.meals.bread.kcal,686);
+ assert.equal(+data.meals.potato.kcal,874);
+ assert.equal((schedule.match(/鸡腿1块|鸡大腿肉1块/g)||[]).length,8);
+ assert.deepEqual(definition.nodes.find(n=>n.id==='sandwich').before,['prep-bread','haddock','peel-eggs']);
  assert.equal(+data.meals.pasta.kcal,721);
  assert.equal(+data.meals.pasta.protein,65.6);
 });
@@ -129,4 +133,17 @@ test('separate curry saucepan stages do not require chicken and reserve the pan 
  assert.ok(available(done).includes('tomato'));
  assert.ok(nodes.find(n=>n.id==='refrigerate').before.includes('ground'));
  assert.doesNotMatch(read('plans/plan-2/cooking.md'),/鸡肉末锅中加入|water to the ground chicken pan|留在锅中待加咖喱/);
+});
+
+test('sandwich haddock and salmon share the fryer without blocking early bread preparation', () => {
+ const available=done=>derive(definition.nodes,done).available.map(n=>n.id);
+ const ready=['air-heat-start','air-heat','prep-salmon'];
+ assert.ok(available(ready).includes('haddock-start'));
+ assert.ok(available(ready).includes('salmon-start'));
+ assert.ok(!available([...ready,'salmon-start']).includes('haddock-start'));
+ assert.ok(!available([...ready,'haddock-start']).includes('salmon-start'));
+ assert.ok(available([...ready,'salmon-start','salmon']).includes('haddock-start'));
+ assert.ok(available([...ready,'haddock-start','haddock']).includes('salmon-start'));
+ assert.ok(available([]).includes('prep-bread'));
+ assert.ok(available([...ready,'prep-bread','haddock-start','haddock','egg-water-start','egg-water','eggs-start','eggs','peel-eggs']).includes('sandwich'));
 });
