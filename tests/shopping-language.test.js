@@ -30,9 +30,9 @@ for (const file of ['shopping.md', 'plans/plan-2/shopping.md']) {
 test('Plan 2 uses whole little-potato bags and the same weekly drink as Plan 1', () => {
   const shopping = read('plans/plan-2/shopping.md');
   assert.match(shopping, /The Little Potato Company Little Yellows/);
-  assert.match(shopping, /data-price-id="9" data-weekly-cost="4.47" data-purchase-group="fortnightly"/);
-  assert.match(shopping, /Buy 3 Bags Every 2 Weeks; 510 g \/ Batch, 255 g \/ Meal/);
-  assert.match(read('plans/plan-2/cooking.md'), /Wash 510 g \(¾ of a 680 g bag\)/);
+  assert.match(shopping, /data-price-id="9" data-weekly-cost="2.98" data-purchase-group="weekly"/);
+  assert.match(shopping, /1 Bag \/ Week; 340 g \/ Batch, 170 g \/ Meal/);
+  assert.match(read('plans/plan-2/cooking.md'), /Wash 340 g \(½ of a 680 g bag\)/);
   assert.doesNotMatch(shopping + read('plans/plan-2/diet.md'), /Fuze|Organic Yellow Potatoes/);
   const row = html => html.match(/<tr data-price-id="8"[\s\S]*?<\/tr>/)[0];
   assert.equal(row(shopping), row(read('shopping.md')));

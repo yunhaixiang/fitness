@@ -66,7 +66,7 @@ visual: true
 <td style="text-align: right;">1瓶 / 周</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Orange-Mango-503ml/6000190578527">$1.27</a></td>
 </tr>
-<tr data-price-id="9" data-weekly-cost="4.47" data-purchase-group="fortnightly"><td>土豆</td><td><a href="https://www.walmart.ca/en/ip/The-Little-Potato-Company-Fresh-Little-Potatoes-1-5lb-Little-Yellows-Fresh-yellow-potatoes/6000201597418">The Little Potato Company Little Yellows</a><br><span data-en="680 g / Bag">680 g / 袋</span></td><td data-en="Buy 3 Bags Every 2 Weeks; 510 g / Batch, 255 g / Meal">每两周买一次，每次3袋；每次做饭510 g，每餐255 g</td><td><a href="https://www.walmart.ca/en/ip/The-Little-Potato-Company-Fresh-Little-Potatoes-1-5lb-Little-Yellows-Fresh-yellow-potatoes/6000201597418">$2.98</a></td></tr>
+<tr data-price-id="9" data-weekly-cost="2.98" data-purchase-group="weekly"><td>土豆</td><td><a href="https://www.walmart.ca/en/ip/The-Little-Potato-Company-Fresh-Little-Potatoes-1-5lb-Little-Yellows-Fresh-yellow-potatoes/6000201597418">The Little Potato Company Little Yellows</a><br><span data-en="680 g / Bag">680 g / 袋</span></td><td data-en="1 Bag / Week; 340 g / Batch, 170 g / Meal">每周1袋；每次做饭340 g，每餐170 g</td><td><a href="https://www.walmart.ca/en/ip/The-Little-Potato-Company-Fresh-Little-Potatoes-1-5lb-Little-Yellows-Fresh-yellow-potatoes/6000201597418">$2.98</a></td></tr>
 <tr data-price-id="10" data-weekly-cost="2.74">
 <td>豌豆，胡萝卜</td>
 <td><a href="https://www.walmart.ca/en/ip/Great-Value-Peas-and-Carrots-398-mL/5YDQIJZT1APQ">Great Value Peas and Carrots</a><br>398 mL / 罐</td>
@@ -194,7 +194,7 @@ visual: true
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$156.86</td>
+<td style="text-align: right;">$155.37</td>
 </tr>
 </tbody>
 </table>

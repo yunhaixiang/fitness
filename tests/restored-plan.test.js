@@ -78,7 +78,7 @@ test('Plan 2 uses eight salmon portions, two breaded haddock portions, and twelv
  assert.match(cooking,/放第1、3、5、7盘，各1块/);
  assert.ok(definition.nodes.some(n=>n.id==='haddock'));
  assert.equal(+data.meals.bread.kcal,686);
- assert.equal(+data.meals.potato.kcal,874);
+ assert.equal(+data.meals.potato.kcal,812);
  assert.equal((schedule.match(/鸡腿1块|鸡大腿肉1块/g)||[]).length,8);
  assert.deepEqual(definition.nodes.find(n=>n.id==='sandwich').before,['prep-bread','haddock','peel-eggs']);
  assert.equal(+data.meals.pasta.kcal,721);

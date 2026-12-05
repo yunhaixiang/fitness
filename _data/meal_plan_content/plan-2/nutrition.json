@@ -98,18 +98,18 @@
     },
     "potato": {
       "label": "周一午／周三午／周四晚／周六晚",
-      "kcal": "874",
-      "protein": "77.2",
+      "kcal": "812",
+      "protein": "75.7",
       "fat": "36.0",
       "saturatedFat": "10.3",
-      "carbs": "55.7",
-      "fibre": "8.7",
-      "sugar": "10.7",
+      "carbs": "43.3",
+      "fibre": "7.2",
+      "sugar": "9.9",
       "cholesterol": "237",
       "sodium": "1041",
-      "calcium": "206",
-      "iron": "8.0",
-      "potassium": "3148"
+      "calcium": "196",
+      "iron": "7.3",
+      "potassium": "2787"
     },
     "rice": {
       "label": "周日晚／周二晚／周四午／周六午",
