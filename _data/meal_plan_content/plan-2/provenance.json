@@ -45,7 +45,8 @@
     "2026-12-05: Replace two kiwis at each Wednesday–Saturday breakfast with one quarter of a907 g(2 lb) mandarin bag, one kiwi, and113.5 g green seedless grapes. Weekly purchases: one2 lb bag, four individual kiwis, one454 g grape pack. Mandarin edible yield75% is an assumption (~170 g daily); retain existing81.63 g edible SunGold kiwi proxy and treat grape pack mass as fruit for planning (stems unmeasured). Apply minus-one-kiwi plus mandarin/grape composition delta to the rounded historical breakfast, then reaggregate daily macro/mineral/energy totals. D/B12 remain unchanged; unquantified trace iodine contribution not asserted and changes below displayed range precision retained. ALA remains unknown. Mandarin$3.98 from Walmart Canada listing, grape$7.51 user-confirmed, kiwi$0.97 each reused from existing plan. Weekly grocery subtotal$150.86; current Plan2 only, Plan1 retained.",
     "2026-12-05: Replace each wrap’s half orange bell pepper85 g with30 g raw spinach. Reserve30 g from each existing284 g spinach bag before cooking; sauté remaining254 g and divide between two potato meals127 g each. Weekly spinach purchase remains568 g/two bags; oil and spices unchanged. Remove one weekly pepper and its$1.17 cost. Use existing raw-spinach composition and recorded pepper delta; reaggregate rounded meals. Weekly spinach nutrients conserved before rounding; cooking retention differences unmodeled. Trace iodine change below displayed precision; ALA remains unknown. Use prewashed ready-to-eat spinach as labeled; otherwise rinse and dry. Plan1 unchanged.",
     "2026-12-05: User approved replacing meal4 wrap with three whole-wheat bread slices, half drained low-sodium tuna can55 g, one High Liner Signature Cuts Crispy Breaded Haddock fillet87 g, two boiled eggs, raw spinach30 g and Light mayonnaise3 tsp. Recompute sandwich directly from existing ingredient composition. Move both former wrap thighs to potato meals3/7, one116.25 g raw thigh each with its1/8 tsp oil and1/32 tsp iodized salt allocation; dry spices remain unquantified. Weekly8 thighs and12 eggs unchanged. Reaggregate all meal/daily macros and minerals; D/B12/iodine/EPA+DHA adjusted by net new ingredients with historical uncertainty retained. Unlabelled fish micronutrients remain generic estimates, notably iodine. Pantry prices copied from Plan1, not new live quotes. Plan1 retained. Separate haddock loading/removal tasks: frozen,400F,14–16min per manufacturer; air-fryer occupancy enforced independently of salmon, whose8min check remains unchanged.",
-    "2026-12-05: Reduce current-plan Little Potato Company potatoes to one680 g bag weekly, half340 g per cooking batch,170 g per potato meal. Subtract85 g from each of four weekly potato meals using the existing composition; keep chicken/salmon/ribs/oil/salt unchanged. Reaggregate daily nutrients and energy. Iodine delta-0.24 mcg/day is below the precision of the historical displayed range; retain range. Shopping moves from fortnightly to weekly, average cost$4.47 to$2.98 using existing price. Plan1 unchanged."
+    "2026-12-05: Reduce current-plan Little Potato Company potatoes to one680 g bag weekly, half340 g per cooking batch,170 g per potato meal. Subtract85 g from each of four weekly potato meals using the existing composition; keep chicken/salmon/ribs/oil/salt unchanged. Reaggregate daily nutrients and energy. Iodine delta-0.24 mcg/day is below the precision of the historical displayed range; retain range. Shopping moves from fortnightly to weekly, average cost$4.47 to$2.98 using existing price. Plan1 unchanged.",
+    "2026-12-05: User approved swapping one116.25 g chicken thigh per potato meal (including its1/8 tsp oil and1/32 tsp salt) with three meatballs from each rice meal. Chicken now meals1/2/5/6, meatballs3/7. Weekly protein-food quantities unchanged. User then chose120 mL dry rice per batch (~90 g using existing density proxy),45 g per rice meal,180 g weekly; replaces proposed50 g per meal. Rice cooker water scaled from existing equal-volume method to120 mL. Apply swap and minus15 g dry rice per rice meal, reaggregate daily macros/minerals and energy. D/B12/EPA+DHA unchanged, iodine reduction below displayed range precision. Plan1 unchanged."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -742,6 +743,60 @@
       "vitaminD": -0.0,
       "vitaminB12": -0.0,
       "iodine": -0.425
+    }
+  },
+  "ricePotatoProteinSwap": {
+    "riceGramsPerMeal": 45,
+    "riceGramsPerBatch": 90,
+    "riceMlPerBatch": 120,
+    "riceGramsPerWeek": 180,
+    "chickenMeals": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "meatballMeals": [
+      3,
+      7
+    ],
+    "mealDeltas": {
+      "rice": {
+        "kcal": 42.650000000000006,
+        "protein": 11.553000000000003,
+        "carbs": -13.5,
+        "fat": 6.147250000000001,
+        "saturatedFat": 0.8580000000000007,
+        "fibre": -0.6950000000000001,
+        "sugar": -0.018,
+        "sodium": -8.1875,
+        "cholesterol": 81.775,
+        "epaDha": 0.05812500000000001,
+        "calcium": -30.062499999999996,
+        "iron": 0.06937500000000019,
+        "potassium": 138.27500000000003,
+        "vitaminD": -0.0425,
+        "vitaminB12": 0.284125,
+        "iodine": 12.3023896375
+      },
+      "potato": {
+        "kcal": -97.4,
+        "protein": -12.622500000000002,
+        "carbs": 1.5,
+        "fat": -6.246250000000002,
+        "saturatedFat": -0.8850000000000007,
+        "fibre": 0.5,
+        "sugar": 0.0,
+        "sodium": 7.4375,
+        "cholesterol": -81.775,
+        "epaDha": -0.05812500000000001,
+        "calcium": 25.862499999999997,
+        "iron": -0.18937500000000018,
+        "potassium": -155.52500000000003,
+        "vitaminD": 0.0425,
+        "vitaminB12": -0.284125,
+        "iodine": -12.332389637499999
+      }
     }
   }
 }

@@ -231,8 +231,8 @@
         "Check and Remove Meatballs"
       ],
       "note": [
-        "1分半后检查热透，第2、6盘各3颗",
-        "Check after 1½ minutes; 3 each for meals 2 and 6"
+        "1分半后检查热透，第3、7盘各3颗",
+        "Check after 1½ minutes; 3 each for meals 3 and 7"
       ],
       "group": "finish",
       "before": [

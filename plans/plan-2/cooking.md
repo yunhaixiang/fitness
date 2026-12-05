@@ -13,15 +13,15 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <h2 id="rice" data-en="Rice Cooker">电饭煲</h2>
 <ol>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🍚 干米120 g（约160 mL；首次称重核对刻度）淘洗沥干。</li><li>加💧 水约160 mL，放入电饭煲。</li><li>启动White Rice白米模式，完成启动后勾选。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>Rinse and drain 120 g (about 160 mL; calibrate the cup by weighing once) 🍚 dry rice.</li><li>Add about 160 mL 💧 water to the rice cooker.</li><li>Start White Rice mode and check this step once the cooker is running.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🍚 干米90 g（约120 mL；首次称重核对刻度）淘洗沥干。</li><li>加💧 水约120 mL，放入电饭煲。</li><li>启动White Rice白米模式，完成启动后勾选。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>Rinse and drain 90 g (about 120 mL; calibrate the cup by weighing once) 🍚 dry rice.</li><li>Add about 120 mL 💧 water to the rice cooker.</li><li>Start White Rice mode and check this step once the cooker is running.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol lang="zh-CN" class="cooking-source-zh">
-<li>约50分钟后，确认电饭煲完成煮饭，再开盖松散，直接均分到第2、6盘，每份对应生米60 g；留在餐盘中待浇咖喱，不放入炒锅。</li>
+<li>约50分钟后，确认电饭煲完成煮饭，再开盖松散，直接均分到第2、6盘，每份对应生米45 g；留在餐盘中待浇咖喱，不放入炒锅。</li>
 </ol>
 <ol lang="en" class="cooking-source-en" hidden>
-<li>After about 50 minutes, confirm the rice cycle is complete, then fluff and divide the 🍚 rice directly between meals 2 and 6 (60 g dry rice each). Leave it in the containers for the curry topping; do not transfer it to the frying pan.</li>
+<li>After about 50 minutes, confirm the rice cycle is complete, then fluff and divide the 🍚 rice directly between meals 2 and 6 (45 g dry rice each). Leave it in the containers for the curry topping; do not transfer it to the frying pan.</li>
 </ol>
 </li>
 </ol>
@@ -79,11 +79,11 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <li class="cooking-task-source">
 <ol lang="zh-CN" class="cooking-source-zh">
 <li>确认熟度后取出：400°F烤27分钟，中心达74°C。</li>
-<li>第1、3、5、7盘各放1块鸡腿。</li>
+<li>第1、2、5、6盘各放1块鸡腿。</li>
 </ol>
 <ol lang="en" class="cooking-source-en" hidden>
 <li>Check doneness before removing: Roast at 400°F for 27 minutes, to 74°C in the centre.</li>
-<li>Place 1 chicken thigh each in meals 1, 3, 5 and 7.</li>
+<li>Place 1 chicken thigh each in meals 1, 2, 5 and 6.</li>
 </ol>
 </li>
 <li class="cooking-task-source">
@@ -269,8 +269,8 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <ol class="cooking-source-en" lang="en" hidden><li>Place 6 frozen fully cooked 🧆 meatballs in a single layer in a microwave-safe container; cover with a vented microwave-safe lid and keep the remainder frozen.</li><li>Microwave for 1½ minutes; other tasks can be done after starting.</li></ol>
 </li>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🧆 1分半后取出，注意蒸汽；确认中心热透，未热透则继续短时加热并检查。</li><li>第2、6盘各放3颗，搭配咖喱米饭。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>After 1½ minutes, remove carefully and watch for steam. Check that the 🧆 centres are thoroughly hot; if needed, continue in short intervals and check again.</li><li>Place 3 each in meals 2 and 6 with the curry rice.</li></ol>
+<ol class="cooking-source-zh" lang="zh"><li>🧆 1分半后取出，注意蒸汽；确认中心热透，未热透则继续短时加热并检查。</li><li>第3、7盘各放3颗，搭配土豆。</li></ol>
+<ol class="cooking-source-en" lang="en" hidden><li>After 1½ minutes, remove carefully and watch for steam. Check that the 🧆 centres are thoroughly hot; if needed, continue in short intervals and check again.</li><li>Place 3 each in meals 3 and 7 with the potatoes.</li></ol>
 </li>
 <li class="cooking-task-source">
 <ol class="cooking-source-zh" lang="zh"><li>🥦 取冷冻西兰花125 g（500 g袋的¼），不用提前解冻，倒入微波炉适用的碗；剩余密封继续冷冻。</li><li>加入💧 水1汤匙（15 mL，＝3茶匙），盖上可微波盖并留排气口；高火先微波2分钟。不连普通包装袋加热；包装有明确水量和时间时以包装为准。</li></ol>
