@@ -84,6 +84,7 @@
       const hasSnack = Boolean(nutrition[snackKey] && nutrition[snackKey].kind !== 'drink');
       const key = beverage ? (nutrition[snackKey] ? snackKey : 'outside_drink') : `${fruitKey}_breakfast`;
       const meal = nutrition[key];
+      if (!meal) return null;
       const card = make('article', `diet-meal-card diet-kind-${beverage ? 'beverage' : 'breakfast'}`);
       const top = make('div', 'diet-meal-top');
       const when = make('div', 'diet-meal-when');
@@ -150,7 +151,8 @@
         list.append(card);
         window.fitnessMealActivities.append(list, dayIndex, mealKind);
       }
-      list.append(dailyCard(dayIndex, true));
+      const beverageCard = dailyCard(dayIndex, true);
+      if (beverageCard) list.append(beverageCard);
       week.append(list);
       grid.append(week);
       panels.push(week);

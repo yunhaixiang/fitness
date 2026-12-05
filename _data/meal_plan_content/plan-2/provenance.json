@@ -40,7 +40,8 @@
     "2026-11-22: Reorder each current-plan batch as spaghetti, curry rice, potato, wrap, spaghetti, curry rice, potato. Keep wrap in the middle. Update weekly schedule, seven-meal summary, nutrition date labels, broccoli allocation and all bilingual cooking destinations including task notes. First two weekly meals still share Sparkling Ice. Ingredients, amounts, weekly nutrition and prep schedule unchanged.",
     "2026-11-27: Replace each175 g tilapia fillet in the four weekly potato meals with one160 g Coho salmon portion, using the existing Plan2 salmon size and nutrient composition proxies. All other food portions and seasonings retained. Salmon now8 portions /4 two-piece320 g trays weekly; remove tilapia from shopping. Existing user-confirmed salmon price$10.47/tray reused, not a new live quote. Apply fish-only delta to rounded historical potato estimates, reaggregate daily macros/minerals/energy; adjust historical D/B12/iodine/EPA+DHA totals by four fish deltas per week. Plan1 unchanged. Air fryer: four salmon portions per batch, check from8 minutes and continue until cooked through; split batches if needed.",
     "2026-11-27: Reduce each potato meal from340 g to255 g raw potatoes. Each cooking batch510 g, four meals1020 g weekly, exactly three680 g Little Yellows bags per two weeks. Alternate purchasing two bags and one bag weekly; existing$2.98/bag gives$4.47 average weekly cost. Salmon, oil, seasonings and all other ingredients unchanged. Subtract85 g using existing potato composition proxies and reaggregate rounded meals/daily energy and nutrients. Iodine decrease~0.24 mcg/day is below the displayed whole-microgram range precision; retain existing range. Plan1 unchanged.",
-    "2026-11-28: Correct potato shopping to one purchase of three 680 g bags every two weeks, grouped as fortnightly. Supersedes alternating two/one weekly purchases. Portions and average weekly cost remain unchanged."
+    "2026-11-28: Correct potato shopping to one purchase of three 680 g bags every two weeks, grouped as fortnightly. Supersedes alternating two/one weekly purchases. Portions and average weekly cost remain unchanged.",
+    "2026-12-05: Current Plan2 soy drink reduced from two1.89 L cartons to one weekly: retain270 mL daily breakfast, remove270 mL between-meal drink. Remove its card and reaggregate energy/macros/minerals from retained meals. Daily vitamin D/B12 decrease2.16/1.08 mcg using existing Canadian soy-label composition; iodine proxy decreases3.56 mcg, rounded displayed range112–127. Historical ALA range cannot be apportioned reliably because no brand-specific ALA composition is stored; mark unknown instead of retaining stale range. Shopping weekly cost decreases$4.98 using existing price (no new quote). Plan1 unchanged."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -449,5 +450,32 @@
       "vitaminB12": -0.0,
       "iodine": -0.425
     }
+  },
+  "removedDailySoyDrink": {
+    "label": "餐外饮品",
+    "foodZh": "无糖豆奶 270 mL",
+    "foodEn": "270 mL unsweetened soy milk",
+    "kcal": "97",
+    "protein": "8.6",
+    "fat": "4.8",
+    "saturatedFat": "0.5",
+    "carbs": "4.3",
+    "fibre": "2.1",
+    "sugar": "1.1",
+    "cholesterol": "0",
+    "sodium": "97",
+    "calcium": "323",
+    "iron": "0.9",
+    "potassium": "377",
+    "foodItems": [
+      {
+        "emoji": "🥛",
+        "zh": "无糖豆奶 270 mL",
+        "en": "Unsweetened soy milk 270 mL"
+      }
+    ],
+    "vitaminD": 2.16,
+    "vitaminB12": 1.08,
+    "iodine": 3.5555544
   }
 }

@@ -2,7 +2,6 @@
   "order": [
     "fruit_breakfast",
     "kiwi_breakfast",
-    "outside_drink",
     "potato",
     "wrap",
     "rice",
@@ -84,30 +83,6 @@
           "emoji": "🥝",
           "zh": "奇异果 2个",
           "en": "2 kiwis"
-        }
-      ]
-    },
-    "outside_drink": {
-      "label": "餐外饮品",
-      "foodZh": "无糖豆奶 270 mL",
-      "foodEn": "270 mL unsweetened soy milk",
-      "kcal": "97",
-      "protein": "8.6",
-      "fat": "4.8",
-      "saturatedFat": "0.5",
-      "carbs": "4.3",
-      "fibre": "2.1",
-      "sugar": "1.1",
-      "cholesterol": "0",
-      "sodium": "97",
-      "calcium": "323",
-      "iron": "0.9",
-      "potassium": "377",
-      "foodItems": [
-        {
-          "emoji": "🥛",
-          "zh": "无糖豆奶 270 mL",
-          "en": "Unsweetened soy milk 270 mL"
         }
       ]
     },

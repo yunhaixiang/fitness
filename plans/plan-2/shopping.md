@@ -48,10 +48,10 @@ visual: true
 <td data-en="1 Carton / Week">1盒 / 周</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Great-Value-Large-Eggs/10052944">$3.93</a></td>
 </tr>
-<tr data-price-id="6" data-weekly-cost="9.96">
+<tr data-price-id="6" data-weekly-cost="4.98" data-purchase-group="weekly">
 <td>无糖豆奶</td>
 <td><a href="https://www.walmart.ca/en/ip/Silk-Soy-Milk-Alternative-Unsweetened-Dairy-Free-of-protein/6000190182706">Silk Soy Milk Alternative Unsweetened</a><br>1.89 L / 桶</td>
-<td style="text-align: right;">2桶 / 周（1桶用于早餐，1桶作为餐外饮品）</td>
+<td data-en="1 Carton / Week; 270 mL at Breakfast Daily">1桶 / 周；每天早餐270 mL</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Silk-Soy-Milk-Alternative-Unsweetened-Dairy-Free-of-protein/6000190182706">$4.98</a></td>
 </tr>
 <tr data-price-id="7" data-weekly-cost="6.94">
@@ -189,7 +189,7 @@ visual: true
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$148.23</td>
+<td style="text-align: right;">$143.25</td>
 </tr>
 </tbody>
 </table>
