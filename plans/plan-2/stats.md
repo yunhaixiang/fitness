@@ -12,7 +12,7 @@ nutrition: true
 
 <figure class="nutrition-overview" aria-label="每日能量与每周赤字或盈余">
   <div class="nutrition-overview-main">
-    <div class="nutrition-ring" style="--intake-share:81.0%" aria-label="每日摄入与消耗">
+    <div class="nutrition-ring" style="--intake-share:82.2%" aria-label="每日摄入与消耗">
       <div class="nutrition-ring-center">
         <span data-energy-label="dailyDeficit">日均能量差</span>
         <strong data-energy="dailyDeficit">— <small>kcal／天</small></strong>
@@ -20,7 +20,7 @@ nutrition: true
     </div>
     <div class="nutrition-overview-key">
       <p class="nutrition-overview-eyebrow">能量概览 · 不含放纵餐</p>
-      <div class="nutrition-key-row nutrition-key-intake"><span>日均摄入</span><strong>1,833 <small>kcal／天</small></strong></div>
+      <div class="nutrition-key-row nutrition-key-intake"><span>日均摄入</span><strong>1,859 <small>kcal／天</small></strong></div>
       <div class="nutrition-key-row nutrition-key-burn"><span>日均消耗</span><strong data-energy="dailyBurn">— <small>kcal／天</small></strong></div>
       <div class="nutrition-key-row nutrition-key-deficit"><span data-energy-label="dailyDeficit">日均能量差</span><strong data-energy="dailyDeficit">— <small>kcal／天</small></strong></div>
       <div class="nutrition-key-row"><span data-energy-label="weeklyDeficit">每周能量差</span><strong data-energy="weeklyDeficit">— <small>kcal</small></strong></div>
@@ -107,27 +107,27 @@ nutrition: true
 <tbody>
 <tr data-nutrient="energy">
 <td>热量</td>
-<td style="text-align: right;">1,833 kcal</td>
+<td style="text-align: right;">1,859 kcal</td>
 <td>—</td>
 </tr>
 <tr data-macro="protein" data-nutrient="protein">
 <td>蛋白质</td>
-<td style="text-align: right;">136.3 g</td>
+<td style="text-align: right;">137.1 g</td>
 <td>—</td>
 </tr>
 <tr data-macro="fat" data-nutrient="fat">
 <td>总脂肪</td>
-<td style="text-align: right;">63.3 g</td>
+<td style="text-align: right;">65.6 g</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="saturatedFat">
 <td>饱和脂肪</td>
-<td style="text-align: right;">17.6 g</td>
+<td style="text-align: right;">17.8 g</td>
 <td>—</td>
 </tr>
 <tr data-macro="carbs" data-nutrient="carbs">
 <td>碳水化合物</td>
-<td style="text-align: right;">195.1 g</td>
+<td style="text-align: right;">196.0 g</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="fibre">
@@ -137,7 +137,7 @@ nutrition: true
 </tr>
 <tr data-nutrient="sugar">
 <td>总糖</td>
-<td style="text-align: right;">56.4 g</td>
+<td style="text-align: right;">56.7 g</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="addedSugar">
@@ -147,7 +147,7 @@ nutrition: true
 </tr>
 <tr data-nutrient="cholesterol">
 <td>膳食胆固醇</td>
-<td style="text-align: right;">664 mg</td>
+<td style="text-align: right;">665 mg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="sodium">
@@ -162,12 +162,12 @@ nutrition: true
 </tr>
 <tr data-nutrient="iron">
 <td>铁</td>
-<td style="text-align: right;">18.0 mg</td>
+<td style="text-align: right;">18.1 mg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="potassium">
 <td>钾</td>
-<td style="text-align: right;">4,257 mg</td>
+<td style="text-align: right;">4,265 mg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="vitaminD">
@@ -177,12 +177,12 @@ nutrition: true
 </tr>
 <tr data-nutrient="vitaminB12">
 <td>维生素B12</td>
-<td style="text-align: right;">6.4 µg</td>
+<td style="text-align: right;">6.5 µg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="iodine">
 <td>碘</td>
-<td style="text-align: right;">146–161 µg</td>
+<td style="text-align: right;">157–172 µg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="ala">

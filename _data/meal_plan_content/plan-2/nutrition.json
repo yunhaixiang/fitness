@@ -97,7 +97,7 @@
       ]
     },
     "potato": {
-      "label": "周一午／周三午／周四晚／周六晚",
+      "label": "周一晚／周三午／周五午／周六晚",
       "kcal": "715",
       "protein": "63.1",
       "fat": "29.8",
@@ -112,7 +112,7 @@
       "potassium": "2631"
     },
     "rice": {
-      "label": "周日晚／周二晚／周四午／周六午",
+      "label": "周一午／周二晚／周四晚／周六午",
       "kcal": "748",
       "protein": "63.4",
       "fat": "29.8",
@@ -127,7 +127,7 @@
       "potassium": "598"
     },
     "pasta": {
-      "label": "周日午／周二午／周三晚／周五晚",
+      "label": "周日晚／周二午／周四午／周五晚",
       "kcal": "721",
       "protein": "65.6",
       "fat": "26.2",
@@ -142,19 +142,19 @@
       "potassium": "1705"
     },
     "bread": {
-      "label": "周一晚／周五午",
-      "kcal": "686",
-      "protein": "44.0",
-      "fat": "27.7",
-      "saturatedFat": "5.3",
-      "carbs": "66.3",
+      "label": "周日午／周三晚",
+      "kcal": "776",
+      "protein": "47.0",
+      "fat": "35.7",
+      "saturatedFat": "5.8",
+      "carbs": "69.3",
       "fibre": "9.2",
-      "sugar": "5.0",
-      "cholesterol": "427",
+      "sugar": "6.0",
+      "cholesterol": "432",
       "sodium": "1161",
       "calcium": "213",
-      "iron": "6.7",
-      "potassium": "764"
+      "iron": "7.0",
+      "potassium": "789"
     }
   }
 }

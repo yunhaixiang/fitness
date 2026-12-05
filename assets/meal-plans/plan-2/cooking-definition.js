@@ -231,8 +231,8 @@
         "Check and Remove Meatballs"
       ],
       "note": [
-        "1分半后检查热透，第3、7盘各3颗",
-        "Check after 1½ minutes; 3 each for meals 3 and 7"
+        "1分半后检查热透，第4、7盘各3颗",
+        "Check after 1½ minutes; 3 each for meals 4 and 7"
       ],
       "group": "finish",
       "before": [
@@ -562,8 +562,8 @@
     {
       "id": "haddock-start",
       "label": [
-        "放入裹粉黑线鳕",
-        "Load Breaded Haddock"
+        "放入天妇罗黑线鳕2块",
+        "Load 2 Tempura Haddock Fillets"
       ],
       "note": [
         "冷冻直接入锅，400°F",
@@ -576,9 +576,30 @@
       "link": "#cook-haddock-start",
       "minutes": 1,
       "instant": true,
-      "durationHint": 14,
+      "durationHint": 6,
       "holdsResource": "air",
       "releasesAt": "haddock"
+    },
+    {
+      "id": "haddock-turn",
+      "label": [
+        "中途轻摇鱼排、推回",
+        "Shake Fillets Halfway and Return Basket"
+      ],
+      "note": [
+        "约6–7分钟后",
+        "After about 6–7 minutes"
+      ],
+      "group": "air",
+      "before": [
+        "haddock-start"
+      ],
+      "link": "#cook-haddock-turn",
+      "minutes": 6,
+      "confirmation": true,
+      "waitFor": "haddock-start",
+      "waitKind": "food",
+      "resource": "air"
     },
     {
       "id": "haddock",
@@ -587,15 +608,15 @@
         "Check and Remove Haddock"
       ],
       "note": [
-        "14–16分钟，按包装及熟度检查",
-        "14–16 minutes; follow package and check doneness"
+        "累计12–14分钟，按包装及熟度检查",
+        "12–14 minutes total; follow package and check doneness"
       ],
       "group": "air",
       "before": [
-        "haddock-start"
+        "haddock-turn"
       ],
       "link": "#cook-haddock",
-      "minutes": 14,
+      "minutes": 6,
       "confirmation": true,
       "waitFor": "haddock-start",
       "waitKind": "food",
@@ -886,6 +907,7 @@
         "salmon-start",
         "salmon",
         "haddock-start",
+        "haddock-turn",
         "haddock"
       ]
     ],

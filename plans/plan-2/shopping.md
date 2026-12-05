@@ -183,7 +183,7 @@ visual: true
 <tr data-price-id="broccoli-plan2" data-weekly-cost="1.69" data-purchase-group="fortnightly"><td data-en="Frozen Broccoli">冷冻西兰花</td><td><a href="https://www.walmart.ca/en/ip/Great-Value-Frozen-Broccoli-Florets-500-g/6000198574939">Great Value Frozen Broccoli Florets</a><br>500 g / 袋</td><td data-en="1 Bag / 2 Weeks; 250 g / Week; 125 g / Batch; Keep Frozen">每两周1袋；每周250 g；每次做饭125 g；冷冻保存</td><td>$3.37</td></tr>
 <tr data-price-id="36" data-weekly-cost="0.83" data-purchase-group="restock"><td data-en="Whole-Wheat Bread">全麦面包</td><td><a href="https://www.walmart.ca/en/ip/Dempster-s-100-Whole-Wheat-Bread-675-g/6000191268657">Dempster’s 100% Whole Wheat Bread</a><br><span data-en="675 g">675 g</span></td><td data-en="6 Slices / Week; Freeze the Rest">每周6片；剩余冷冻</td><td><a href="https://www.walmart.ca/en/ip/Dempster-s-100-Whole-Wheat-Bread-675-g/6000191268657">$2.68</a></td></tr>
 <tr data-price-id="37" data-weekly-cost="1.24" data-purchase-group="weekly"><td data-en="Low-Sodium Tuna in Water">低钠水浸金枪鱼</td><td><a href="https://www.walmart.ca/en/ip/Clover-LEAF-Low-Sodium-Flaked-Light-Tuna-Skipjack-in-Water/10182386">Clover Leaf Low Sodium Flaked Light Tuna in Water</a><br>170 g</td><td data-en="1 Can / Week">1罐 / 周</td><td><a href="https://www.walmart.ca/en/ip/Clover-LEAF-Low-Sodium-Flaked-Light-Tuna-Skipjack-in-Water/10182386">$1.24</a></td></tr>
-<tr data-price-id="60" data-weekly-cost="5.10" data-purchase-group="restock"><td data-en="Crispy Breaded Haddock">裹粉黑线鳕</td><td><a href="https://www.walmart.ca/en/ip/High-Liner-Signature-Cuts-Crispy-Breaded-Haddock-425-g/6000199850269">High Liner Signature Cuts Crispy Breaded Haddock</a><br><span data-en="425 g · 5 Fillets">425 g · 5块</span></td><td data-en="1 Box / 2.5 Weeks · 2 Fillets / Week">1盒 / 2.5周 · 每周2块</td><td><a href="https://www.walmart.ca/en/ip/High-Liner-Signature-Cuts-Crispy-Breaded-Haddock-425-g/6000199850269">$12.74</a></td></tr>
+<tr data-price-id="60" data-weekly-cost="7.99" data-purchase-group="restock"><td data-en="Tempura Battered Haddock">天妇罗裹浆黑线鳕</td><td><a href="https://www.metro.ca/en/online-grocery/aisles/fish-seafood/frozen-fish-seafood/seasoned-breaded/frozen-tempura-battered-wild-haddock/p/061763041280">High Liner Signature Cuts Tempura Battered Haddock</a><br><span data-en="350 g · 6 Fillets">350 g · 6块</span></td><td data-en="4 Fillets / Week; 2 Boxes / 3 Weeks; Keep Frozen">每周4块；每3周2盒；冷冻保存</td><td><a href="https://www.metro.ca/en/online-grocery/aisles/fish-seafood/frozen-fish-seafood/seasoned-breaded/frozen-tempura-battered-wild-haddock/p/061763041280">$11.99</a><br><span data-en="Metro Regular Price Estimate">Metro常规价估算</span></td></tr>
 <tr data-price-id="48" data-purchase-group="restock">
 <td data-en="Light ½ Fat Mayonnaise">Light ½ Fat蛋黄酱</td>
 <td><a href="https://www.walmart.ca/en/ip/Hellmann-s-Light-Half-Fat-Mayonnaise-Type-Dressing-with-Canadian-Cage-Free-Eggs-750-mL-squeeze-bottle/206910">Hellmann’s Light ½ Fat Mayonnaise</a><br>750 mL / 瓶</td>
@@ -194,7 +194,7 @@ visual: true
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$155.37</td>
+<td style="text-align: right;">$158.26</td>
 </tr>
 </tbody>
 </table>

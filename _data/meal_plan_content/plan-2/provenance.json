@@ -3,10 +3,10 @@
   "boundaryCommit": "40e269d",
   "description": "Snapshot immediately before the diversified seven-meal menu replaced the repeating menu. Historical recipe portions and nutrient estimates retained; current shared UI, training and body records.",
   "halfWeekMealKeys": [
+    "bread",
     "pasta",
     "rice",
     "potato",
-    "bread",
     "pasta",
     "rice",
     "potato"
@@ -46,7 +46,8 @@
     "2026-12-05: Replace each wrap’s half orange bell pepper85 g with30 g raw spinach. Reserve30 g from each existing284 g spinach bag before cooking; sauté remaining254 g and divide between two potato meals127 g each. Weekly spinach purchase remains568 g/two bags; oil and spices unchanged. Remove one weekly pepper and its$1.17 cost. Use existing raw-spinach composition and recorded pepper delta; reaggregate rounded meals. Weekly spinach nutrients conserved before rounding; cooking retention differences unmodeled. Trace iodine change below displayed precision; ALA remains unknown. Use prewashed ready-to-eat spinach as labeled; otherwise rinse and dry. Plan1 unchanged.",
     "2026-12-05: User approved replacing meal4 wrap with three whole-wheat bread slices, half drained low-sodium tuna can55 g, one High Liner Signature Cuts Crispy Breaded Haddock fillet87 g, two boiled eggs, raw spinach30 g and Light mayonnaise3 tsp. Recompute sandwich directly from existing ingredient composition. Move both former wrap thighs to potato meals3/7, one116.25 g raw thigh each with its1/8 tsp oil and1/32 tsp iodized salt allocation; dry spices remain unquantified. Weekly8 thighs and12 eggs unchanged. Reaggregate all meal/daily macros and minerals; D/B12/iodine/EPA+DHA adjusted by net new ingredients with historical uncertainty retained. Unlabelled fish micronutrients remain generic estimates, notably iodine. Pantry prices copied from Plan1, not new live quotes. Plan1 retained. Separate haddock loading/removal tasks: frozen,400F,14–16min per manufacturer; air-fryer occupancy enforced independently of salmon, whose8min check remains unchanged.",
     "2026-12-05: Reduce current-plan Little Potato Company potatoes to one680 g bag weekly, half340 g per cooking batch,170 g per potato meal. Subtract85 g from each of four weekly potato meals using the existing composition; keep chicken/salmon/ribs/oil/salt unchanged. Reaggregate daily nutrients and energy. Iodine delta-0.24 mcg/day is below the precision of the historical displayed range; retain range. Shopping moves from fortnightly to weekly, average cost$4.47 to$2.98 using existing price. Plan1 unchanged.",
-    "2026-12-05: User approved swapping one116.25 g chicken thigh per potato meal (including its1/8 tsp oil and1/32 tsp salt) with three meatballs from each rice meal. Chicken now meals1/2/5/6, meatballs3/7. Weekly protein-food quantities unchanged. User then chose120 mL dry rice per batch (~90 g using existing density proxy),45 g per rice meal,180 g weekly; replaces proposed50 g per meal. Rice cooker water scaled from existing equal-volume method to120 mL. Apply swap and minus15 g dry rice per rice meal, reaggregate daily macros/minerals and energy. D/B12/EPA+DHA unchanged, iodine reduction below displayed range precision. Plan1 unchanged."
+    "2026-12-05: User approved swapping one116.25 g chicken thigh per potato meal (including its1/8 tsp oil and1/32 tsp salt) with three meatballs from each rice meal. Chicken now meals1/2/5/6, meatballs3/7. Weekly protein-food quantities unchanged. User then chose120 mL dry rice per batch (~90 g using existing density proxy),45 g per rice meal,180 g weekly; replaces proposed50 g per meal. Rice cooker water scaled from existing equal-volume method to120 mL. Apply swap and minus15 g dry rice per rice meal, reaggregate daily macros/minerals and energy. D/B12/EPA+DHA unchanged, iodine reduction below displayed range precision. Plan1 unchanged.",
+    "2026-12-05: Replace the sandwich’s one87 g Crispy Breaded Haddock fillet with two Tempura Battered Haddock fillets117 g (350 g /6 pack). Manufacturer per2:280 kcal P12 C20 F18 SFA1.5 fibre1 sugar1 Na330 chol30 K175 Ca20 Fe1. Nonlabel D/B12/iodine/EPA+DHA remain generic raw-haddock protein-scaled proxies (12/9 of former portion), not measured values; total omega3 label1.5 g includes vegetable oil and is not EPA+DHA. Four fillets weekly, two boxes per3 weeks. Metro regular$11.99 used for stable budget, average$7.99/week, rather than$8.99 promotion ending2026-12-09; store price may differ. Manufacturer air-fryer400F12–14min with separate halfway shake step. User then moved sandwich to first slot, keeping other meals in relative order: bread,pasta,rice,potato,pasta,rice,potato. Reassigned all bilingual meal destinations and dates; Plan1 unchanged."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -798,5 +799,92 @@
         "iodine": -12.332389637499999
       }
     }
+  },
+  "tempuraHaddockReplacement": {
+    "perSandwich": {
+      "kcal": 280,
+      "protein": 12,
+      "carbs": 20,
+      "fat": 18,
+      "saturatedFat": 1.5,
+      "fibre": 1,
+      "sugar": 1,
+      "sodium": 330,
+      "cholesterol": 30,
+      "epaDha": 0.08533714285714285,
+      "calcium": 20,
+      "iron": 1,
+      "potassium": 175,
+      "vitaminD": 0.32571428571428573,
+      "vitaminB12": 1.1921142857142857,
+      "iodine": 148.05194805194802
+    },
+    "deltaPerSandwich": {
+      "kcal": 90,
+      "protein": 3,
+      "carbs": 3,
+      "fat": 8,
+      "saturatedFat": 0.5,
+      "fibre": 0,
+      "sugar": 1,
+      "sodium": 0,
+      "cholesterol": 5,
+      "epaDha": 0.02133428571428571,
+      "calcium": 0,
+      "iron": 0.25,
+      "potassium": 25,
+      "vitaminD": 0.08142857142857146,
+      "vitaminB12": 0.2980285714285714,
+      "iodine": 37.012987012987
+    },
+    "nutritionSource": "https://www.highliner.com/products/signature-cuts/tempura-battered-haddock-fillets-signature-cuts",
+    "priceSource": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/frozen-fish-seafood/seasoned-breaded/frozen-tempura-battered-wild-haddock/p/061763041280",
+    "priceCad": 11.99,
+    "priceBasis": "Metro regular public price estimate",
+    "priceCheckedOn": "2026-12-05",
+    "filletsPerWeek": 4,
+    "boxesPerThreeWeeks": 2
+  },
+  "currentMealDestinations": {
+    "sandwich": [
+      1
+    ],
+    "pasta": [
+      2,
+      5
+    ],
+    "rice": [
+      3,
+      6
+    ],
+    "potato": [
+      4,
+      7
+    ],
+    "chickenThigh": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "salmon": [
+      2,
+      4,
+      5,
+      7
+    ],
+    "eggs": [
+      1,
+      3,
+      6
+    ],
+    "meatballs": [
+      4,
+      7
+    ],
+    "broccoli": [
+      2,
+      5
+    ]
   }
 }
