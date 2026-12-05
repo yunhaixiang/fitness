@@ -213,11 +213,11 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 </li>
 <li class="cooking-task-source">
 <ol lang="zh-CN" class="cooking-source-zh">
-<li>放入🍝 干意面100 g，轻轻搅散。</li>
+<li>放入🍝 干意面120 g，轻轻搅散。</li>
 <li>放入后勾选这一步；留意沸溢，等待时可穿插其他任务。</li>
 </ol>
 <ol lang="en" class="cooking-source-en" hidden>
-<li>Add 100 g dry 🍝 spaghetti and gently separate the strands.</li>
+<li>Add 120 g dry 🍝 spaghetti and gently separate the strands.</li>
 <li>Check after adding the food. Watch for boil-over while doing other tasks.</li>
 </ol>
 </li>

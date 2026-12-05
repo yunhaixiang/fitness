@@ -82,8 +82,8 @@ test('Plan 2 uses eight salmon portions, four tempura haddock fillets, and twelv
  assert.equal(+data.meals.potato.kcal,715);
  assert.equal((schedule.match(/鸡腿1块|鸡大腿肉1块/g)||[]).length,8);
  assert.deepEqual(definition.nodes.find(n=>n.id==='sandwich').before,['prep-bread','haddock','peel-eggs']);
- assert.equal(+data.meals.pasta.kcal,721);
- assert.equal(+data.meals.pasta.protein,65.6);
+ assert.equal(+data.meals.pasta.kcal,756);
+ assert.equal(+data.meals.pasta.protein,66.8);
 });
 
 test('Plan 2 meals begin at Sunday lunch and Wednesday dinner, matching prep cards', () => {

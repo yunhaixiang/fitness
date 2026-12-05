@@ -109,7 +109,7 @@ visual: true
 <tr data-price-id="16">
 <td>意面</td>
 <td><a href="https://www.walmart.ca/en/ip/PRIMO-SPAGHETTI/1YCQ0A4KHLLW">Primo Spaghetti</a><br>454 g / 包</td>
-<td style="text-align: right;">按需补</td>
+<td style="text-align: right;" data-en="Restock as Needed; 240 g / Week; 120 g / Batch">按需补；每周240 g；每次做饭120 g</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/PRIMO-SPAGHETTI/1YCQ0A4KHLLW">$1.27</a></td>
 </tr>
 <tr data-price-id="19">
