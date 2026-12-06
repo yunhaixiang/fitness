@@ -7,7 +7,7 @@ test('fruit moves once to 20:00 while preserving both periods’ existing daily 
  for(const prefix of ['fruit','kiwi']){
   const breakfast=data[prefix+'_breakfast'],snack=data[prefix+'_snack'];
   assert.equal(snack.time,'20:00');assert.equal(snack.kind,'snack');
-  assert.deepEqual(breakfast.foodItems.map(f=>f.emoji),['🥣','🥛','🥄']);
+  assert.deepEqual(breakfast.foodItems.map(f=>f.emoji),['🥣','🥛','🥄','💊']);
   assert.deepEqual(snack.foodItems.map(f=>f.emoji),prefix==='fruit'?['🍓']:['🍊','🥝','🍇']);
   for(const [key,total] of Object.entries(totals[prefix]))assert.ok(Math.abs(+breakfast[key]+ +snack[key]-total)<1e-8,key);
   assert.deepEqual(basis.recipes[prefix+'_breakfast'],{soy:1,cereal:1});

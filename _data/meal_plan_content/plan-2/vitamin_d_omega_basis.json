@@ -1,0 +1,155 @@
+{
+  "scope": "Food only; no fish oil or vitamin D supplement. Uses recipes and weeklyCounts from ala_basis.json; quantities must stay aligned when recipes change.",
+  "sources": [
+    "../../micronutrient_basis.json",
+    "../../nutrition_basis.json",
+    "provenance.json#tempuraHaddockReplacement"
+  ],
+  "components": {
+    "soy": {
+      "vitaminD": 2.16,
+      "epaDha": 0.0,
+      "referenceFood": "soy",
+      "referenceUnits": 2.7
+    },
+    "cereal": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "cereal",
+      "referenceUnits": 0.35
+    },
+    "fruitTray": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "basis": "Unfortified fruit/broccoli: negligible vitamin D and marine EPA/DHA; not an ALA estimate."
+    },
+    "mandarin": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "basis": "Unfortified fruit/broccoli: negligible vitamin D and marine EPA/DHA; not an ALA estimate."
+    },
+    "kiwi": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "basis": "Unfortified fruit/broccoli: negligible vitamin D and marine EPA/DHA; not an ALA estimate."
+    },
+    "grapes": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "basis": "Unfortified fruit/broccoli: negligible vitamin D and marine EPA/DHA; not an ALA estimate."
+    },
+    "thigh": {
+      "vitaminD": 0.0,
+      "epaDha": 0.05812500000000001,
+      "referenceFood": "thigh",
+      "referenceUnits": 1.1625
+    },
+    "groundChicken": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0681,
+      "referenceFood": "ground",
+      "referenceUnits": 1.135
+    },
+    "salmon": {
+      "vitaminD": 18.736,
+      "epaDha": 1.9296,
+      "referenceFood": "salmon",
+      "referenceUnits": 1.6
+    },
+    "egg": {
+      "vitaminD": 0.769,
+      "epaDha": 0.03,
+      "referenceFood": "egg",
+      "referenceUnits": 1
+    },
+    "bread": {
+      "vitaminD": 0.37124999999999997,
+      "epaDha": 0.0,
+      "referenceFood": "bread",
+      "referenceUnits": 1.5
+    },
+    "mayo": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "lightMayo",
+      "referenceUnits": 3
+    },
+    "tempura": {
+      "vitaminD": 0.32571428571428573,
+      "epaDha": 0.08533714285714285,
+      "basis": "Existing haddock protein-scaled proxy for two tempura fillets; label total omega3 is not EPA/DHA."
+    },
+    "tuna": {
+      "vitaminD": 4,
+      "epaDha": 0.2,
+      "referenceFood": "tuna",
+      "referenceUnits": 1
+    },
+    "spinach": {
+      "vitaminD": 0.0,
+      "epaDha": 0,
+      "referenceFood": "spinach",
+      "referenceUnits": 1
+    },
+    "broccoli": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "basis": "Unfortified fruit/broccoli: negligible vitamin D and marine EPA/DHA; not an ALA estimate."
+    },
+    "peasCarrots": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "pc",
+      "referenceUnits": 1.3
+    },
+    "potato": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "potato",
+      "referenceUnits": 1.7
+    },
+    "rice": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "rice",
+      "referenceUnits": 0.45
+    },
+    "pasta": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "pasta",
+      "referenceUnits": 0.7058823529411765
+    },
+    "sauce": {
+      "vitaminD": 0.0,
+      "epaDha": 0.0,
+      "referenceFood": "sauce",
+      "referenceUnits": 1.2
+    },
+    "ribs": {
+      "vitaminD": 0.21217948571428574,
+      "epaDha": 0.021267857142857144,
+      "referenceFood": "ribs",
+      "referenceUnits": 0.7089285714285715
+    },
+    "meatballs": {
+      "vitaminD": 0.0425,
+      "epaDha": 0.0,
+      "referenceFood": "ball",
+      "referenceUnits": 0.5
+    },
+    "curry": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "referenceFood": "curry",
+      "referenceUnits": 1
+    },
+    "oliveOil": {
+      "vitaminD": 0,
+      "epaDha": 0,
+      "referenceFood": "oil",
+      "referenceUnits": 1
+    }
+  },
+  "uncertainty": "Generic raw-weight compositions, not measured individual products or cooking retention. In particular salmon vitamin D varies; bread trace D is a generic proxy. Capsule excipients are unquantified, not asserted analytically zero."
+}

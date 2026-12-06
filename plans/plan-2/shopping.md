@@ -190,11 +190,17 @@ visual: true
 <td style="text-align: right;">按需补</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Hellmann-s-Light-Half-Fat-Mayonnaise-Type-Dressing-with-Canadian-Cage-Free-Eggs-750-mL-squeeze-bottle/206910">$6.47</a></td>
 </tr>
+<tr data-price-id="57" data-weekly-cost="0.96" data-purchase-group="restock">
+<td data-en="Magnesium Bisglycinate">甘氨酸镁</td>
+<td><a href="https://www.amazon.ca/dp/B08WVD2YDB">Webber Naturals Magnesium Bisglycinate 200 mg（Amazon）</a><br><span data-en="120 Capsules / Bottle · 200 mg per Capsule">120粒 / 瓶；每粒200 mg</span></td>
+<td data-en="1 Bottle / 120 Days · 1 Capsule with Breakfast Daily">1瓶 / 120天；每天早餐1粒</td>
+<td><a href="https://www.amazon.ca/dp/B08WVD2YDB">$16.49</a></td>
+</tr>
 <tr>
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$158.26</td>
+<td style="text-align: right;">$159.22</td>
 </tr>
 </tbody>
 </table>

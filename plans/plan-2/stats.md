@@ -170,9 +170,9 @@ nutrition: true
 <td style="text-align: right;">4,277 mg</td>
 <td>—</td>
 </tr>
-<tr data-nutrient="vitaminD">
+<tr data-nutrient="vitaminD" data-estimate-note-zh="仅计算当前食物，不含鱼油或维生素D补剂；按参考成分估算，鱼种与烹调会影响实际值。" data-estimate-note-en="Current food only, excluding fish oil and vitamin D supplements; reference estimates vary with fish and cooking.">
 <td>维生素D</td>
-<td style="text-align: right;">22.0 µg</td>
+<td style="text-align: right;">26.4 µg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="vitaminB12">
@@ -190,9 +190,9 @@ nutrition: true
 <td style="text-align: right;">≈1.58 g</td>
 <td>—</td>
 </tr>
-<tr data-nutrient="epaDha">
+<tr data-nutrient="epaDha" data-estimate-note-zh="仅计算当前食物，不含鱼油或维生素D补剂；按参考成分估算，鱼种与烹调会影响实际值。" data-estimate-note-en="Current food only, excluding fish oil and vitamin D supplements; reference estimates vary with fish and cooking.">
 <td>Omega-3：EPA，DHA（合计）</td>
-<td style="text-align: right;">2.3 g</td>
+<td style="text-align: right;">2.5 g</td>
 <td>—</td>
 </tr>
 </tbody>

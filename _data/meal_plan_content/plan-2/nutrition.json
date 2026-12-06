@@ -12,8 +12,8 @@
   "meals": {
     "fruit_breakfast": {
       "label": "周日—周二早餐",
-      "foodZh": "高纤维谷物早餐 35 g，无糖豆奶 270 mL，一水肌酸 5 g",
-      "foodEn": "High-fibre cereal 35 g, Unsweetened soy milk 270 mL, Creatine monohydrate 5 g",
+      "foodZh": "高纤维谷物早餐 35 g，无糖豆奶 270 mL，一水肌酸 5 g，甘氨酸镁 200 mg",
+      "foodEn": "High-fibre cereal 35 g, Unsweetened soy milk 270 mL, Creatine monohydrate 5 g, Magnesium bisglycinate 200 mg",
       "kcal": "191",
       "protein": "11.1",
       "fat": "5.4",
@@ -41,14 +41,21 @@
           "emoji": "🥄",
           "zh": "一水肌酸 5 g",
           "en": "Creatine monohydrate 5 g"
+        },
+        {
+          "emoji": "💊",
+          "zh": "甘氨酸镁 200 mg",
+          "en": "Magnesium bisglycinate 200 mg"
         }
       ],
-      "ala": "0.3617"
+      "ala": "0.3617",
+      "vitaminD": "2.1600",
+      "epaDha": "0.0000"
     },
     "kiwi_breakfast": {
       "label": "周三—周六早餐",
-      "foodZh": "高纤维谷物早餐 35 g，无糖豆奶 270 mL，一水肌酸 5 g",
-      "foodEn": "High-fibre cereal 35 g, Unsweetened soy milk 270 mL, Creatine monohydrate 5 g",
+      "foodZh": "高纤维谷物早餐 35 g，无糖豆奶 270 mL，一水肌酸 5 g，甘氨酸镁 200 mg",
+      "foodEn": "High-fibre cereal 35 g, Unsweetened soy milk 270 mL, Creatine monohydrate 5 g, Magnesium bisglycinate 200 mg",
       "kcal": "171",
       "protein": "11.1",
       "fat": "5.7",
@@ -76,9 +83,16 @@
           "emoji": "🥄",
           "zh": "一水肌酸 5 g",
           "en": "Creatine monohydrate 5 g"
+        },
+        {
+          "emoji": "💊",
+          "zh": "甘氨酸镁 200 mg",
+          "en": "Magnesium bisglycinate 200 mg"
         }
       ],
-      "ala": "0.3617"
+      "ala": "0.3617",
+      "vitaminD": "2.1600",
+      "epaDha": "0.0000"
     },
     "potato": {
       "label": "周一晚／周三午／周五午／周六晚",
@@ -94,7 +108,9 @@
       "calcium": "222",
       "iron": "7.1",
       "potassium": "2631",
-      "ala": "0.4052"
+      "ala": "0.4052",
+      "vitaminD": "18.9907",
+      "epaDha": "1.9509"
     },
     "rice": {
       "label": "周一午／周二晚／周四晚／周六午",
@@ -110,7 +126,9 @@
       "calcium": "130",
       "iron": "4.4",
       "potassium": "598",
-      "ala": "0.2016"
+      "ala": "0.2016",
+      "vitaminD": "1.5380",
+      "epaDha": "0.1862"
     },
     "pasta": {
       "label": "周日晚／周二午／周四午／周五晚",
@@ -126,7 +144,9 @@
       "calcium": "114",
       "iron": "4.9",
       "potassium": "1727",
-      "ala": "0.3437"
+      "ala": "0.3437",
+      "vitaminD": "18.7360",
+      "epaDha": "1.9877"
     },
     "bread": {
       "label": "周日午／周三晚",
@@ -142,7 +162,9 @@
       "calcium": "213",
       "iron": "7.0",
       "potassium": "789",
-      "ala": "1.9604"
+      "ala": "1.9604",
+      "vitaminD": "6.2350",
+      "epaDha": "0.3453"
     },
     "fruit_snack": {
       "label": "周日—周二20:00水果加餐",
@@ -169,7 +191,9 @@
       "calcium": "48",
       "iron": "1.2",
       "potassium": "811",
-      "ala": "0.1605"
+      "ala": "0.1605",
+      "vitaminD": "0.0000",
+      "epaDha": "0.0000"
     },
     "kiwi_snack": {
       "label": "周三—周六20:00水果加餐",
@@ -206,7 +230,28 @@
       "calcium": "88",
       "iron": "0.8",
       "potassium": "756",
-      "ala": "0.0782"
+      "ala": "0.0782",
+      "vitaminD": "0.0000",
+      "epaDha": "0.0000"
     }
+  },
+  "supplements": {
+    "active": [
+      {
+        "id": "creatine",
+        "doseGrams": 5,
+        "timing": "breakfast"
+      },
+      {
+        "id": "magnesium",
+        "labelDoseMg": 200,
+        "timing": "breakfast"
+      }
+    ],
+    "excluded": [
+      "fishOil",
+      "vitaminD"
+    ],
+    "scope": "Current Plan2 only; Plan1 retained."
   }
 }
