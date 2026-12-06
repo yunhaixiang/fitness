@@ -149,13 +149,6 @@
   root.prepend(toolbar, section);
   root.append(detailsSection);
 
-  const reference = text('p', 'volume-rating-note', tr(
-    '增肌组数参考：主要1组，辅助½组；需结合动作难度与恢复。',
-    'Hypertrophy reference: primary sets + ½ secondary sets; consider effort and recovery.'
-  ));
-  reference.title = tr('折算组数/周：少于5偏低，5至不足10适中，10–20充足，超过20偏高。仅为计划分档；低组数也可能有效，偏高不等于过度训练。稳定参与另列。',
-    'Weekly fractional sets: below 5 Low; 5 to under 10 Moderate; 10–20 Substantial; above 20 High. Planning bands only: fewer sets can work; High does not mean overtraining. Stabilization is listed separately.');
-  detailsSection.insertBefore(reference, details);
   const setFormat = new Intl.NumberFormat(en ? 'en-CA' : 'zh-CN', { maximumFractionDigits: 1 });
   const ratings = {
     none: ['未安排', 'Not Scheduled'], low: ['偏低', 'Low'], moderate: ['适中', 'Moderate'],
@@ -180,7 +173,6 @@
       const rating = dose.assess(item);
       const heading = text('div', 'volume-card-heading', '');
       const badge = text('span', `volume-rating is-${rating.status}`, tr(...ratings[rating.status]));
-      badge.title = reference.title;
       heading.append(text('h4', '', tr(zh, english)), badge);
       const setSummary = rating.status === 'stabilizing'
         ? tr(`稳定参与 ${setFormat.format(item.stabilizingSets)} 组/周`, `${setFormat.format(item.stabilizingSets)} Stabilizing Sets / Week`)
@@ -227,7 +219,6 @@
         const rating = dose.assess(item);
         const ratingText = tr(...ratings[rating.status]);
         const ratingLabel = text('span', `volume-rating volume-photo-rating is-${rating.status}`, ratingText);
-        ratingLabel.title = reference.title;
         badge.append(ratingLabel);
         for (const [short, value, kind] of [[tr('主要', 'Primary'), item.primary, 'primary'], [tr('辅助', 'Secondary'), item.secondary, 'secondary'], [tr('合计', 'Total'), item.primary + item.secondary, 'total']]) {
           const line = text('span', `volume-photo-value is-${kind}`, '');
