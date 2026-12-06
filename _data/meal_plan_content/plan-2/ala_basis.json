@@ -472,15 +472,11 @@
   "recipes": {
     "fruit_breakfast": {
       "soy": 1,
-      "cereal": 1,
-      "fruitTray": 1
+      "cereal": 1
     },
     "kiwi_breakfast": {
       "soy": 1,
-      "cereal": 1,
-      "mandarin": 1,
-      "kiwi": 1,
-      "grapes": 1
+      "cereal": 1
     },
     "bread": {
       "bread": 1,
@@ -514,6 +510,14 @@
       "spinach": 1.27,
       "potato": 1,
       "oliveOil": 0.875
+    },
+    "fruit_snack": {
+      "fruitTray": 1
+    },
+    "kiwi_snack": {
+      "mandarin": 1,
+      "kiwi": 1,
+      "grapes": 1
     }
   },
   "weeklyCounts": {
@@ -522,7 +526,9 @@
     "bread": 2,
     "pasta": 4,
     "rice": 4,
-    "potato": 4
+    "potato": 4,
+    "fruit_snack": 3,
+    "kiwi_snack": 4
   },
   "extraMeal": {
     "id": "cheat-2026-11-30-crispy-wings",

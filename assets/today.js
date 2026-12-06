@@ -93,7 +93,7 @@
       addMeal(kind, `${kind === 'lunch' ? '🍱' : '🍽️'} ${label(zh, english)}`, food, cell(row, 6));
       window.fitnessMealActivities.append(mealsRoot, day, kind, true);
     }
-    if (drink) addMeal('beverage', snack ? label('🌙 睡前加餐', '🌙 Bedtime Snack') : label('🥛 餐外饮品', '🥛 Between-Meal Drinks'), drink.foodItems || (en ? drink.foodEn : drink.foodZh), drink.kcal);
+    if (drink) addMeal('beverage', snack ? (drink.time ? label(`🍎 ${drink.time} · 傍晚加餐`, `🍎 ${drink.time} · Evening Snack`) : label('🌙 睡前加餐', '🌙 Bedtime Snack')) : label('🥛 餐外饮品', '🥛 Between-Meal Drinks'), drink.foodItems || (en ? drink.foodEn : drink.foodZh), drink.kcal);
   }
 
   function renderTraining(day) {

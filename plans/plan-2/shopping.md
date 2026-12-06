@@ -88,7 +88,7 @@ visual: true
 <tr data-price-id="14" data-weekly-cost="14.89" data-purchase-group="weekly">
 <td data-en="Fresh Fruit Tray">新鲜混合水果盘</td>
 <td><a href="https://www.metro.ca/en/online-grocery/aisles/fruits-vegetables/fresh-cut-fruits-vegetables/fresh-fruit-carousel/p/204900">Metro Fresh Fruit Carousel</a><br>1.4 kg / 盒</td>
-<td data-en="1 Tray / Week; Buy Saturday; Divide Across Sunday–Tuesday Breakfasts (about 467 g Each)">每周1盒，周六购买；周日—周二早餐均分，每次约467 g</td>
+<td data-en="1 Tray / Week; Buy Saturday; Divide Across Sunday–Tuesday 20:00 Snacks (about 467 g Each)">每周1盒，周六购买；周日—周二20:00加餐均分，每次约467 g</td>
 <td><a href="https://www.metro.ca/en/online-grocery/aisles/fruits-vegetables/fresh-cut-fruits-vegetables/fresh-fruit-carousel/p/204900">$14.89</a></td>
 </tr>
 <tr data-price-id="15" data-weekly-cost="3.88" data-purchase-group="weekly">

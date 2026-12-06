@@ -35,8 +35,8 @@ nutrition: true
 
 {% assign summary_daily_meals = site.data.meal_plan_content['plan-2'].nutrition.meals %}
 <div class="nutrition-routine-grid">
-{% include nutrition-daily-meals.html meals=summary_daily_meals keys="fruit_breakfast" title="周日—周二" title_en="Sun–Tue" %}
-{% include nutrition-daily-meals.html meals=summary_daily_meals keys="kiwi_breakfast" title="周三—周六" title_en="Wed–Sat" %}
+{% include nutrition-daily-meals.html meals=summary_daily_meals keys="fruit_breakfast,fruit_snack" title="周日—周二" title_en="Sun–Tue" %}
+{% include nutrition-daily-meals.html meals=summary_daily_meals keys="kiwi_breakfast,kiwi_snack" title="周三—周六" title_en="Wed–Sat" %}
 </div>
 
 {% include meal-plans/plan-2/nutrition-meal-summary.html %}
