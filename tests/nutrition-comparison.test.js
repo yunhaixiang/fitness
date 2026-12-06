@@ -13,7 +13,20 @@ for(const en of [false,true])for(const actual of [false,true])test(`nutrients sh
  vm.runInNewContext(fs.readFileSync('assets/nutrition-targets.js','utf8'),{window,document,Intl});
  const rendered=window.fitnessNutritionTargets.render({tBodies:[{rows}]},{el:(...args)=>new Node(...args),tr:(zh,english)=>en?english:zh,en,val:(row,index)=>row.cells[index].textContent});
  const cards=byClass(rendered,'visual-nutrient-card');assert.equal(cards.length,rows.length);
- for(const card of cards){assert.equal(byClass(card,'nutrient-tier-badge').length,2);assert.equal(byClass(card,'nutrient-tier-track').length,2);}
+ for(const card of cards){
+  assert.equal(byClass(card,'nutrient-tier-badge').length,2);assert.equal(byClass(card,'nutrient-tier-track').length,2);
+  for(const id of ['actual','plan']){
+   const pane=descendants(card).find(n=>n.dataset.scope===id);
+   const markers=byClass(card,'nutrient-tier-position').filter(n=>n.dataset.scope===id);
+   assert.equal(markers.length,pane.dataset.tier?1:0);
+   if(markers.length){
+    const line=byClass(card,'nutrient-tier-line').find(n=>descendants(n).includes(markers[0]));
+    assert.ok(line.className.split(' ').includes(`tier-${pane.dataset.tier}`));
+    assert.ok(line.className.split(' ').includes('is-current'));
+    assert.equal(markers[0].textContent,id==='actual'?(en?'Actual':'实际'):(en?'Plan':'计划'));
+   }
+  }
+ }
  const scope=(key,id)=>descendants(cards.find(c=>c.dataset.nutrient===key)).find(n=>n.dataset.scope===id);
  assert.equal(scope('energy','plan').dataset.tier,'best');
  assert.equal(scope('protein','plan').dataset.tier,'best');

@@ -165,8 +165,19 @@
       for(const tier of ['best','acceptable','adjust']){
         const texts=assessments.map(a=>rangeText(a,tier));
         if(!texts.some(Boolean))continue;
-        const line=el('div',`nutrient-tier-line tier-${tier}`),description=el('dd');
-        line.append(el('dt','',names[tier]),description);
+        const matched=assessments.filter(a=>a.state===tier);
+        const line=el('div',`nutrient-tier-line tier-${tier}${matched.length?' is-current':''}`),description=el('dd');
+        const label=el('dt','',names[tier]);
+        if(matched.length){
+          const markers=el('span','nutrient-tier-positions');
+          for(const a of matched){
+            const marker=el('span',`nutrient-tier-position scope-${a.scope.id}`,a.scope.id==='actual'?tr('实际','Actual'):tr('计划','Plan'));
+            marker.dataset.scope=a.scope.id;
+            markers.append(marker);
+          }
+          label.append(markers);
+        }
+        line.append(label,description);
         if(texts[0]===texts[1])description.append(el('span','',texts[0]));
         else texts.forEach((text,index)=>{if(text)description.append(el('div','nutrient-scoped-range',`${scopes[index].label}: ${text}`));});
         list.append(line);
