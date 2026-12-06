@@ -1,0 +1,536 @@
+{
+  "checked": "2026-12-05",
+  "plan": "plan-2",
+  "units": "g ALA",
+  "method": "Ingredient-level planning estimate; use explicit ALA851 when available, otherwise18:3 undifferentiated619 as a named proxy, not analytical equivalence. Branded foods use stated fat-normalized or composition proxies. No confidence interval asserted.",
+  "notes": [
+    "Macros/calories are unchanged: ALA is already part of total fat.",
+    "Fish-oil supplement EPA/DHA not counted as ALA; negligible/unquantified dry spices, creatine, salt and zero-calorie drinks omitted.",
+    "Product oil blends, soy fatty-acid profile, salmon feed, fruit mix and cooking losses are uncertain. Display as approximate, not deficiency diagnosis."
+  ],
+  "references": {
+    "08029": {
+      "name": "Cereals ready-to-eat, POST Bran Flakes",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.087,
+      "fatGPer100g": 2.1,
+      "proteinGPer100g": 9.9
+    },
+    "09181": {
+      "name": "Melons, cantaloupe, raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.046,
+      "fatGPer100g": 0.19,
+      "proteinGPer100g": 0.84
+    },
+    "09184": {
+      "name": "Melons, honeydew, raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.033,
+      "fatGPer100g": 0.14,
+      "proteinGPer100g": 0.54
+    },
+    "09266": {
+      "name": "Pineapple, raw, all varieties",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.017,
+      "fatGPer100g": 0.12,
+      "proteinGPer100g": 0.54
+    },
+    "09316": {
+      "name": "Strawberries, raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.065,
+      "fatGPer100g": 0.3,
+      "proteinGPer100g": 0.67
+    },
+    "09132": {
+      "name": "Grapes, red or green (European type, such as Thompson seedless), raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.011,
+      "fatGPer100g": 0.16,
+      "proteinGPer100g": 0.72
+    },
+    "09218": {
+      "name": "Tangerines, (mandarin oranges), raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.018,
+      "fatGPer100g": 0.31,
+      "proteinGPer100g": 0.81
+    },
+    "09520": {
+      "name": "Kiwifruit, ZESPRI SunGold, raw",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.043,
+      "fatGPer100g": 0.28,
+      "proteinGPer100g": 1.02
+    },
+    "05096": {
+      "name": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.03,
+      "fatGPer100g": 4.12,
+      "proteinGPer100g": 19.66
+    },
+    "05332": {
+      "name": "Chicken, ground, raw",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.057,
+      "fatGPer100g": 8.1,
+      "proteinGPer100g": 17.44
+    },
+    "15238": {
+      "name": "Fish, salmon, coho, farmed, raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.075,
+      "fatGPer100g": 7.67,
+      "proteinGPer100g": 21.27
+    },
+    "01129": {
+      "name": "Egg, whole, cooked, hard-boiled",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.035,
+      "fatGPer100g": 10.61,
+      "proteinGPer100g": 12.58
+    },
+    "18075": {
+      "name": "Bread, whole-wheat, commercially prepared",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.137,
+      "fatGPer100g": 3.5,
+      "proteinGPer100g": 12.45
+    },
+    "04582": {
+      "name": "Oil, canola",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 9.137,
+      "fatGPer100g": 100.0,
+      "proteinGPer100g": 0.0
+    },
+    "15121": {
+      "name": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.002,
+      "fatGPer100g": 0.96,
+      "proteinGPer100g": 19.44
+    },
+    "11457": {
+      "name": "Spinach, raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.138,
+      "fatGPer100g": 0.39,
+      "proteinGPer100g": 2.86
+    },
+    "11092": {
+      "name": "Broccoli, frozen, chopped, unprepared",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.105,
+      "fatGPer100g": 0.29,
+      "proteinGPer100g": 2.81
+    },
+    "11318": {
+      "name": "Peas and carrots, canned, regular pack, solids and liquids",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.023,
+      "fatGPer100g": 0.27,
+      "proteinGPer100g": 2.17
+    },
+    "11352": {
+      "name": "Potatoes, flesh and skin, raw",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.01,
+      "fatGPer100g": 0.09,
+      "proteinGPer100g": 2.05
+    },
+    "20044": {
+      "name": "Rice, white, long-grain, regular, raw, enriched",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.031,
+      "fatGPer100g": 0.66,
+      "proteinGPer100g": 7.13
+    },
+    "20120": {
+      "name": "Pasta, dry, enriched",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.024,
+      "fatGPer100g": 1.51,
+      "proteinGPer100g": 13.04
+    },
+    "06931": {
+      "name": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.082,
+      "fatGPer100g": 1.61,
+      "proteinGPer100g": 1.39
+    },
+    "10940": {
+      "name": "Pork, fresh, spareribs, separable lean and fat, cooked, roasted",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.125,
+      "fatGPer100g": 30.86,
+      "proteinGPer100g": 20.89
+    },
+    "07972": {
+      "name": "Meatballs, frozen, Italian style",
+      "nutrientCode": "851",
+      "alaProxyGPer100g": 0.163,
+      "fatGPer100g": 22.21,
+      "proteinGPer100g": 14.4
+    },
+    "04055": {
+      "name": "Oil, palm",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.2,
+      "fatGPer100g": 100.0,
+      "proteinGPer100g": 0.0
+    },
+    "20081": {
+      "name": "Wheat flour, white, all-purpose, enriched, bleached",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.022,
+      "fatGPer100g": 0.98,
+      "proteinGPer100g": 10.33
+    },
+    "04053": {
+      "name": "Oil, olive, salad or cooking",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.761,
+      "fatGPer100g": 100.0,
+      "proteinGPer100g": 0.0
+    },
+    "05101": {
+      "name": "Chicken, broilers or fryers, wing, meat and skin, cooked, fried, batter",
+      "nutrientCode": "619",
+      "alaProxyGPer100g": 0.24,
+      "fatGPer100g": 21.81,
+      "proteinGPer100g": 19.87
+    }
+  },
+  "components": {
+    "soy": {
+      "zh": "豆奶270 mL",
+      "en": "Soy drink 270 mL",
+      "alaGPerUnit": 0.3382814117647059,
+      "basis": "FDC1750337 unsweetened soy beverage:18:3 cis0.1664 g/100 g, total fat2.125 g/100 g. Scale fatty-acid/fat ratio to existing Silk label4 g fat/250 mL; not a Silk ALA label.",
+      "source": {
+        "fdcId": 1750337,
+        "url": "https://fdc.nal.usda.gov/food-details/1750337/nutrients",
+        "retrievedTable": "https://pawlabel.com/food/soy-milk-unsweetened-plain-shelf-stable-fdc-1750337"
+      }
+    },
+    "cereal": {
+      "zh": "谷物早餐35 g",
+      "en": "Cereal 35 g",
+      "alaGPerUnit": 0.02338709677419355,
+      "basis": "POST Bran Flakes fatty-acid/fat proxy, scaled to current Fibre1 label1 g fat/62 g and35 g serving.",
+      "source": {
+        "srNdb": "08029",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "fruitTray": {
+      "zh": "混合水果盘约467 g",
+      "en": "Mixed fruit about467 g",
+      "alaGPerUnit": 0.16053333333333336,
+      "basis": "Equal edible weights cantaloupe,honeydew,pineapple,strawberries,grapes; actual tray mix unmeasured.",
+      "source": {
+        "srNdb": [
+          "09181",
+          "09184",
+          "09266",
+          "09316",
+          "09132"
+        ],
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "mandarin": {
+      "zh": "小橘子果肉约170 g",
+      "en": "Mandarin flesh about170 g",
+      "alaGPerUnit": 0.030611249999999996,
+      "basis": "Existing907 g bag,75% edible yield,quartered.",
+      "source": {
+        "srNdb": "09218",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "kiwi": {
+      "zh": "猕猴桃1个",
+      "en": "One kiwi",
+      "alaGPerUnit": 0.0351009,
+      "basis": "Existing SunGold81.63 g edible proxy.",
+      "source": {
+        "srNdb": "09520",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "grapes": {
+      "zh": "葡萄113.5 g",
+      "en": "Grapes113.5 g",
+      "alaGPerUnit": 0.012485,
+      "basis": "One quarter454 g pack.",
+      "source": {
+        "srNdb": "09132",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "thigh": {
+      "zh": "鸡腿116.25 g",
+      "en": "Chicken thigh116.25 g",
+      "alaGPerUnit": 0.034874999999999996,
+      "basis": "Raw boneless skinless thigh.",
+      "source": {
+        "srNdb": "05096",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "groundChicken": {
+      "zh": "鸡肉末113.5 g",
+      "en": "Ground chicken113.5 g",
+      "alaGPerUnit": 0.064695,
+      "basis": "Raw ground chicken.",
+      "source": {
+        "srNdb": "05332",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "salmon": {
+      "zh": "三文鱼160 g",
+      "en": "Salmon160 g",
+      "alaGPerUnit": 0.12,
+      "basis": "Farmed coho raw, matching existing macro/protein/fat proxy.",
+      "source": {
+        "srNdb": "15238",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "egg": {
+      "zh": "水煮蛋1个",
+      "en": "One boiled egg",
+      "alaGPerUnit": 0.0175,
+      "basis": "50 g edible large egg;18:3 undifferentiated proxy.",
+      "source": {
+        "srNdb": "01129",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "bread": {
+      "zh": "全麦面包3片",
+      "en": "Three whole-wheat bread slices",
+      "alaGPerUnit": 0.11742857142857144,
+      "basis": "Scale generic commercial whole-wheat bread ALA/fat ratio to existing three-slice label3 g fat.",
+      "source": {
+        "srNdb": "18075",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "mayo": {
+      "zh": "Light蛋黄酱15 mL",
+      "en": "Light mayonnaise15 mL",
+      "alaGPerUnit": 0.36548,
+      "basis": "Canadian Hellmann Light uses canola oil; treat label4 g fat/15 mL as canola-oil equivalent (minor egg fat not resolved).",
+      "source": {
+        "srNdb": "04582",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip",
+        "product": "https://www.unileverfoodsolutions.ca/en/product/hellmann-s-light-mayonnaise-4l-2-pack-1-EN-693572.html"
+      }
+    },
+    "tempura": {
+      "zh": "天妇罗鱼排2块",
+      "en": "Two tempura haddock fillets",
+      "alaGPerUnit": 1.4,
+      "basis": "Manufacturer total omega3=1.5 g/117 g. Residual predominantly canola ALA; subtract existing fish EPA+DHA proxy0.085 g and round residual down to1.4 g to allow other fish omega3. This is an inferred ALA contribution, not separately measured; do not add1.5 g as EPA/DHA.",
+      "source": {
+        "url": "https://www.highliner.com/products/signature-cuts/tempura-battered-haddock-fillets-signature-cuts"
+      }
+    },
+    "tuna": {
+      "zh": "金枪鱼55 g",
+      "en": "Tuna55 g",
+      "alaGPerUnit": 0.0011,
+      "basis": "Canned light tuna drained generic proxy.",
+      "source": {
+        "srNdb": "15121",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "spinach": {
+      "zh": "菠菜100 g",
+      "en": "Spinach100 g",
+      "alaGPerUnit": 0.138,
+      "basis": "Raw-weight reference; no cooking retention correction.",
+      "source": {
+        "srNdb": "11457",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "broccoli": {
+      "zh": "西兰花62.5 g",
+      "en": "Broccoli62.5 g",
+      "alaGPerUnit": 0.065625,
+      "basis": "Frozen unprepared reference.",
+      "source": {
+        "srNdb": "11092",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "peasCarrots": {
+      "zh": "豌豆胡萝卜130 g",
+      "en": "Peas and carrots130 g",
+      "alaGPerUnit": 0.029899999999999996,
+      "basis": "Canned solids-and-liquid proxy for drained portion; retention/draining unresolved.",
+      "source": {
+        "srNdb": "11318",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "potato": {
+      "zh": "土豆170 g",
+      "en": "Potatoes170 g",
+      "alaGPerUnit": 0.017,
+      "basis": "Raw potato.",
+      "source": {
+        "srNdb": "11352",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "rice": {
+      "zh": "生米45 g",
+      "en": "Dry rice45 g",
+      "alaGPerUnit": 0.01395,
+      "basis": "Dry rice.",
+      "source": {
+        "srNdb": "20044",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "pasta": {
+      "zh": "干意面60 g",
+      "en": "Dry pasta60 g",
+      "alaGPerUnit": 0.0144,
+      "basis": "Dry enriched pasta.",
+      "source": {
+        "srNdb": "20120",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "sauce": {
+      "zh": "Catelli意面酱150 mL",
+      "en": "Catelli sauce150 mL",
+      "alaGPerUnit": 0.09167701863354037,
+      "basis": "Scale generic marinara ALA/fat ratio to label1.5 g fat/125 mL; oil blend not measured.",
+      "source": {
+        "srNdb": "06931",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "ribs": {
+      "zh": "BBQ排骨¼盒",
+      "en": "Quarter box BBQ ribs",
+      "alaGPerUnit": 0.037330166188315896,
+      "basis": "Existing397 g edible yield/600 g box and13 g fat/140 g edible; roasted sparerib fat ratio proxy, sauce contribution unresolved.",
+      "source": {
+        "srNdb": "10940",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "meatballs": {
+      "zh": "牛肉丸3颗",
+      "en": "Three beef meatballs",
+      "alaGPerUnit": 0.025686627645204862,
+      "basis": "Generic frozen meatball fatty-acid/fat ratio scaled to stored product label3.5 g fat/3 meatballs.",
+      "source": {
+        "srNdb": "07972",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    },
+    "curry": {
+      "zh": "咖喱块18 g",
+      "en": "Curry roux18 g",
+      "alaGPerUnit": 0.010320000000000001,
+      "basis": "Palm-oil-dominant proxy:4.5 g fat plus6 g flour. Hydrogenated rapeseed proportion/remaining ALA unknown; not modeled as ordinary canola oil. Small uncertain contribution.",
+      "source": {
+        "srNdb": [
+          "04055",
+          "20081"
+        ],
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip",
+        "product": "https://www.sbfoods-worldwide.com/products/search/005.html"
+      }
+    },
+    "oliveOil": {
+      "zh": "橄榄油1茶匙",
+      "en": "Olive oil1 tsp",
+      "alaGPerUnit": 0.034245,
+      "basis": "4.5 g/tsp; seven tsp per week from current cooking instructions.",
+      "source": {
+        "srNdb": "04053",
+        "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+      }
+    }
+  },
+  "recipes": {
+    "fruit_breakfast": {
+      "soy": 1,
+      "cereal": 1,
+      "fruitTray": 1
+    },
+    "kiwi_breakfast": {
+      "soy": 1,
+      "cereal": 1,
+      "mandarin": 1,
+      "kiwi": 1,
+      "grapes": 1
+    },
+    "bread": {
+      "bread": 1,
+      "mayo": 1,
+      "tempura": 1,
+      "tuna": 1,
+      "egg": 2,
+      "spinach": 0.3
+    },
+    "pasta": {
+      "thigh": 1,
+      "salmon": 1,
+      "broccoli": 1,
+      "pasta": 1,
+      "sauce": 1,
+      "oliveOil": 0.5
+    },
+    "rice": {
+      "thigh": 1,
+      "groundChicken": 1,
+      "egg": 2,
+      "peasCarrots": 1,
+      "rice": 1,
+      "curry": 1,
+      "oliveOil": 0.375
+    },
+    "potato": {
+      "ribs": 1,
+      "salmon": 1,
+      "meatballs": 1,
+      "spinach": 1.27,
+      "potato": 1,
+      "oliveOil": 0.875
+    }
+  },
+  "weeklyCounts": {
+    "fruit_breakfast": 3,
+    "kiwi_breakfast": 4,
+    "bread": 2,
+    "pasta": 4,
+    "rice": 4,
+    "potato": 4
+  },
+  "extraMeal": {
+    "id": "cheat-2026-11-30-crispy-wings",
+    "alaG": 0.77,
+    "source": {
+      "srNdb": "05101",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+    },
+    "basis": "Fried battered wing, edible meat+skin;64 g protein from existing meal estimate divided by USDA19.87 g protein/100 g gives322 g edible proxy;18:3 proxy0.24 g/100 g gives0.77 g. Frying-oil and sauce composition unknown; approximate, not brand label."
+  }
+}

@@ -175,6 +175,7 @@
           : policy?.pending === 'energy' ? tr('等待体重、个人资料和步数计算消耗。', 'Awaiting weight, profile and steps to estimate expenditure.')
           : tr('等待最新有效体重；不会使用历史固定值代替。', 'Awaiting a valid latest weight; no fixed historical value is substituted.')));
       }
+      if (row.dataset.estimateNoteZh) bottom.append(el('small', 'nutrient-rule-note', tr(row.dataset.estimateNoteZh, row.dataset.estimateNoteEn || row.dataset.estimateNoteZh)));
       card.append(bottom); grid.append(card);
     }
     const shell = el('div', 'nutrition-targets');

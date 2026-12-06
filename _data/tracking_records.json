@@ -20,11 +20,19 @@
         "sugar": 12,
         "addedSugar": 10,
         "cholesterol": 265,
-        "sodium": 2300
+        "sodium": 2300,
+        "ala": 0.77
       },
       "nutritionEstimated": true,
       "nutritionEstimateNote": "Estimated whole meal, not measured: scale comparable crispy breaded wings (5 pieces: P40/C21/F47/SFA11/fibre2/sugar1 g, cholesterol165/sodium1260 mg) to 8 pieces; allow a modest sweet sauce portion and round. Retain the earlier 1100 kcal estimate; label rounding means 4/4/9 need not match exactly. Micronutrients absent from this comparable label remain unknown; not zero.",
-      "mealEn": "8 crispy wings with sauce"
+      "mealEn": "8 crispy wings with sauce",
+      "alaEstimate": {
+        "basis": "Fried battered wing, edible meat+skin;64 g protein from existing meal estimate divided by USDA19.87 g protein/100 g gives322 g edible proxy;18:3 proxy0.24 g/100 g gives0.77 g. Frying-oil and sauce composition unknown; approximate, not brand label.",
+        "source": {
+          "srNdb": "05101",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip"
+        }
+      }
     }
   ],
   "currentBody": {},

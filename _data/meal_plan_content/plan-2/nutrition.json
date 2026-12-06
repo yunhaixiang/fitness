@@ -45,7 +45,8 @@
           "zh": "Metro混合水果盘约 467 g",
           "en": "Metro mixed fruit about 467 g"
         }
-      ]
+      ],
+      "ala": "0.5222"
     },
     "kiwi_breakfast": {
       "label": "周三—周六早餐（橘子、猕猴桃、葡萄）",
@@ -94,7 +95,8 @@
           "zh": "无籽绿葡萄约114 g（454 g盒装的¼）",
           "en": "About 114 g green seedless grapes (¼ of a 454 g pack)"
         }
-      ]
+      ],
+      "ala": "0.4399"
     },
     "potato": {
       "label": "周一晚／周三午／周五午／周六晚",
@@ -109,7 +111,8 @@
       "sodium": "1048",
       "calcium": "222",
       "iron": "7.1",
-      "potassium": "2631"
+      "potassium": "2631",
+      "ala": "0.4052"
     },
     "rice": {
       "label": "周一午／周二晚／周四晚／周六午",
@@ -124,7 +127,8 @@
       "sodium": "1280",
       "calcium": "130",
       "iron": "4.4",
-      "potassium": "598"
+      "potassium": "598",
+      "ala": "0.2016"
     },
     "pasta": {
       "label": "周日晚／周二午／周四午／周五晚",
@@ -139,7 +143,8 @@
       "sodium": "713",
       "calcium": "114",
       "iron": "4.9",
-      "potassium": "1727"
+      "potassium": "1727",
+      "ala": "0.3437"
     },
     "bread": {
       "label": "周日午／周三晚",
@@ -154,7 +159,8 @@
       "sodium": "1161",
       "calcium": "213",
       "iron": "7.0",
-      "potassium": "789"
+      "potassium": "789",
+      "ala": "1.9604"
     }
   }
 }

@@ -185,9 +185,9 @@ nutrition: true
 <td style="text-align: right;">157–172 µg</td>
 <td>—</td>
 </tr>
-<tr data-nutrient="ala">
+<tr data-nutrient="ala" data-estimate-note-zh="按当前食材用量和参考成分估算；品牌油脂配方、鱼种及烹调会影响实际值。" data-estimate-note-en="Estimated from current portions and reference composition; brand oil blends, fish and cooking affect the actual amount.">
 <td>Omega-3：ALA</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">≈1.58 g</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="epaDha">
