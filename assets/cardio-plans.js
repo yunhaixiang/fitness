@@ -4,6 +4,9 @@
   function resolve(catalog) {
     return catalog.plans.find((p) => p.id === catalog.default) || catalog.plans[0];
   }
+  function preferredOption(plan) {
+    return plan.options.find(option => option.id === plan.preferredOption) || plan.options[0];
+  }
   function energy(baseline, plan, sessions, walking, metabolism = {}, adjustment = {}) {
     const valid = value => Number.isFinite(value) && value >= 0;
     const ratio = metabolism.exerciseWeightRatio;
@@ -28,7 +31,7 @@
     const value = rounded === 0 ? 0 : rounded;
     return {value,state:value < 0 ? 'deficit' : value > 0 ? 'surplus' : 'balanced'};
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { resolve, energy, balance }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { resolve, preferredOption, energy, balance }; return; }
   const source = document.getElementById('cardio-plan-catalog');
   if (!source) return;
   const catalog = JSON.parse(source.textContent);
@@ -38,7 +41,7 @@
   const ratio = metabolism.exerciseWeightRatio;
   // Names identify the 200/300 kcal planning tiers; actual energy still scales with private weight below.
   const planName = entry => entry.name;
-  window.fitnessCardioPlan = {...plan, name: planName(plan), netKcal: Number.isFinite(ratio) && ratio > 0 ? plan.netKcal * ratio : null};
+  window.fitnessCardioPlan = {...plan, preferredOption: preferredOption(plan)?.id, name: planName(plan), netKcal: Number.isFinite(ratio) && ratio > 0 ? plan.netKcal * ratio : null};
   const en = window.fitnessI18n?.language === 'en';
   const lang = en ? 'en' : 'zh';
   const tr = (zh, english) => en ? english : zh;
@@ -136,8 +139,13 @@
     else root.before(switcher);
     function show(viewedPlan) {
       root.replaceChildren();
-      for (const option of viewedPlan.options) {
+      const preferred = preferredOption(viewedPlan);
+      const options = [preferred, ...viewedPlan.options.filter(option => option !== preferred)].filter(Boolean);
+      for (const option of options) {
         const card = el('article', 'cardio-option-card');
+        const isPreferred = option === preferred;
+        card.dataset.preferred = String(isPreferred);
+        card.append(el('div', 'cardio-option-role', isPreferred ? tr('首选', 'Preferred') : tr('替换选项', 'Alternative')));
         const head = el('div', 'cardio-option-head');
         head.append(el('h3', '', option.name[lang]), el('span', '', option.duration[lang]));
         card.append(head);

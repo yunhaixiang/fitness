@@ -93,7 +93,7 @@ html[data-theme=light] .theme-icon-moon{display:block}
 .today-meal-top strong{font:650 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
 .today-meal p{font-size:12px;line-height:1.45;color:var(--muted);margin:5px 0 0}
 .today-training-summary{font-size:14px;font-weight:700;margin:2px 0 10px}
-.today-mode-switch{display:flex;gap:6px;margin:0 0 10px}
+.today-mode-switch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .today-mode-switch button{padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;cursor:pointer}
 .today-mode-switch button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 .today-exercise-list{list-style:none;padding:0;margin:0}
@@ -102,10 +102,11 @@ html[data-theme=light] .theme-icon-moon{display:block}
 .today-exercise-list a{text-decoration:none}
 .today-exercise-list a:hover{text-decoration:underline}
 .today-exercise-list span{color:var(--muted);white-space:nowrap;text-align:right}
-.today-cardio{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
-.today-cardio strong{margin-right:6px}
-.today-cardio a{text-decoration:none;color:var(--accent)}
-.today-cardio a:hover{text-decoration:underline}
+.today-training-link{display:inline-block;margin-top:10px;font-size:12px;text-decoration:none}
+.today-training-link:hover{text-decoration:underline}
+.today-cardio-list>li>.today-cardio-detail{flex-basis:100%;text-align:left;white-space:normal;margin:0;color:var(--muted);line-height:1.6}
+.today-cardio-steps{flex-basis:100%;margin:0;padding-left:20px;color:var(--muted)}
+.today-exercise-list .today-cardio-steps li{display:list-item;padding:2px 0;border:0;line-height:1.6}
 .today-rest{padding:18px 12px;background:var(--soft);border-radius:7px;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:700px){.today-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,min(85vw,440px));overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.today-panel{scroll-snap-align:start}}
 
@@ -399,6 +400,8 @@ html[data-theme=light] .theme-icon-moon{display:block}
 
 .cardio-option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 26px}
 .cardio-option-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;border-top:3px solid var(--accent)}
+.cardio-option-role{display:inline-block;margin-bottom:10px;padding:3px 8px;border-radius:5px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:650}
+.cardio-option-card[data-preferred="true"] .cardio-option-role{background:var(--accent-soft);color:var(--accent)}
 .cardio-option-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
 .cardio-option-head h3{font-size:17px!important;line-height:1.3!important;margin:0!important;padding:0!important;border:0!important;color:var(--accent)}
 .cardio-option-head span{font:650 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:nowrap}

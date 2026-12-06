@@ -109,3 +109,13 @@ test('display balances use negative deficits, positive surpluses and neutral zer
  assert.deepEqual(balance(0.25,2),{value:-0.25,state:'deficit'});
  for(const value of [null,NaN,Infinity,undefined]) assert.deepEqual(balance(value),{value:null,state:'unavailable'});
 });
+
+test('each cardio plan resolves one preferred option with a safe fallback',()=>{
+ const {preferredOption}=require('../assets/cardio-plans');
+ for(const plan of catalog.plans){
+  assert.equal(plan.preferredOption,'hiit');
+  assert.equal(preferredOption(plan).id,'hiit');
+  assert.equal(preferredOption({...plan,preferredOption:'swim'}).id,'swim');
+  assert.equal(preferredOption({...plan,preferredOption:'removed'}).id,plan.options[0].id);
+ }
+});

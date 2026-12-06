@@ -12,8 +12,8 @@ for (const language of ['zh','en']) test(`weekend cardio renders independently o
  assert.deepEqual(rows.filter(r=>r.dataset.cardio==='active').map(r=>r.day),['周六','周日']);
  for(let day=0;day<7;day++) {
   const root=node('main');
-  vm.runInNewContext(render+'\nrenderTraining(day);',{day,trainingRoot:root,cardioTable:{tBodies:[{rows}]},trainingDays:[1,2,4,5],strengthTables:[{tBodies:Array.from({length:4},()=>({rows:[]}))}],element:node,label:(a,b)=>language==='en'?b:a,en:language==='en',mode:'home',window:{fitnessCardioPlan:catalog.plans[0]},document:{querySelector:()=>({href:'/fitness/cardio/'})}});
-  assert.equal(root.children.some(n=>n.className==='today-cardio'),[0,6].includes(day));
+  vm.runInNewContext(render+'\nrenderTraining(day);',{day,trainingRoot:root,cardioTable:{tBodies:[{rows}]},trainingDays:[1,2,4,5],strengthTables:[{tBodies:Array.from({length:4},()=>({rows:[]}))}],element:node,label:(a,b)=>language==='en'?b:a,en:language==='en',mode:'home',cardioOptionId:catalog.plans[0].preferredOption,window:{fitnessCardioPlan:catalog.plans[0]},document:{querySelector:()=>({href:'/fitness/cardio/'})}});
+  assert.equal(root.children.some(n=>n.className==='today-exercise-list today-cardio-list'),[0,6].includes(day));
   assert.equal(root.children.some(n=>n.className==='today-rest'),day===3);
   assert.equal(root.children.some(n=>n.className==='today-exercise-list'),[1,2,4,5].includes(day));
   assert.equal(root.children.some(n=>n.className==='today-training-time'),day!==3);

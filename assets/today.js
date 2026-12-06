@@ -50,6 +50,7 @@
     return node;
   };
   let mode = 'home';
+  let cardioOptionId = window.fitnessCardioPlan?.preferredOption;
 
   function addMeal(kind, title, food, kcal) {
     const card = element('article', 'today-meal');
@@ -103,15 +104,45 @@
     const strengthActive = trainingDays.includes(day);
     if (strengthActive || cardioActive) trainingRoot.append(element('p', 'today-training-time', label('17:30 · 晚饭前', '17:30 · Before Dinner')));
     if (cardioActive) {
-      const cardioLine = element('p', 'today-cardio');
       const plan = window.fitnessCardioPlan;
-      cardioLine.append(element('strong', '', plan
-        ? plan.name[en ? 'en' : 'zh']
-        : label('有氧', 'Cardio')));
-      const cardioLink = element('a', '', label('查看选项', 'View Options'));
+      const preferred = plan?.options.find(option => option.id === plan.preferredOption) || plan?.options[0];
+      const options = preferred ? [preferred, ...plan.options.filter(option => option !== preferred)] : [];
+      const selected = options.find(option => option.id === cardioOptionId) || preferred;
+      const switcher = element('div', 'today-mode-switch today-cardio-switch');
+      switcher.setAttribute('role', 'group');
+      switcher.setAttribute('aria-label', label('有氧项目', 'Cardio Activity'));
+      for (const option of options) {
+        const button = element('button', '', `${option.name[en ? 'en' : 'zh']} · ${option === preferred ? label('首选', 'Preferred') : label('替换', 'Alternative')}`);
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(option === selected));
+        button.addEventListener('click', () => {
+          cardioOptionId = option.id;
+          renderTraining(day);
+        });
+        switcher.append(button);
+      }
+      const exercises = element('ul', 'today-exercise-list today-cardio-list');
+      if (selected) {
+        const item = element('li');
+        const name = element(selected.video ? 'a' : 'strong', '', selected.name[en ? 'en' : 'zh']);
+        if (selected.video) {
+          name.href = `https://www.youtube.com/watch?v=${selected.video}`;
+          name.target = '_blank';
+          name.rel = 'noopener noreferrer';
+        }
+        item.append(name, element('span', '', selected.duration[en ? 'en' : 'zh']));
+        if (selected.creator) item.append(element('span', 'today-cardio-detail', selected.creator));
+        if (selected.description?.[en ? 'en' : 'zh']) item.append(element('p', 'today-cardio-detail', selected.description[en ? 'en' : 'zh']));
+        if (selected.steps?.length) {
+          const steps = element('ol', 'today-cardio-steps');
+          selected.steps.forEach(step => steps.append(element('li', '', step[en ? 'en' : 'zh'])));
+          item.append(steps);
+        }
+        exercises.append(item);
+      }
+      const cardioLink = element('a', 'today-training-link', label('查看有氧计划', 'View Cardio Plans'));
       cardioLink.href = document.querySelector('.main-nav a[href$="/cardio/"]')?.href || 'cardio/';
-      cardioLine.append(cardioLink);
-      trainingRoot.append(cardioLine);
+      trainingRoot.append(switcher, exercises, cardioLink);
     }
     if (!strengthActive) {
       if (!cardioActive) trainingRoot.append(element('p', 'today-rest', label('今天休息', 'Rest Day')));

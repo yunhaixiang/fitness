@@ -29,10 +29,16 @@ for(const language of ['zh','en']) {
   assert.match(select.children[0].textContent,language==='zh'?/^当前/:/^Current/);
   assert.match(select.children[0].textContent,/200/);assert.match(select.children[1].textContent,/300/);
   assert.equal(root.children.length,4);
+  assert.equal(root.children.filter(n=>n.dataset.preferred==='true').length,1);
+  assert.equal(root.children[0].dataset.preferred,'true');
+  assert.equal(root.querySelectorAll('.cardio-option-role').filter(n=>n.textContent===(language==='zh'?'替换选项':'Alternative')).length,3);
   assert.ok(root.querySelectorAll('a').some(n=>n.href.includes('tgm_QjUiwlk')));
   const budget=JSON.stringify(window.fitnessEnergyBudget);
   select.value=catalog.plans[1].id;select.fire('change');
   assert.equal(root.children.length,4);
+  assert.equal(root.children.filter(n=>n.dataset.preferred==='true').length,1);
+  assert.equal(root.children[0].dataset.preferred,'true');
+  assert.equal(root.querySelectorAll('.cardio-option-role').filter(n=>n.textContent===(language==='zh'?'替换选项':'Alternative')).length,3);
   assert.ok(root.querySelectorAll('a').some(n=>n.href.includes('l54F-KHzKhA')));
   assert.ok(descendants(root).some(n=>n.textContent?.includes('growingannanas')));
   assert.equal(JSON.stringify(window.fitnessEnergyBudget),budget);
