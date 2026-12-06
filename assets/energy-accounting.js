@@ -134,7 +134,7 @@
         if(cell) cell.textContent=(kind==='strength'?tr('力量训练','Strength training'):tr('有氧','Cardio'))+(kind==='strength'?tr(`（完成 ${count} 组）`,` (${count} completed sets)`):tr(`（已扣除跳过 ${count} 次）`,` (${count} skipped sessions removed)`));
       }
     }
-    const anchor=document.querySelector('.overview-metrics,.nutrition-overview');
+    const anchor=document.querySelector('.nutrition-overview');
     if(anchor)anchor.before(container);
   }};
 })();
