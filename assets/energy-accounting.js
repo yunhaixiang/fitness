@@ -104,37 +104,14 @@
       row.dataset.planWeekly=fmt(weekly,2);
       row.dataset.planDaily=fmt(weekly===null?null:weekly/7,2);
     }
-  },render(budget,planned) {
-    const container = make('section',undefined,'energy-accounting');
-    container.setAttribute('aria-label',tr('计划与实际估算','Planned and estimated actual'));
-    const periodText = `${adjustment.from} — ${adjustment.through}`;
-    container.append(make('p',actual ? tr(`最近7个完整日 · ${periodText}`,`Last 7 complete days · ${periodText}`) : tr('计划平均值','Planned averages'),'accounting-period'));
-    container.append(make('p',preview ? tr('其他饮食计划仅供预览，实际记录只用于当前计划。','Alternative meal plans are previews; actual records apply to the current plan only.') : !available ? tr('实际记录未加载，仅显示计划。','Actual records unavailable; showing the plan only.') : actual ? tr('主要数字为实际估算，旁列计划作对照。饮食按已记录调整，力量按完成组数；今天从明天计入。','Main figures are estimated actuals, with the plan alongside. Food includes recorded adjustments; strength uses completed sets. Today enters tomorrow.') : tr('未加入放纵餐及跳过运动；步行与代谢仍使用最新同步数据。','Excludes extra meals and skipped workouts; walking and metabolism still use latest synced data.'),'accounting-note'));
+  },render() {
     const eyebrow = document.querySelector('.nutrition-overview-eyebrow');
     if(eyebrow)eyebrow.textContent=actual?tr('能量概览 · 实际与计划','Energy overview · Actual & plan'):tr('能量概览 · 计划','Energy overview · Plan');
     if(actual) {
-      const details=make('details',undefined,'accounting-details');
-      details.append(make('summary',tr(`已计入 ${adjustment.meals.length} 次放纵餐 · 力量完成 ${adjustment.strengthCompletedSets} 组 · 有氧跳过 ${adjustment.cardioSkips} 次`,`Included: ${adjustment.meals.length} extra/replacement meals · ${adjustment.strengthCompletedSets} strength sets completed · ${adjustment.cardioSkips} cardio skips`)));
-      const list=make('dl');
-      const removed=planned.weeklyBurn!==null&&budget.weeklyBurn!==null?budget.weeklyBurn-planned.weeklyBurn:null;
-      for(const [name,value] of [[tr('计划日均摄入','Planned daily intake'),`${fmt(planned.dailyIntake)} kcal`],[tr('本期饮食热量调整','Food calorie adjustment'),`${adjustment.energyKnown?fmt(adjustment.extraKcal):'—'} kcal`],[tr('运动消耗相对计划变化','Exercise expenditure change vs plan'),`${removed>0?'+':''}${fmt(removed)} kcal`]]){const line=make('div');line.append(make('dt',name),make('dd',value));list.append(line);}
-      details.append(list,make('p',tr('力量按完成组数占18组的比例估计，每天最多计一次完整训练；补练日也计入。未填写、未完成或跳过的组不计。有氧仍按计划减去跳过，消耗按最新体重缩放。','Strength uses completed sets divided by 18, capped at one full session per day; makeup days count. Missing, pending and skipped sets contribute zero. Cardio remains planned minus skips. Costs scale with latest weight.')));
-      for(const meal of adjustment.meals){
-        const item=make('div',undefined,'accounting-meal');
-        item.append(make('strong',`${meal.date} · ${en ? meal.mealEn || tr('放纵餐','Extra/replacement meal') : meal.meal} · ≈${fmt(meal.kcal)} kcal`));
-        const pieces=[['protein',tr('蛋白质','Protein'),'g'],['carbs',tr('碳水','Carbs'),'g'],['fat',tr('脂肪','Fat'),'g'],['saturatedFat',tr('饱和脂肪','Saturated fat'),'g'],['sodium',tr('钠','Sodium'),'mg']].map(([key,label,unit])=>`${label} ${valid(meal.nutrition?.[key])?'≈'+fmt(meal.nutrition[key],1):'—'} ${unit}`);
-        item.append(make('p',pieces.join(' · ')));
-        item.append(make('p',tr('按类似食品和酱料估计，并非该餐实测；无法可靠估计的微量营养素显示未知。','Estimated from comparable food and sauce, not measured. Micronutrients without a reliable estimate remain unknown.')));
-        if(meal.sourceUrl && /^https:\/\//.test(meal.sourceUrl)){const link=make('a',tr('参考营养来源','Nutrition reference'));link.href=meal.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';item.append(link);}
-        details.append(item);
-      }
-      container.append(details);
       for(const [kind,count] of [['strength',adjustment.strengthCompletedSets],['cardio',adjustment.cardioSkips]]) {
         const cell=document.querySelector(`[data-energy-row="${kind}"] td`);
         if(cell) cell.textContent=(kind==='strength'?tr('力量训练','Strength training'):tr('有氧','Cardio'))+(kind==='strength'?tr(`（完成 ${count} 组）`,` (${count} completed sets)`):tr(`（已扣除跳过 ${count} 次）`,` (${count} skipped sessions removed)`));
       }
     }
-    const anchor=document.querySelector('.nutrition-overview');
-    if(anchor)anchor.before(container);
   }};
 })();

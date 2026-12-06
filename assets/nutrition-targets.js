@@ -159,8 +159,6 @@
       }
       card.append(pair);
       const bottom=el('div','visual-nutrient-bottom');
-      const proxy=assessments[1].proxy;
-      if(proxy)bottom.append(el('p','nutrient-rule-note',key==='sugar'?tr('总糖不设独立上限；评价仅针对添加糖，不代表总糖达标。','No separate total-sugar limit. Ratings are for added sugar only.'):tr('仅评价饱和脂肪；胆固醇需结合血脂，不能据此判断达标。','Ratings are for saturated fat only; cholesterol needs blood-lipid context.')));
       const list=el('dl','nutrient-tier-ranges');
       for(const tier of ['best','acceptable','adjust']){
         const texts=assessments.map(a=>rangeText(a,tier));
@@ -183,22 +181,10 @@
         list.append(line);
       }
       bottom.append(list);
-      if(assessments[0].incomplete)bottom.append(el('small','nutrient-rule-note',actualAvailable?tr('实际估计不完整；未将缺失值当作零。','Actual estimate is incomplete; missing values are not treated as zero.'):tr('实际记录暂不可用，计划仍可查看。','Actual records are unavailable; the plan remains visible.')));
-      const notes={
-        lean:tr('按最新去脂体重估算，取整至5 g；计划目标，非精确生理需求。','Estimated from latest fat-free mass, rounded to 5 g; a planning target.'),
-        weight:tr('暂缺体脂率，按最新体重估算。','Body fat unavailable; based on latest weight.'),
-        remainder:tr('先满足蛋白质，再按脂肪预算分配剩余热量。','Remaining calories after the protein and fat budgets.'),
-        deficit:tr('日均赤字：最佳300–500 kcal；可接受150–650 kcal。','Daily deficit: best 300–500 kcal; acceptable 150–650 kcal.'),
-        added:tr('按添加糖估算；不含完整水果中的天然糖。','Added-sugar estimate; excludes natural sugar in whole fruit.')
-      };
-      const policy=assessments[1].policy;
-      if(!proxy&&notes[policy?.basis])bottom.append(el('small','nutrient-rule-note',notes[policy.basis]));
-      if(!policy?.best)bottom.append(el('small','nutrient-rule-note',policy?.pending==='profile'?tr('等待私人资料中的年龄和性别。','Awaiting age and sex from your private profile.'):policy?.pending==='energy'?tr('等待体重、个人资料和步数计算消耗。','Awaiting weight, profile and steps to estimate expenditure.'):tr('等待最新有效体重。','Awaiting a valid latest weight.')));
-      if(row.dataset.estimateNoteZh)bottom.append(el('small','nutrient-rule-note',tr(row.dataset.estimateNoteZh,row.dataset.estimateNoteEn||row.dataset.estimateNoteZh)));
       card.append(bottom);grid.append(card);
     }
     const shell=el('div','nutrition-targets');
-    shell.append(el('p','nutrition-targets-note',tr('计划与实际分别评价；按减脂保肌目标分档，不是缺乏或疾病诊断。','Plan and actual are rated separately for fat loss and muscle retention, not as diagnoses.')),grid);
+    shell.append(grid);
     return shell;
   };
 })();
