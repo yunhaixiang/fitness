@@ -90,7 +90,7 @@
       const when = make('div', 'diet-meal-when');
       when.append(make('span', '', days[dayIndex]));
       top.append(when, make('strong', 'diet-meal-kcal', `${meal.kcal} kcal`));
-      card.append(top, make('h4', 'diet-meal-title', beverage ? (hasSnack ? (meal.time ? label(`${meal.time} · 傍晚加餐`, `${meal.time} · Evening Snack`) : label('睡前加餐', 'Bedtime Snack')) : label('餐外饮品', 'Between-Meal Drinks')) : label('早餐', 'Breakfast')));
+      card.append(top, make('h4', 'diet-meal-title', beverage ? (hasSnack ? (meal.time ? label('傍晚加餐', 'Evening Snack') : label('睡前加餐', 'Bedtime Snack')) : label('餐外饮品', 'Between-Meal Drinks')) : label('早餐', 'Breakfast')));
       const food = en ? meal.foodEn : meal.foodZh;
       if (meal.foodItems) {
         addIngredients(card, meal.foodItems.map(item => [item.emoji, item.emoji, en ? item.en : item.zh]));
