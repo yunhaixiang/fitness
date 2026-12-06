@@ -259,16 +259,12 @@
         let heading = label(zh, english);
         if (!display || !Number.isFinite(lowValue) || !Number.isFinite(highValue)) output.textContent = '—';
         else {
-          const lowState = display.balance(lowValue).state;
-          const highState = display.balance(highValue).state;
-          const sameState = lowState === highState;
-          if (sameState) heading = heading.replace(label('赤字或盈余','deficit or surplus'), display.stateLabel(lowState));
-          const endpoints = sameState ? [lowValue,highValue].sort((a,b)=>Math.abs(a)-Math.abs(b)) : [highValue,lowValue];
+          const endpoints = [highValue,lowValue];
           for (const [index,value] of endpoints.entries()) {
             if (index && lowValue === highValue) break;
             if (index) output.append(make('span','',label(' 至 ',' to ')));
             const state = display.balance(value).state;
-            const text = (sameState ? '' : display.stateLabel(state) + ' ') + display.formatBalance(value);
+            const text = display.formatBalance(value);
             const endpoint = make('span','',text);
             endpoint.dataset.energyBalance = state;
             output.append(endpoint);

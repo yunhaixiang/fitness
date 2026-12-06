@@ -14,7 +14,7 @@ nutrition: true
   <div class="nutrition-overview-main">
     <div class="nutrition-ring" style="--intake-share:83.1%" aria-label="每日摄入与消耗">
       <div class="nutrition-ring-center">
-        <span data-energy-label="dailyDeficit">日均能量差</span>
+        <span data-energy-label="dailyDeficit">日均赤字或盈余</span>
         <strong data-energy="dailyDeficit">— <small>kcal／天</small></strong>
       </div>
     </div>
@@ -22,9 +22,9 @@ nutrition: true
       <p class="nutrition-overview-eyebrow">能量概览 · 不含放纵餐</p>
       <div class="nutrition-key-row nutrition-key-intake"><span>日均摄入</span><strong>1,879 <small>kcal／天</small></strong></div>
       <div class="nutrition-key-row nutrition-key-burn"><span>日均消耗</span><strong data-energy="dailyBurn">— <small>kcal／天</small></strong></div>
-      <div class="nutrition-key-row nutrition-key-deficit"><span data-energy-label="dailyDeficit">日均能量差</span><strong data-energy="dailyDeficit">— <small>kcal／天</small></strong></div>
-      <div class="nutrition-key-row"><span data-energy-label="weeklyDeficit">每周能量差</span><strong data-energy="weeklyDeficit">— <small>kcal</small></strong></div>
-      <div class="nutrition-key-row"><span data-energy-label="fatEquivalent">每周能量差等价脂肪</span><strong data-energy="fatEquivalent">— <small>kg／周</small></strong></div>
+      <div class="nutrition-key-row nutrition-key-deficit"><span data-energy-label="dailyDeficit">日均赤字或盈余</span><strong data-energy="dailyDeficit">— <small>kcal／天</small></strong></div>
+      <div class="nutrition-key-row"><span data-energy-label="weeklyDeficit">每周赤字或盈余</span><strong data-energy="weeklyDeficit">— <small>kcal</small></strong></div>
+      <div class="nutrition-key-row"><span data-energy-label="fatEquivalent">每周赤字或盈余等价脂肪</span><strong data-energy="fatEquivalent">— <small>kg／周</small></strong></div>
     </div>
   </div>
 </figure>

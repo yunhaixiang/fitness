@@ -9,7 +9,7 @@
     '运动跳过': 'Skipped Workouts', '运动类型': 'Exercise Type', '状态': 'Status', '跳过': 'Skipped',
     '查看体重、体脂率、去脂体重、脂肪重量、FFMI、步数、放纵餐和运动跳过记录。': 'Weight, Body Fat, Fat-Free Mass, Fat Mass, FFMI, Steps, Treat Meals and Skipped Workouts.',
 
-    '日均能量差': 'Daily Energy Balance', 'kcal／天': 'kcal/day', '日均赤字或盈余': 'Daily Deficit or Surplus', '每周赤字或盈余': 'Weekly Deficit or Surplus', '每周能量差等价脂肪': 'Fat Equivalent of Weekly Energy Balance', '每日能量与每周赤字或盈余': 'Daily Energy and Weekly Deficit or Surplus',
+    '每周赤字或盈余等价脂肪': 'Weekly Deficit or Surplus Fat Equivalent', '日均能量差': 'Daily Energy Balance', 'kcal／天': 'kcal/day', '日均赤字或盈余': 'Daily Deficit or Surplus', '每周赤字或盈余': 'Weekly Deficit or Surplus', '每周能量差等价脂肪': 'Fat Equivalent of Weekly Energy Balance', '每日能量与每周赤字或盈余': 'Daily Energy and Weekly Deficit or Surplus',
     '睡眠': 'Sleep', '每日': 'Daily', '选择星期': 'Choose a day',
     '当前体重': 'Current Weight', '当前体脂率': 'Current Body Fat', '当前数据': 'Current Metrics',
     '有氧跳过': 'Skipped Cardio',

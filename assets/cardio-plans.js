@@ -56,7 +56,7 @@
   }).format(value);
   const formatBalance = (deficit, digits = 0) => {
     const result = balance(deficit, digits);
-    return result.value == null ? '—' : new Intl.NumberFormat(en ? 'en-CA' : 'zh-CN', {minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(result.value));
+    return result.value == null ? '—' : new Intl.NumberFormat(en ? 'en-CA' : 'zh-CN', {minimumFractionDigits:digits,maximumFractionDigits:digits,signDisplay:'exceptZero'}).format(result.value);
   };
   const stateLabel = state => ({deficit:tr('赤字','Deficit'),surplus:tr('盈余','Surplus'),balanced:tr('收支平衡','Balanced'),unavailable:tr('能量差','Energy Balance')})[state];
   window.fitnessEnergyDisplay = {balance, formatBalance, stateLabel};
@@ -95,7 +95,7 @@
       const key = node.dataset.energyLabel;
       const state = balance(budget[key], key === 'fatEquivalent' ? 2 : 0).state;
       const period = key === 'dailyDeficit' ? tr('日均','Daily ') : tr('每周','Weekly ');
-      node.textContent = period + stateLabel(state) + (key === 'fatEquivalent' ? tr('等价脂肪',' Fat Equivalent') : '');
+      node.textContent = period + tr('赤字或盈余','Deficit or Surplus') + (key === 'fatEquivalent' ? tr('等价脂肪',' Fat Equivalent') : '');
       node.dataset.energyBalance = state;
     }
     const ring = document.querySelector('.nutrition-ring');
