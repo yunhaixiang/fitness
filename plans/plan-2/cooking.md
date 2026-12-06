@@ -144,10 +144,6 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <ol class="cooking-source-en" lang="en" hidden><li>When the air fryer is free and at 400°F, load 2 frozen 🐠 tempura battered haddock fillets in a single layer, without extra oil or salt. Start cooking, then continue other tasks; keep unused fillets frozen.</li></ol>
 </li>
 <li class="cooking-task-source">
-<ol class="cooking-source-zh" lang="zh"><li>🐠 炸约6–7分钟后拉出炸篮，轻摇或翻动鱼排，推回继续加热；随后可以做其他任务。</li></ol>
-<ol class="cooking-source-en" lang="en" hidden><li>After about 6–7 minutes, pull out the basket and gently shake or turn the 🐠 fillets, then return it to continue cooking. Other tasks can be done while waiting.</li></ol>
-</li>
-<li class="cooking-task-source">
 <ol class="cooking-source-zh" lang="zh"><li>🐠 按包装400°F累计炸12–14分钟，检查熟透后取出，稍凉后用于第1盘三明治；实际按包装及熟度调整，不套用三文鱼8分钟的检查时间。</li></ol>
 <ol class="cooking-source-en" lang="en" hidden><li>Air-fry 🐠 at 400°F for a total of 12–14 minutes per package instructions. Check that it is cooked through, remove and cool slightly for sandwich meal 1; follow the actual package and doneness, not the salmon’s 8-minute check.</li></ol>
 </li>

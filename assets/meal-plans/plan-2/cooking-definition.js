@@ -576,30 +576,9 @@
       "link": "#cook-haddock-start",
       "minutes": 1,
       "instant": true,
-      "durationHint": 6,
+      "durationHint": 12,
       "holdsResource": "air",
       "releasesAt": "haddock"
-    },
-    {
-      "id": "haddock-turn",
-      "label": [
-        "中途轻摇鱼排、推回",
-        "Shake Fillets Halfway and Return Basket"
-      ],
-      "note": [
-        "约6–7分钟后",
-        "After about 6–7 minutes"
-      ],
-      "group": "air",
-      "before": [
-        "haddock-start"
-      ],
-      "link": "#cook-haddock-turn",
-      "minutes": 6,
-      "confirmation": true,
-      "waitFor": "haddock-start",
-      "waitKind": "food",
-      "resource": "air"
     },
     {
       "id": "haddock",
@@ -613,10 +592,10 @@
       ],
       "group": "air",
       "before": [
-        "haddock-turn"
+        "haddock-start"
       ],
       "link": "#cook-haddock",
-      "minutes": 6,
+      "minutes": 12,
       "confirmation": true,
       "waitFor": "haddock-start",
       "waitKind": "food",
@@ -907,7 +886,6 @@
         "salmon-start",
         "salmon",
         "haddock-start",
-        "haddock-turn",
         "haddock"
       ]
     ],

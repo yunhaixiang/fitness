@@ -139,12 +139,14 @@ test('separate curry saucepan stages do not require chicken and reserve the pan 
 test('sandwich haddock and salmon share the fryer without blocking early bread preparation', () => {
  const available=done=>derive(definition.nodes,done).available.map(n=>n.id);
  const ready=['air-heat-start','air-heat','prep-salmon'];
+ assert.ok(!definition.nodes.some(n=>n.id==='haddock-turn'));
+ assert.equal(definition.nodes.find(n=>n.id==='haddock').minutes,12);
  assert.ok(available(ready).includes('haddock-start'));
  assert.ok(available(ready).includes('salmon-start'));
  assert.ok(!available([...ready,'salmon-start']).includes('haddock-start'));
  assert.ok(!available([...ready,'haddock-start']).includes('salmon-start'));
  assert.ok(available([...ready,'salmon-start','salmon']).includes('haddock-start'));
- assert.ok(available([...ready,'haddock-start','haddock-turn','haddock']).includes('salmon-start'));
+ assert.ok(available([...ready,'haddock-start','haddock']).includes('salmon-start'));
  assert.ok(available([]).includes('prep-bread'));
- assert.ok(available([...ready,'prep-bread','haddock-start','haddock-turn','haddock','egg-water-start','egg-water','eggs-start','eggs','peel-eggs']).includes('sandwich'));
+ assert.ok(available([...ready,'prep-bread','haddock-start','haddock','egg-water-start','egg-water','eggs-start','eggs','peel-eggs']).includes('sandwich'));
 });
