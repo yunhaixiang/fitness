@@ -103,11 +103,13 @@
     const cardioActive = cardioRow?.dataset.cardio === 'active';
     const strengthActive = trainingDays.includes(day);
     trainingRoot.hidden = !strengthActive && !cardioActive;
+    const panel = trainingRoot.closest?.('[data-today-training-panel]');
+    if (panel) panel.hidden = trainingRoot.hidden;
     const trainingCard = (kind, title) => {
-      const card = element('section', 'today-panel today-training-card');
+      const card = element('article', 'today-meal today-training-card');
       card.dataset.training = kind;
-      const heading = element('div', 'today-panel-heading');
-      const name = element('h3', '', title);
+      const heading = element('div', 'today-meal-top');
+      const name = element('span', '', title);
       name.id = `today-${kind}-heading`;
       heading.append(name);
       card.setAttribute('aria-labelledby', name.id);
@@ -116,7 +118,7 @@
       return card;
     };
     if (cardioActive) {
-      const cardioCard = trainingCard('cardio', label('有氧', 'Cardio'));
+      const cardioCard = trainingCard('cardio', label('🏃 有氧', '🏃 Cardio'));
       const plan = window.fitnessCardioPlan;
       const preferred = plan?.options.find(option => option.id === plan.preferredOption) || plan?.options[0];
       const options = preferred ? [preferred, ...plan.options.filter(option => option !== preferred)] : [];
@@ -158,7 +160,7 @@
       cardioCard.append(switcher, exercises, cardioLink);
     }
     if (!strengthActive) return;
-    const strengthCard = trainingCard('strength', label('力量训练', 'Strength Training'));
+    const strengthCard = trainingCard('strength', label('🏋️ 力量', '🏋️ Strength'));
 
     const switcher = element('div', 'today-mode-switch');
     switcher.setAttribute('role', 'group');

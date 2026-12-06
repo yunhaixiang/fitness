@@ -951,6 +951,10 @@ html[lang="en"] .nutrient-tier-line{grid-template-columns:72px minmax(0,1fr)}
 .nutrient-tier-position.scope-actual{background:color-mix(in srgb,var(--tier-color) 18%,transparent)}
 .nutrient-tier-position.scope-plan{border-style:dashed}
 
-.today-training-cards{display:grid;gap:12px;align-content:start;min-width:0;align-self:start;scroll-snap-align:start}
+.today-training-cards{display:grid;gap:8px;align-content:start;min-width:0}
 .today-training-cards[hidden]{display:none}
-.today-grid:has(>.today-training-cards[hidden]){grid-template-columns:minmax(0,1fr)}
+.today-grid:has(>[data-today-training-panel][hidden]){grid-template-columns:minmax(0,1fr)}
+
+.today-training-card[data-training="cardio"]{border-left-color:var(--gold)}
+.today-training-card[data-training="strength"]{border-left-color:var(--violet)}
+.today-training-card .today-training-time{margin:5px 0 10px}
