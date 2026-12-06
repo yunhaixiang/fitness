@@ -953,8 +953,10 @@ html[lang="en"] .nutrient-tier-line{grid-template-columns:72px minmax(0,1fr)}
 
 .today-training-cards{display:grid;gap:8px;align-content:start;min-width:0}
 .today-training-cards[hidden]{display:none}
-.today-grid:has(>[data-today-training-panel][hidden]){grid-template-columns:minmax(0,1fr)}
+
 
 .today-training-card[data-training="cardio"]{border-left-color:var(--gold)}
 .today-training-card[data-training="strength"]{border-left-color:var(--violet)}
 .today-training-card .today-training-time{margin:5px 0 10px}
+
+@media(min-width:701px){.today-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}}

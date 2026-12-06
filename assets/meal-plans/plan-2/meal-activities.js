@@ -23,9 +23,9 @@
     if (value !== undefined) node.textContent = value;
     return node;
   };
-  function append(container, day, after, compact = false) {
+  function append(container, day, after, compact = false, kinds = null) {
     const language = window.fitnessI18n?.language === 'en' ? 1 : 0;
-    for (const event of activities.filter((item) => item.day === day && item.after === after)) {
+    for (const event of activities.filter((item) => item.day === day && item.after === after && (!kinds || kinds.includes(item.kind)))) {
       const card = make('article', compact ? 'today-meal today-activity' : 'diet-meal-card diet-activity-card');
       card.dataset.activity = event.kind;
       const time = event.time[language];

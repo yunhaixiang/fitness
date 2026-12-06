@@ -28,12 +28,13 @@
   if (typeof module !== 'undefined' && module.exports) { module.exports = {splitFoods, foodEmoji}; return; }
   const mealsRoot = document.getElementById('today-meals');
   const trainingRoot = document.getElementById('today-training');
+  const activitiesRoot = document.getElementById('today-activities');
   const dateNode = document.getElementById('today-date');
   const dietTable = document.querySelector('#today-diet-source')?.content.querySelector('[data-diet-view="schedule"]');
   const strengthTables = [...(document.querySelector('#today-strength-source')?.content.querySelectorAll('.training-table') || [])];
   const cardioTable = document.querySelector('#today-cardio-source')?.content.querySelector('.plan-table');
   const nutritionNode = document.getElementById('today-nutrition-data');
-  if (!mealsRoot || !trainingRoot || !dateNode || !dietTable || strengthTables.length !== 2 || !cardioTable || !nutritionNode) return;
+  if (!mealsRoot || !trainingRoot || !activitiesRoot || !dateNode || !dietTable || strengthTables.length !== 2 || !cardioTable || !nutritionNode) return;
 
   const nutrition = JSON.parse(nutritionNode.textContent);
   const i18n = window.fitnessI18n;
@@ -79,7 +80,6 @@
     const extra = nutrition[`${fruit}_snack`];
     const snack = extra && extra.kind !== 'drink';
     const drink = extra || nutrition.outside_drink;
-    window.fitnessMealActivities.append(mealsRoot, day, 'before-breakfast', true);
     addMeal('breakfast', label('🥣 早餐', '🥣 Breakfast'), breakfast.foodItems || (en ? breakfast.foodEn : breakfast.foodZh), breakfast.kcal);
     const rows = [...dietTable.tBodies[0].rows].filter((row) => cell(row, 1) === weekdays[day]);
     for (const [kind, zh, english] of [['lunch', '午餐', 'Lunch'], ['dinner', '晚餐', 'Dinner']]) {
@@ -90,11 +90,18 @@
             : row.dataset.drink === 'fuze' ? label('Fuze Tea 无糖冰茶 250 mL', '250 mL Fuze Tea Zero Sugar')
         : label('Fresca 1罐（355 mL）', '1 can of Fresca (355 mL)');
       const food = [...[3, 4, 5].map((index) => (en && row.cells[index]?.dataset.en ? row.cells[index].dataset.en : translated(cell(row, index)))).filter(Boolean), drink].flatMap(text => splitFoods(text).map(text => ({text,emoji:foodEmoji(text)})));
-      window.fitnessMealActivities.append(mealsRoot, day, `before-${kind}`, true);
       addMeal(kind, `${kind === 'lunch' ? '🍱' : '🍽️'} ${label(zh, english)}`, food, cell(row, 6));
-      window.fitnessMealActivities.append(mealsRoot, day, kind, true);
     }
     if (drink) addMeal('beverage', snack ? (drink.time ? label('🍎 傍晚加餐', '🍎 Evening Snack') : label('🌙 睡前加餐', '🌙 Bedtime Snack')) : label('🥛 餐外饮品', '🥛 Between-Meal Drinks'), drink.foodItems || (en ? drink.foodEn : drink.foodZh), drink.kcal);
+  }
+
+  function renderActivities(day) {
+    activitiesRoot.replaceChildren();
+    for (const slot of ['before-breakfast','before-lunch','lunch','before-dinner','dinner']) {
+      window.fitnessMealActivities.append(activitiesRoot, day, slot, true, ['cooking','shopping','thawing']);
+    }
+    const panel = activitiesRoot.closest('[data-today-activities-panel]');
+    if (panel) panel.hidden = !activitiesRoot.children.length;
   }
 
   function renderTraining(day) {
@@ -220,6 +227,7 @@
     dateNode.textContent = `${new Intl.DateTimeFormat(en ? 'en-CA' : 'zh-CN', { month: 'long', day: 'numeric' }).format(now)} · ${dayName}`;
     renderMeals(day);
     renderTraining(day);
+    renderActivities(day);
   }
   function scheduleMidnight() {
     const next = new Date();
