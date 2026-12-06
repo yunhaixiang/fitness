@@ -110,6 +110,7 @@
       row.cells[2].textContent = format(weekly == null ? null : weekly / 7, 2);
     }
     for (const section of document.querySelectorAll('[data-weekly-deficit]')) section.dataset.weeklyDeficit = budget.weeklyDeficit == null ? '' : String(budget.weeklyDeficit);
+    accounting?.compareEnergy?.(budget, planned);
 
   }
 

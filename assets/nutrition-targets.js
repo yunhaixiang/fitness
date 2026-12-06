@@ -107,11 +107,28 @@
       if (state) card.dataset.tier = state;
       const head = el('div', 'nutrient-card-heading');
       head.append(el('h3', '', val(row, 0)), el('span', `nutrient-tier-badge tier-${state || 'pending'}`, state ? (proxy ? (key === 'sugar' ? tr('参考添加糖：', 'Added sugar: ') : tr('参考饱和脂肪：', 'Saturated fat: ')) : '') + names[state] : row.dataset.estimateIncomplete === 'true' ? tr('估计不完整', 'Incomplete estimate') : tr('待同步', 'Awaiting data')));
-      card.append(head, el('strong', 'visual-metric-large', val(row, 1)));
-      if (current && own.factor) {
+      card.append(head);
+      const values=el('div',row.dataset.planValue?'nutrient-comparison-values':'');
+      const mainValue=el('div','nutrient-current-value');
+      if(row.dataset.planValue)mainValue.append(el('span','nutrient-value-label',tr('实际估算','Estimated actual')));
+      mainValue.append(el('strong', 'visual-metric-large', val(row, 1)));
+      if (current && own.factor && kcal>0) {
         const [low, high] = current.values.map(v => fmt(v * own.factor / kcal * 100));
-        card.append(el('span', 'nutrient-energy-share', `${low === high ? low : low + '–' + high}% ${tr('总热量', 'of total calories')}`));
+        mainValue.append(el('span', 'nutrient-energy-share', `${low === high ? low : low + '–' + high}% ${tr('总热量', 'of total calories')}`));
       }
+      values.append(mainValue);
+      if(row.dataset.planValue){
+        const planValue=el('div','nutrient-planned-value');
+        planValue.append(el('span','nutrient-value-label',tr('计划','Plan')),el('strong','nutrient-plan-number',row.dataset.planValue));
+        const planned=parse(row.dataset.planValue);
+        const plannedKcal=parse(rows.find(r=>r.dataset.nutrient==='energy')?.dataset.planValue || '')?.values[0];
+        if(planned && own.factor && plannedKcal>0){
+          const shares=planned.values.map(v=>fmt(v*own.factor/plannedKcal*100));
+          planValue.append(el('span','nutrient-energy-share',`${shares[0]===shares[1]?shares[0]:shares.join('–')}% ${tr('总热量','of total calories')}`));
+        }
+        values.append(planValue);
+      }
+      card.append(values);
       const bottom = el('div', 'visual-nutrient-bottom');
       if (proxy) bottom.append(el('p', 'nutrient-rule-note', key === 'sugar'
         ? tr('总糖不设独立上限；以下评价仅针对添加糖，不代表总糖达标。', 'No separate total-sugar limit. The rating below is for added sugar only.')
@@ -169,7 +186,7 @@
         pendingTrack.setAttribute('aria-hidden', 'true');
         bottom.append(pendingTrack);
         bottom.append(el('span', 'nutrient-rule-note', row.dataset.estimateIncomplete === 'true'
-          ? tr('放纵餐该项尚无法可靠估计；计划值：', 'This extra meal nutrient cannot be reliably estimated. Plan: ') + row.dataset.planValue
+          ? tr('放纵餐该项尚无法可靠估计，实际值暂缺。', 'This extra meal nutrient cannot be reliably estimated; actual is unavailable.')
           : policy?.pending === 'profile'
           ? tr('等待私人资料中的年龄和性别。', 'Awaiting age and sex from your private profile.')
           : policy?.pending === 'energy' ? tr('等待体重、个人资料和步数计算消耗。', 'Awaiting weight, profile and steps to estimate expenditure.')

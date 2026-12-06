@@ -61,7 +61,7 @@
   const preview = window.fitnessMealPlan?.id && window.fitnessMealPlan.id !== catalog.default;
   // An injected array, including an empty one, establishes that private records loaded.
   const available = Array.isArray(records.exerciseSkips) && Array.isArray(records.trainingSessions) && !preview;
-  const actual = available && new URL(location.href).searchParams.get('accounting') !== 'plan';
+  const actual = available;
   const adjustment = adjustments(records,period(),config);
   const en = window.fitnessI18n?.language === 'en', tr = (zh, english) => en ? english : zh;
   const make = (tag,text,className) => {const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
@@ -76,24 +76,42 @@
     row.dataset.estimateIncomplete = String(values === null);
     cell.textContent = values ? '≈' + values.map(v=>fmt(v,key==='energy'?0:1)).filter((v,i,a)=>!i||v!==a[0]).join('–')+' '+unit : '—';
   }
-  window.fitnessAccounting = {actual,adjustment,render(budget,planned) {
+  window.fitnessAccounting = {actual,adjustment,compareEnergy(budget,planned) {
+    if (!actual) return;
+    const display = window.fitnessEnergyDisplay;
+    for (const primary of document.querySelectorAll('[data-energy]')) {
+      const key=primary.dataset.energy;
+      if (!(key in planned)) continue;
+      const digits=key==='fatEquivalent'?2:0;
+      const isBalance=['dailyDeficit','weeklyDeficit','fatEquivalent'].includes(key);
+      const unit=key==='fatEquivalent'?tr('kg／周','kg/week'):key.startsWith('daily')?tr('kcal／天','kcal/day'):'kcal';
+      const reference=make('span',undefined,'energy-plan-reference');
+      let label=tr('计划','Plan'),value=fmt(planned[key],digits);
+      if(isBalance){
+        const state=display.balance(planned[key],digits).state;
+        label+=' · '+display.stateLabel(state);
+        value=display.formatBalance(planned[key],digits);
+        reference.dataset.energyBalance=state;
+      }
+      reference.append(make('span',label),make('span',`${value} ${unit}`));
+      const wrapper=make('div',undefined,'energy-comparison-values');
+      primary.before(wrapper);wrapper.append(primary,reference);
+    }
+    const rows={resting:'weeklyResting',activity:'weeklyActivity',strength:'weeklyStrength',cardio:'weeklyCardio',total:'weeklyBurn'};
+    for(const row of document.querySelectorAll('[data-energy-row]')) {
+      const key=rows[row.dataset.energyRow];
+      const weekly=key?planned[key]:row.dataset.energyRow==='walking'?Number(row.cells[1].textContent.replaceAll(',','')):null;
+      row.dataset.planWeekly=fmt(weekly,2);
+      row.dataset.planDaily=fmt(weekly===null?null:weekly/7,2);
+    }
+  },render(budget,planned) {
     const container = make('section',undefined,'energy-accounting');
     container.setAttribute('aria-label',tr('计划与实际估算','Planned and estimated actual'));
-    const switcher = make('div',undefined,'accounting-switch');
-    for (const [id,label] of [['actual',tr('实际估算','Estimated actual')],['plan',tr('计划','Plan')]]) {
-      const link = make('a',label);const url = new URL(location.href);
-      if(id==='plan')url.searchParams.set('accounting','plan');else url.searchParams.delete('accounting');
-      link.href=url.href;
-      if((actual?'actual':'plan')===id)link.setAttribute('aria-current','true');
-      if(id==='actual'&&!available){link.removeAttribute('href');link.setAttribute('aria-disabled','true');}
-      switcher.append(link);
-    }
-    container.append(switcher);
     const periodText = `${adjustment.from} — ${adjustment.through}`;
     container.append(make('p',actual ? tr(`最近7个完整日 · ${periodText}`,`Last 7 complete days · ${periodText}`) : tr('计划平均值','Planned averages'),'accounting-period'));
-    container.append(make('p',preview ? tr('其他饮食计划仅供预览，实际记录只用于当前计划。','Alternative meal plans are previews; actual records apply to the current plan only.') : !available ? tr('实际记录未加载，仅显示计划。','Actual records unavailable; showing the plan only.') : actual ? tr('饮食按计划加已记录调整；力量按完成组数计算，未记录算未练。今天从明天计入。','Food follows the plan plus recorded changes. Strength uses completed sets; no record means no workout. Today enters tomorrow.') : tr('未加入放纵餐及跳过运动；步行与代谢仍使用最新同步数据。','Excludes extra meals and skipped workouts; walking and metabolism still use latest synced data.'),'accounting-note'));
+    container.append(make('p',preview ? tr('其他饮食计划仅供预览，实际记录只用于当前计划。','Alternative meal plans are previews; actual records apply to the current plan only.') : !available ? tr('实际记录未加载，仅显示计划。','Actual records unavailable; showing the plan only.') : actual ? tr('主要数字为实际估算，旁列计划作对照。饮食按已记录调整，力量按完成组数；今天从明天计入。','Main figures are estimated actuals, with the plan alongside. Food includes recorded adjustments; strength uses completed sets. Today enters tomorrow.') : tr('未加入放纵餐及跳过运动；步行与代谢仍使用最新同步数据。','Excludes extra meals and skipped workouts; walking and metabolism still use latest synced data.'),'accounting-note'));
     const eyebrow = document.querySelector('.nutrition-overview-eyebrow');
-    if(eyebrow)eyebrow.textContent=actual?tr('能量概览 · 实际估算','Energy overview · Estimated actual'):tr('能量概览 · 计划','Energy overview · Plan');
+    if(eyebrow)eyebrow.textContent=actual?tr('能量概览 · 实际与计划','Energy overview · Actual & plan'):tr('能量概览 · 计划','Energy overview · Plan');
     if(actual) {
       const details=make('details',undefined,'accounting-details');
       details.append(make('summary',tr(`已计入 ${adjustment.meals.length} 次放纵餐 · 力量完成 ${adjustment.strengthCompletedSets} 组 · 有氧跳过 ${adjustment.cardioSkips} 次`,`Included: ${adjustment.meals.length} extra/replacement meals · ${adjustment.strengthCompletedSets} strength sets completed · ${adjustment.cardioSkips} cardio skips`)));

@@ -388,12 +388,14 @@
       const values = el('div', 'visual-expenditure-values');
       values.append(el('span', '', `${tr('日均', 'Daily')} ${val(row, 2)} kcal`), el('span', '', `${tr('每周', 'Weekly')} ${val(row, 1)} kcal`));
       item.append(values);
+      if(row.dataset.planDaily) item.append(el('div','chart-plan-reference',`${tr('计划','Plan')} · ${tr('日均','Daily')} ${row.dataset.planDaily} kcal · ${tr('每周','Weekly')} ${row.dataset.planWeekly} kcal`));
       legend.append(item);
     }
     pie.style.background = incomplete ? 'var(--surface)' : `conic-gradient(${stops.join(', ')})`;
     pie.setAttribute('aria-label', descriptions.join(window.fitnessI18n?.language === 'en' ? '; ' : '；'));
     const totalLabel = el('div', 'visual-expenditure-total');
     totalLabel.append(el('span', '', tr('合计日均消耗', 'Total Daily Calories Burned')), el('strong', '', `${val(totalRow, 2)} kcal`), el('small', '', `${tr('每周', 'Weekly')} ${val(totalRow, 1)} kcal`));
+    if(window.fitnessAccounting?.actual) totalLabel.append(el('small','chart-plan-reference',`${tr('计划日均','Planned daily')} ${totalRow.dataset.planDaily} kcal`));
     plot.append(pie, totalLabel);
     chart.append(plot, legend);
     mount(tables[0], chart);
@@ -411,7 +413,8 @@
       ].map(macro => {
         const row = tables[1].querySelector(`[data-macro="${macro.key}"]`);
         const grams = number(row ? val(row, 1) : '0');
-        return { ...macro, grams, kcal: grams * macro.factor };
+        const planText=row?.dataset.planValue;
+        return { ...macro, grams, kcal: grams * macro.factor, plannedGrams:planText?number(planText):null };
       });
       const foodEnergy = number(val(tables[1].querySelector('[data-nutrient="energy"]'), 1));
       const macroEnergy = macros.reduce((sum, macro) => sum + macro.kcal, 0);
@@ -440,12 +443,17 @@
         const values = el('div', 'visual-expenditure-values');
         values.append(el('span', '', `${macro.grams.toFixed(1)} g / ${tr('天', 'day')}`), el('span', '', `${macro.kcal.toFixed(1)} kcal / ${tr('天', 'day')}`));
         item.append(nameLine, el('strong', 'visual-expenditure-percent', percent), values);
+        if(macro.plannedGrams!==null){
+          const plannedEnergy=number(tables[1].querySelector('[data-nutrient="energy"]')?.dataset.planValue || '0');
+          const share=plannedEnergy?`${(macro.plannedGrams*macro.factor/plannedEnergy*100).toFixed(1)}%`:'—';
+          item.append(el('div','chart-plan-reference',`${tr('计划','Plan')} · ${macro.plannedGrams.toFixed(1)} g · ${share}`));
+        }
         intakeLegend.append(item);
       }
       intakePie.style.background = `conic-gradient(${intakeStops.join(', ')})`;
       intakePie.setAttribute('aria-label', intakeDescriptions.join('; '));
       const intakeLabel = el('div', 'visual-expenditure-total');
-      intakeLabel.append(el('strong', '', tr('占总热量比例', 'Share of Total Calories')), el('small', '', tr('按4/4/9折算；纤维及标签取整可能使合计偏离100%', '4/4/9 estimates; fibre and label rounding can shift the total from 100%')));
+      intakeLabel.append(el('strong', '', window.fitnessAccounting?.actual?tr('实际估算占比','Estimated Actual Share'):tr('占总热量比例', 'Share of Total Calories')), el('small', '', tr('按4/4/9折算；纤维及标签取整可能使合计偏离100%', '4/4/9 estimates; fibre and label rounding can shift the total from 100%')));
       intakePlot.append(intakePie, intakeLabel);
       intake.append(intakePlot, intakeLegend);
       intakeHost.replaceWith(intake);
