@@ -74,129 +74,120 @@
   window.fitnessNutritionTargets = api;
   api.render = (table, {el, tr, en, val}) => {
     const rows = [...table.tBodies[0].rows].filter(row => row.dataset.nutrient);
-    const data = Object.fromEntries(rows.map(row => [row.dataset.nutrient, parse(val(row, 1))]));
-    const kcal = data.energy?.values[0];
+    const actualAvailable = window.fitnessAccounting?.actual === true;
+    const currentData = Object.fromEntries(rows.map(row => [row.dataset.nutrient, parse(val(row, 1))]));
+    const plannedData = Object.fromEntries(rows.map(row => [row.dataset.nutrient, parse(row.dataset.planValue || val(row, 1))]));
     let records = {};
     try {records = JSON.parse(document.getElementById('tracking-records')?.textContent || '{}');} catch (_) {}
-    const policies = targets({kcal, body: window.fitnessBodyMetrics, profile: records.profile, dailyBurn: window.fitnessEnergyBudget?.dailyBurn});
-    const grid = el('div', 'visual-card-grid visual-nutrient-grid');
-    const names = {best: tr('最佳', 'Best'), acceptable: tr('可接受', 'Acceptable'), adjust: tr('需调整', 'Adjust')};
-    const fmt = n => new Intl.NumberFormat(en ? 'en-CA' : 'zh-CN', {maximumFractionDigits: Math.abs(n) < 10 ? 2 : 1}).format(n);
-    const interval = (band, unit, scale = 1) => {
-      const lo = band.low * scale, hi = band.high * scale;
-      if (lo === 0 && Number.isFinite(hi)) return `${band.openHigh ? '<' : '≤'}${fmt(hi)} ${unit}`;
-      if (!Number.isFinite(hi)) return `≥${fmt(lo)} ${unit}`;
-      return `${fmt(lo)}–${band.openHigh ? '<' : ''}${fmt(hi)} ${unit}`;
+    const scopes = [
+      {id:'actual', label:tr('实际估算','Estimated actual'), data:actualAvailable ? currentData : {}, burn:window.fitnessEnergyBudget?.dailyBurn},
+      {id:'plan', label:tr('计划','Plan'), data:plannedData, burn:window.fitnessPlannedEnergyBudget?.dailyBurn ?? window.fitnessEnergyBudget?.dailyBurn}
+    ].map(scope => ({...scope, kcal:scope.data.energy?.values[0], policies:targets({kcal:scope.data.energy?.values[0], body:window.fitnessBodyMetrics, profile:records.profile, dailyBurn:scope.burn})}));
+    const grid = el('div','visual-card-grid visual-nutrient-grid');
+    const names = {best:tr('最佳','Best'),acceptable:tr('可接受','Acceptable'),adjust:tr('需调整','Adjust')};
+    const fmt = n => new Intl.NumberFormat(en?'en-CA':'zh-CN',{maximumFractionDigits:Math.abs(n)<10?2:1}).format(n);
+    const interval = (band,unit,scale=1) => {
+      const lo=band.low*scale,hi=band.high*scale;
+      if(lo===0&&Number.isFinite(hi))return `${band.openHigh?'<':'≤'}${fmt(hi)} ${unit}`;
+      if(!Number.isFinite(hi))return `≥${fmt(lo)} ${unit}`;
+      return `${fmt(lo)}–${band.openHigh?'<':''}${fmt(hi)} ${unit}`;
     };
-    const outside = (band, unit, scale = 1) => {
-      const parts = [];
-      if (band.low > 0) parts.push(`<${fmt(band.low * scale)} ${unit}`);
-      if (Number.isFinite(band.high)) parts.push(`${band.openHigh ? '≥' : '>'}${fmt(band.high * scale)} ${unit}`);
-      return parts.join(tr(' 或 ', ' or ')) || tr('未设上界；不建议为追求数值额外补充', 'No upper bound; do not supplement just to raise this value');
+    const outside = (band,unit,scale=1) => {
+      const parts=[];
+      if(band.low>0)parts.push(`<${fmt(band.low*scale)} ${unit}`);
+      if(Number.isFinite(band.high))parts.push(`${band.openHigh?'≥':'>'}${fmt(band.high*scale)} ${unit}`);
+      return parts.join(tr(' 或 ',' or '))||tr('未设上界；不建议为追求数值额外补充','No upper bound; do not supplement just to raise this value');
     };
-    const withShare = (text, ratio) => ratio ? `${text} · ${ratio}` : text;
-    for (const row of rows) {
-      const key = row.dataset.nutrient, own = policies[key];
-      if (!own) continue;
-      const proxy = own.proxy, policy = proxy ? policies[proxy] : own;
-      const current = data[key];
-      const compared = data[proxy || key];
-      const state = row.dataset.estimateIncomplete === 'true' ? null : classify(policy, compared?.values);
-      const card = el('article', 'visual-card visual-nutrient-card nutrient-tier-card');
-      card.dataset.nutrient = key;
-      if (state) card.dataset.tier = state;
-      const head = el('div', 'nutrient-card-heading');
-      head.append(el('h3', '', val(row, 0)), el('span', `nutrient-tier-badge tier-${state || 'pending'}`, state ? (proxy ? (key === 'sugar' ? tr('参考添加糖：', 'Added sugar: ') : tr('参考饱和脂肪：', 'Saturated fat: ')) : '') + names[state] : row.dataset.estimateIncomplete === 'true' ? tr('估计不完整', 'Incomplete estimate') : tr('待同步', 'Awaiting data')));
-      card.append(head);
-      const values=el('div',row.dataset.planValue?'nutrient-comparison-values':'');
-      const mainValue=el('div','nutrient-current-value');
-      if(row.dataset.planValue)mainValue.append(el('span','nutrient-value-label',tr('实际估算','Estimated actual')));
-      mainValue.append(el('strong', 'visual-metric-large', val(row, 1)));
-      if (current && own.factor && kcal>0) {
-        const [low, high] = current.values.map(v => fmt(v * own.factor / kcal * 100));
-        mainValue.append(el('span', 'nutrient-energy-share', `${low === high ? low : low + '–' + high}% ${tr('总热量', 'of total calories')}`));
+    const rangeText = (assessment,tier) => {
+      const {policy,compared,scope}=assessment;
+      if(!policy?.best||!compared)return null;
+      const scale=policy.factor&&scope.kcal>0?policy.factor/scope.kcal*100:null;
+      const join=(text,share)=>share?`${text} · ${share}`:text;
+      if(tier==='adjust')return join(outside(policy.acceptable,compared.unit),scale&&outside(policy.acceptable,'%',scale));
+      let band=policy[tier],prefix='';
+      if(tier==='acceptable') {
+        if(policy.best.low===0&&policy.acceptable.low===0)band=range(policy.best.high,policy.acceptable.high,policy.acceptable.openHigh);
+        else prefix=tr('最佳以外，','Outside Best, ');
       }
-      values.append(mainValue);
-      if(row.dataset.planValue){
-        const planValue=el('div','nutrient-planned-value');
-        planValue.append(el('span','nutrient-value-label',tr('计划','Plan')),el('strong','nutrient-plan-number',row.dataset.planValue));
-        const planned=parse(row.dataset.planValue);
-        const plannedKcal=parse(rows.find(r=>r.dataset.nutrient==='energy')?.dataset.planValue || '')?.values[0];
-        if(planned && own.factor && plannedKcal>0){
-          const shares=planned.values.map(v=>fmt(v*own.factor/plannedKcal*100));
-          planValue.append(el('span','nutrient-energy-share',`${shares[0]===shares[1]?shares[0]:shares.join('–')}% ${tr('总热量','of total calories')}`));
+      return prefix+join(interval(band,compared.unit),scale&&interval(band,'%',scale));
+    };
+    for(const row of rows) {
+      const key=row.dataset.nutrient;
+      const assessments=scopes.map(scope=>{
+        const own=scope.policies[key],proxy=own?.proxy,policy=scope.policies[proxy||key];
+        const current=scope.data[key],compared=scope.data[proxy||key];
+        const incomplete=scope.id==='actual'&&(!actualAvailable||row.dataset.estimateIncomplete==='true'||!compared);
+        return {scope,own,proxy,policy,current,compared,incomplete,state:incomplete?null:classify(policy,compared?.values)};
+      });
+      if(!assessments[1].own)continue;
+      const card=el('article','visual-card visual-nutrient-card nutrient-tier-card');
+      card.dataset.nutrient=key;
+      if(assessments[0].state)card.dataset.tier=assessments[0].state;
+      const head=el('div','nutrient-card-heading');head.append(el('h3','',val(row,0)));card.append(head);
+      const pair=el('div','nutrient-comparison-values');
+      const ceiling=Math.max(1,...assessments.map(a=>a.compared?.values[1]*1.15||0),...assessments.map(a=>a.policy?.best?(Number.isFinite(a.policy.acceptable.high)?a.policy.acceptable.high*1.15:a.policy.best.low*1.8):0));
+      const position=n=>Math.max(0,Math.min(100,n/ceiling*100));
+      for(const a of assessments){
+        const {scope,own,proxy,policy,current,compared,state,incomplete}=a;
+        const pane=el('div',scope.id==='actual'?'nutrient-current-value':'nutrient-planned-value');
+        pane.dataset.scope=scope.id;
+        if(state)pane.dataset.tier=state;
+        pane.append(el('span','nutrient-value-label',scope.label));
+        const text=scope.id==='actual'?(actualAvailable?val(row,1):'—'):(row.dataset.planValue||val(row,1));
+        pane.append(el('strong',scope.id==='actual'?'visual-metric-large':'nutrient-plan-number',text));
+        if(current&&own?.factor&&scope.kcal>0){
+          const shares=current.values.map(v=>fmt(v*own.factor/scope.kcal*100));
+          pane.append(el('span','nutrient-energy-share',`${shares[0]===shares[1]?shares[0]:shares.join('–')}% ${tr('总热量','of total calories')}`));
         }
-        values.append(planValue);
+        const badgeText=state?(proxy?(key==='sugar'?tr('参考添加糖：','Added sugar: '):tr('参考饱和脂肪：','Saturated fat: ')):'')+names[state]
+          :incomplete?(actualAvailable?tr('估计不完整','Incomplete estimate'):tr('暂无实际记录','Actual unavailable')):tr('待同步','Awaiting data');
+        pane.append(el('span',`nutrient-tier-badge tier-${state||'pending'}`,badgeText));
+        if(proxy&&compared&&!incomplete)pane.append(el('span','nutrient-proxy-value',(key==='sugar'?tr('添加糖 ','Added sugar '):tr('饱和脂肪 ','Saturated fat '))+compared.values.map(fmt).filter((v,i,a)=>!i||v!==a[0]).join('–')+' '+compared.unit));
+        const track=el('div',`visual-nutrient-track nutrient-tier-track${policy?.best&&compared&&!incomplete?'':' is-pending'}`);
+        track.setAttribute('aria-hidden','true');
+        if(policy?.best&&compared&&!incomplete){
+          for(const tier of ['acceptable','best']){
+            const band=policy[tier],zone=el('span',`nutrient-band tier-${tier}`);
+            zone.style.left=`${position(band.low)}%`;zone.style.width=`${position(band.high)-position(band.low)}%`;track.append(zone);
+          }
+          if(compared.values[0]!==compared.values[1]){
+            const band=el('span','visual-nutrient-value-range');band.style.left=`${position(compared.values[0])}%`;band.style.width=`${position(compared.values[1])-position(compared.values[0])}%`;track.append(band);
+          }
+          const marker=el('span','visual-nutrient-marker');marker.style.left=`${position((compared.values[0]+compared.values[1])/2)}%`;track.append(marker);
+        }
+        pane.append(track);pair.append(pane);
       }
-      card.append(values);
-      const bottom = el('div', 'visual-nutrient-bottom');
-      if (proxy) bottom.append(el('p', 'nutrient-rule-note', key === 'sugar'
-        ? tr('总糖不设独立上限；以下评价仅针对添加糖，不代表总糖达标。', 'No separate total-sugar limit. The rating below is for added sugar only.')
-        : tr('以下仅评价饱和脂肪；胆固醇需结合血脂，不能据此判断达标。', 'The rating below is for saturated fat only; cholesterol needs blood-lipid context.')));
-      if (policy?.best && compared && row.dataset.estimateIncomplete !== 'true') {
-        if (proxy) bottom.append(el('strong', 'nutrient-proxy-value', tr('关联指标：', 'Linked metric: ') + (key === 'sugar' ? tr('添加糖 ', 'Added sugar ') : tr('饱和脂肪 ', 'Saturated fat ')) + compared.values.map(fmt).filter((v, i, a) => i === 0 || v !== a[0]).join('–') + ' ' + compared.unit));
-        const track = el('div', 'visual-nutrient-track nutrient-tier-track');
-        track.setAttribute('aria-hidden', 'true');
-        const ceiling = Math.max(compared.values[1] * 1.15, Number.isFinite(policy.acceptable.high) ? policy.acceptable.high * 1.15 : policy.best.low * 1.8, 1);
-        const position = n => Math.max(0, Math.min(100, n / ceiling * 100));
-        for (const tier of ['acceptable', 'best']) {
-          const band = policy[tier];
-          const zone = el('span', `nutrient-band tier-${tier}`);
-          zone.style.left = `${position(band.low)}%`;
-          zone.style.width = `${position(band.high) - position(band.low)}%`;
-          track.append(zone);
-        }
-        const valueRange = el('span', 'visual-nutrient-value-range');
-        valueRange.style.left = `${position(compared.values[0])}%`;
-        valueRange.style.width = `${Math.max(0, position(compared.values[1]) - position(compared.values[0]))}%`;
-        if (compared.values[0] !== compared.values[1]) track.append(valueRange);
-        const marker = el('span', 'visual-nutrient-marker');
-        marker.style.left = `${position((compared.values[0] + compared.values[1]) / 2)}%`;
-        track.append(marker);
-        bottom.append(track);
-        const unit = compared.unit;
-        const scale = policy.factor ? policy.factor / kcal * 100 : null;
-        const labels = [
-          ['best', withShare(interval(policy.best, unit), scale && interval(policy.best, '%', scale))],
-          ['acceptable', tr('最佳以外，', 'Outside Best, ') + withShare(interval(policy.acceptable, unit), scale && interval(policy.acceptable, '%', scale))],
-          ['adjust', withShare(outside(policy.acceptable, unit), scale && outside(policy.acceptable, '%', scale))]
-        ];
-        // One-sided limits have a simpler, non-overlapping middle band.
-        if (policy.best.low === 0 && policy.acceptable.low === 0) {
-          const mid = range(policy.best.high, policy.acceptable.high, policy.acceptable.openHigh);
-          labels[1][1] = withShare(interval(mid, unit), scale && interval(mid, '%', scale));
-        }
-        const list = el('dl', 'nutrient-tier-ranges');
-        for (const [tier, text] of labels) {
-          const line = el('div', `nutrient-tier-line tier-${tier}${tier === state ? ' is-current' : ''}`);
-          line.append(el('dt', '', names[tier]), el('dd', '', text));
-          list.append(line);
-        }
-        bottom.append(list);
-        const notes = {
-          lean: tr('按最新去脂体重估算，取整至5 g；计划目标，非精确生理需求。', 'Estimated from latest fat-free mass, rounded to 5 g; a planning target.'),
-          weight: tr('暂缺体脂率，按最新体重估算。', 'Body fat unavailable; based on latest weight.'),
-          remainder: tr('先满足蛋白质，再按脂肪预算分配剩余热量。', 'Remaining calories after the protein and fat budgets.'),
-          deficit: tr('日均赤字：最佳300–500 kcal；可接受150–650 kcal。', 'Daily deficit: best 300–500 kcal; acceptable 150–650 kcal.'),
-          added: tr('按添加糖估算；不含完整水果中的天然糖。', 'Added-sugar estimate; excludes natural sugar in whole fruit.')
-        };
-        if (!proxy && notes[policy.basis]) bottom.append(el('small', 'nutrient-rule-note', notes[policy.basis]));
-      } else {
-        const pendingTrack = el('div', 'visual-nutrient-track nutrient-tier-track is-pending');
-        pendingTrack.setAttribute('aria-hidden', 'true');
-        bottom.append(pendingTrack);
-        bottom.append(el('span', 'nutrient-rule-note', row.dataset.estimateIncomplete === 'true'
-          ? tr('放纵餐该项尚无法可靠估计，实际值暂缺。', 'This extra meal nutrient cannot be reliably estimated; actual is unavailable.')
-          : policy?.pending === 'profile'
-          ? tr('等待私人资料中的年龄和性别。', 'Awaiting age and sex from your private profile.')
-          : policy?.pending === 'energy' ? tr('等待体重、个人资料和步数计算消耗。', 'Awaiting weight, profile and steps to estimate expenditure.')
-          : tr('等待最新有效体重；不会使用历史固定值代替。', 'Awaiting a valid latest weight; no fixed historical value is substituted.')));
+      card.append(pair);
+      const bottom=el('div','visual-nutrient-bottom');
+      const proxy=assessments[1].proxy;
+      if(proxy)bottom.append(el('p','nutrient-rule-note',key==='sugar'?tr('总糖不设独立上限；评价仅针对添加糖，不代表总糖达标。','No separate total-sugar limit. Ratings are for added sugar only.'):tr('仅评价饱和脂肪；胆固醇需结合血脂，不能据此判断达标。','Ratings are for saturated fat only; cholesterol needs blood-lipid context.')));
+      const list=el('dl','nutrient-tier-ranges');
+      for(const tier of ['best','acceptable','adjust']){
+        const texts=assessments.map(a=>rangeText(a,tier));
+        if(!texts.some(Boolean))continue;
+        const line=el('div',`nutrient-tier-line tier-${tier}`),description=el('dd');
+        line.append(el('dt','',names[tier]),description);
+        if(texts[0]===texts[1])description.append(el('span','',texts[0]));
+        else texts.forEach((text,index)=>{if(text)description.append(el('div','nutrient-scoped-range',`${scopes[index].label}: ${text}`));});
+        list.append(line);
       }
-      if (row.dataset.estimateNoteZh) bottom.append(el('small', 'nutrient-rule-note', tr(row.dataset.estimateNoteZh, row.dataset.estimateNoteEn || row.dataset.estimateNoteZh)));
-      card.append(bottom); grid.append(card);
+      bottom.append(list);
+      if(assessments[0].incomplete)bottom.append(el('small','nutrient-rule-note',actualAvailable?tr('实际估计不完整；未将缺失值当作零。','Actual estimate is incomplete; missing values are not treated as zero.'):tr('实际记录暂不可用，计划仍可查看。','Actual records are unavailable; the plan remains visible.')));
+      const notes={
+        lean:tr('按最新去脂体重估算，取整至5 g；计划目标，非精确生理需求。','Estimated from latest fat-free mass, rounded to 5 g; a planning target.'),
+        weight:tr('暂缺体脂率，按最新体重估算。','Body fat unavailable; based on latest weight.'),
+        remainder:tr('先满足蛋白质，再按脂肪预算分配剩余热量。','Remaining calories after the protein and fat budgets.'),
+        deficit:tr('日均赤字：最佳300–500 kcal；可接受150–650 kcal。','Daily deficit: best 300–500 kcal; acceptable 150–650 kcal.'),
+        added:tr('按添加糖估算；不含完整水果中的天然糖。','Added-sugar estimate; excludes natural sugar in whole fruit.')
+      };
+      const policy=assessments[1].policy;
+      if(!proxy&&notes[policy?.basis])bottom.append(el('small','nutrient-rule-note',notes[policy.basis]));
+      if(!policy?.best)bottom.append(el('small','nutrient-rule-note',policy?.pending==='profile'?tr('等待私人资料中的年龄和性别。','Awaiting age and sex from your private profile.'):policy?.pending==='energy'?tr('等待体重、个人资料和步数计算消耗。','Awaiting weight, profile and steps to estimate expenditure.'):tr('等待最新有效体重。','Awaiting a valid latest weight.')));
+      if(row.dataset.estimateNoteZh)bottom.append(el('small','nutrient-rule-note',tr(row.dataset.estimateNoteZh,row.dataset.estimateNoteEn||row.dataset.estimateNoteZh)));
+      card.append(bottom);grid.append(card);
     }
-    const shell = el('div', 'nutrition-targets');
-    shell.append(el('p', 'nutrition-targets-note', tr('按减脂保肌目标分档；是计划评价，不是缺乏或疾病诊断。', 'Bands reflect fat-loss and muscle-retention goals, not diagnoses.')), grid);
+    const shell=el('div','nutrition-targets');
+    shell.append(el('p','nutrition-targets-note',tr('计划与实际分别评价；按减脂保肌目标分档，不是缺乏或疾病诊断。','Plan and actual are rated separately for fat loss and muscle retention, not as diagnoses.')),grid);
     return shell;
   };
 })();
