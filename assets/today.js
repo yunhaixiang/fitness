@@ -102,8 +102,21 @@
     const cardioRow = cardioTable.tBodies[0].rows[day === 0 ? 6 : day - 1];
     const cardioActive = cardioRow?.dataset.cardio === 'active';
     const strengthActive = trainingDays.includes(day);
-    if (strengthActive || cardioActive) trainingRoot.append(element('p', 'today-training-time', label('17:30 · 晚饭前', '17:30 · Before Dinner')));
+    trainingRoot.hidden = !strengthActive && !cardioActive;
+    const trainingCard = (kind, title) => {
+      const card = element('section', 'today-panel today-training-card');
+      card.dataset.training = kind;
+      const heading = element('div', 'today-panel-heading');
+      const name = element('h3', '', title);
+      name.id = `today-${kind}-heading`;
+      heading.append(name);
+      card.setAttribute('aria-labelledby', name.id);
+      card.append(heading, element('p', 'today-training-time', label('17:30 · 晚饭前', '17:30 · Before Dinner')));
+      trainingRoot.append(card);
+      return card;
+    };
     if (cardioActive) {
+      const cardioCard = trainingCard('cardio', label('有氧', 'Cardio'));
       const plan = window.fitnessCardioPlan;
       const preferred = plan?.options.find(option => option.id === plan.preferredOption) || plan?.options[0];
       const options = preferred ? [preferred, ...plan.options.filter(option => option !== preferred)] : [];
@@ -142,12 +155,10 @@
       }
       const cardioLink = element('a', 'today-training-link', label('查看有氧计划', 'View Cardio Plans'));
       cardioLink.href = document.querySelector('.main-nav a[href$="/cardio/"]')?.href || 'cardio/';
-      trainingRoot.append(switcher, exercises, cardioLink);
+      cardioCard.append(switcher, exercises, cardioLink);
     }
-    if (!strengthActive) {
-      if (!cardioActive) trainingRoot.append(element('p', 'today-rest', label('今天休息', 'Rest Day')));
-      return;
-    }
+    if (!strengthActive) return;
+    const strengthCard = trainingCard('strength', label('力量训练', 'Strength Training'));
 
     const switcher = element('div', 'today-mode-switch');
     switcher.setAttribute('role', 'group');
@@ -162,7 +173,7 @@
       });
       switcher.append(button);
     }
-    trainingRoot.append(switcher);
+    strengthCard.append(switcher);
 
     const body = strengthTables[mode === 'gym' ? 1 : 0].tBodies[trainingDays.indexOf(day)];
     const exercises = element('ul', 'today-exercise-list');
@@ -190,7 +201,7 @@
       }
       exercises.append(item);
     }
-    trainingRoot.append(exercises);
+    strengthCard.append(exercises);
 
   }
 
