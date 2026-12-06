@@ -89,7 +89,6 @@
       let label=tr('计划','Plan'),value=fmt(planned[key],digits);
       if(isBalance){
         const state=display.balance(planned[key],digits).state;
-        label+=' · '+display.stateLabel(state);
         value=display.formatBalance(planned[key],digits);
         reference.dataset.energyBalance=state;
       }
