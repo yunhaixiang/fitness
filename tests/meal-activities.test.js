@@ -6,13 +6,13 @@ const source = fs.readFileSync(require.resolve('../assets/meal-activities.js'), 
 function node(tag) {
  return {tag, children:[], dataset:{}, append(...children){this.children.push(...children)}, setAttribute(){}};
 }
-for (const language of ['zh','en']) test(`Tuesday lunch thaw reminder appears in diet and overview (${language})`, () => {
+for (const language of ['zh','en']) test(`Tuesday 17:15–17:30 thaw reminder appears in diet and overview (${language})`, () => {
  const window = {fitnessI18n:{language}};
  window.fitnessMealPlan={urlFor:()=>'/fitness/'};
  const document = {createElement:node,createElementNS:(_,tag)=>node(tag),querySelector:()=>({href:'/fitness/strength/'})};
  vm.runInNewContext(source,{window,document});
  for (const compact of [false,true]) {
-  const root=node('main'); window.fitnessMealActivities.append(root,2,'lunch',compact);
+  const root=node('main'); window.fitnessMealActivities.append(root,2,'before-dinner',compact);
   assert.equal(root.children.filter(n=>n.dataset.activity==='thawing').length,1);
   const card=root.children.find(n=>n.dataset.activity==='thawing'); assert.equal(card.dataset.activity,'thawing');
   assert.ok(card.children.some(n=>n.className==='meal-activity-detail' && /冷藏|fridge/.test(n.textContent)));
