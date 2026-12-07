@@ -90,7 +90,7 @@
       const when = make('div', 'diet-meal-when');
       when.append(make('span', '', days[dayIndex]));
       top.append(when, make('strong', 'diet-meal-kcal', `${meal.kcal} kcal`));
-      card.append(top, make('h4', 'diet-meal-title', beverage ? (hasSnack ? (meal.time ? label('傍晚加餐', 'Evening Snack') : label('睡前加餐', 'Bedtime Snack')) : label('餐外饮品', 'Between-Meal Drinks')) : label('早餐', 'Breakfast')));
+      card.append(top, make('h4', 'diet-meal-title', beverage ? (hasSnack ? (meal.time ? label('晚上加餐', 'Evening Snack') : label('睡前加餐', 'Bedtime Snack')) : label('餐外饮品', 'Between-Meal Drinks')) : label('早餐', 'Breakfast')));
       const food = en ? meal.foodEn : meal.foodZh;
       if (meal.foodItems) {
         addIngredients(card, meal.foodItems.map(item => [item.emoji, item.emoji, en ? item.en : item.zh]));
@@ -140,11 +140,12 @@
           ['主食', 'Starch', value(row, 3)],
           ['蛋白质', 'Protein', value(row, 4)],
           ['蔬菜', 'Vegetables', value(row, 5)],
-          ['饮料', 'Drink', row.dataset.drink === 'sparkling-ice'
+          ['饮料', 'Drink', row.dataset.drinkZh ? label(row.dataset.drinkZh, row.dataset.drinkEn) : row.dataset.drink === 'sparkling-ice'
             ? label('Sparkling Ice 橙芒果味气泡水 251.5 mL', '251.5 mL Sparkling Ice Orange Mango')
             : row.dataset.drink === 'fuze'
             ? label('Fuze Tea 无糖冰茶 250 mL', '250 mL Fuze Tea Zero Sugar')
-            : label('Fresca 1罐（355 mL）', '1 can of Fresca (355 mL)')]
+            : label('Fresca 1罐（355 mL）', '1 can of Fresca (355 mL)')],
+          ...(row.dataset.extraDrinkZh ? [['饮料', 'Drink', label(row.dataset.extraDrinkZh, row.dataset.extraDrinkEn)]] : [])
         ]);
         const meal = nutrition[row.dataset.nutritionKey];
         if (meal) addNutrition(card, meal);

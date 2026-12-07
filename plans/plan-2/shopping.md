@@ -60,11 +60,29 @@ visual: true
 <td style="text-align: right;">1箱 / 周</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Fresca-Citrus-Soda-Pop-Fridge-Pack-Cans-355-mL-12-pack/10277189">$6.94</a></td>
 </tr>
-<tr data-price-id="8" data-weekly-cost="1.27" data-purchase-group="weekly">
-<td data-en="Sparkling Ice Orange Mango">Sparkling Ice 橙芒果味气泡水</td>
-<td><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Orange-Mango-503ml/6000190578527">Sparkling Ice Orange Mango</a><br>503 mL / 瓶</td>
-<td style="text-align: right;">1瓶 / 周</td>
+<tr data-price-id="8" data-weekly-cost="3.81" data-purchase-group="weekly" data-taxable="true">
+<td data-en="Sparkling Ice Orange Mango">Sparkling Ice 橙芒果气泡水</td>
+<td><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Orange-Mango-503ml/6000190578527">Sparkling Ice Orange Mango</a><br><span data-en="503 mL / Bottle">503 mL / 瓶</span></td>
+<td style="text-align: right;" data-en="3 Bottles / Week">3瓶 / 周</td>
 <td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Orange-Mango-503ml/6000190578527">$1.27</a></td>
+</tr>
+<tr data-price-id="ice-1" data-weekly-cost="3.81" data-purchase-group="weekly" data-taxable="true">
+<td data-en="Sparkling Ice Black Raspberry">Sparkling Ice 黑覆盆子气泡水</td>
+<td><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Black-Raspberry-Sparkling-Water/6000190578533">Sparkling Ice Black Raspberry</a><br><span data-en="503 mL / Bottle">503 mL / 瓶</span></td>
+<td style="text-align: right;" data-en="3 Bottles / Week">3瓶 / 周</td>
+<td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Black-Raspberry-Sparkling-Water/6000190578533">$1.27</a></td>
+</tr>
+<tr data-price-id="ice-2" data-weekly-cost="3.81" data-purchase-group="weekly" data-taxable="true">
+<td data-en="Sparkling Ice Kiwi Strawberry">Sparkling Ice 草莓猕猴桃气泡水</td>
+<td><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Kiwi-Strawberry-503ml/6000190578536">Sparkling Ice Kiwi Strawberry</a><br><span data-en="503 mL / Bottle">503 mL / 瓶</span></td>
+<td style="text-align: right;" data-en="3 Bottles / Week">3瓶 / 周</td>
+<td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Sparkling-Ice-Kiwi-Strawberry-503ml/6000190578536">$1.27</a></td>
+</tr>
+<tr data-price-id="bubly" data-weekly-cost="6.98" data-purchase-group="weekly" data-taxable="true">
+<td data-en="Bubly Cherry Sparkling Water">Bubly 樱桃味气泡水</td>
+<td><a href="https://www.walmart.ca/en/ip/Bubly-Cherry-Sparkling-Water-12-x355-mL-Cans/6000200112273">Bubly Cherry</a><br><span data-en="12 Cans × 355 mL / Case">12罐×355 mL / 箱</span></td>
+<td style="text-align: right;" data-en="1 Case / Week">1箱 / 周</td>
+<td style="text-align: right;"><a href="https://www.walmart.ca/en/ip/Bubly-Cherry-Sparkling-Water-12-x355-mL-Cans/6000200112273">$6.98</a></td>
 </tr>
 <tr data-price-id="9" data-weekly-cost="2.98" data-purchase-group="weekly"><td>土豆</td><td><a href="https://www.walmart.ca/en/ip/The-Little-Potato-Company-Fresh-Little-Potatoes-1-5lb-Little-Yellows-Fresh-yellow-potatoes/6000201597418">The Little Potato Company Little Yellows</a><br><span data-en="680 g / Bag">680 g / 袋</span></td><td data-en="1 Bag / Week; 340 g / Batch, 170 g / Meal">每周1袋；每次做饭340 g，每餐170 g</td><td><a href="https://www.walmart.ca/en/ip/The-Little-Potato-Company-Fresh-Little-Potatoes-1-5lb-Little-Yellows-Fresh-yellow-potatoes/6000201597418">$2.98</a></td></tr>
 <tr data-price-id="10" data-weekly-cost="2.74">
@@ -88,7 +106,7 @@ visual: true
 <tr data-price-id="14" data-weekly-cost="14.89" data-purchase-group="weekly">
 <td data-en="Fresh Fruit Tray">新鲜混合水果盘</td>
 <td><a href="https://www.metro.ca/en/online-grocery/aisles/fruits-vegetables/fresh-cut-fruits-vegetables/fresh-fruit-carousel/p/204900">Metro Fresh Fruit Carousel</a><br>1.4 kg / 盒</td>
-<td data-en="1 Tray / Week; Buy Saturday; Divide Across Sunday–Tuesday 20:00 Snacks (about 467 g Each)">每周1盒，周六购买；周日—周二20:00加餐均分，每次约467 g</td>
+<td data-en="1 Tray / Week; Buy Saturday; Divide Across Sunday–Tuesday 22:00 Snacks (about 467 g Each)">每周1盒，周六购买；周日—周二22:00加餐均分，每次约467 g</td>
 <td><a href="https://www.metro.ca/en/online-grocery/aisles/fruits-vegetables/fresh-cut-fruits-vegetables/fresh-fruit-carousel/p/204900">$14.89</a></td>
 </tr>
 <tr data-price-id="15" data-weekly-cost="3.88" data-purchase-group="weekly">
@@ -200,7 +218,7 @@ visual: true
 <td>每周合计</td>
 <td>—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">$159.22</td>
+<td style="text-align: right;">$176.36</td>
 </tr>
 </tbody>
 </table>

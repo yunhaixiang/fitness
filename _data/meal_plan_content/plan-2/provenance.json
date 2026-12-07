@@ -11,7 +11,7 @@
     "rice",
     "potato"
   ],
-  "aggregation": "Daily macros, reported minerals and energy are recomputed from the restored per-meal estimates to avoid historical rounding drift. Sodium adds 12 Fresca cans at 35 mg per can plus 10 mg from one weekly Sparkling Ice bottle. Potassium adds 60 mg from the Sparkling Ice bottle. Other historical micronutrient estimates are retained. The expenditure baseline is shared with Plan 1.",
+  "aggregation": "Daily nutrients are aggregated from meals and snacks. Snack nutrition includes seven Sparkling Ice bottles weekly. weeklyDrinkNutrition adds only lunch/dinner drinks: twelve Fresca cans (35 mg sodium each), two Sparkling Ice bottles (10 mg sodium and 60 mg potassium each), and twelve Bubly cans (zero labelled energy/minerals). Do not add snack drinks twice. Other historical micronutrient estimates retained.",
   "corrections": [
     "2026-11-10: User confirmed the original pasta protein is coho salmon, not haddock. Restore four 160 g salmon portions per week and their original seasonings by reversing the isolated substitution in commit 79283e9. Preserve subsequent unrelated meal edits. Weekly salmon: eight portions, four 320 g packs. Eggs: twelve consumed; two 18-count cartons per three weeks.",
     "2026-11-19: Remove mushrooms from all Plan 2 meals and their dedicated cooking task/oil. Pasta vegetables consist only of tomato in the existing 150 mL Catelli sauce per meal; no fresh tomato added. Spinach remains two 284 g bags weekly, one bag per batch, 142 g per potato meal. From each pasta/potato estimate subtract 56.75 g raw cremini mushrooms and 1/16 tsp olive oil using current nutrition_basis/micronutrient_basis composition; seasonings were not separately quantified. Reaggregate displayed daily nutrients and energy. Historical D/B12/iodine totals adjusted by the removed trace contributions; remaining historical uncertainty retained.",
@@ -51,7 +51,9 @@
     "2026-12-05: Increase current Plan2 dry spaghetti from100 to120 g per cooking batch, divided equally into two60 g meals (240 g weekly). Add10/85 of the existing Primo85 g label and matching micronutrient proxy per meal; reaggregate daily values from rounded meals. Trace iodine increment below displayed precision; vitamin D/B12/EPA+DHA unchanged. Shopping remains restock-as-needed with explicit weekly/batch quantities. Plan1 unchanged.",
     "2026-12-05: Rebuild current Plan2 ALA from ingredient-level ala_basis.json using USDA SR Legacy and FDC soy composition, actual portions and explicitly identified branded-food proxies. Daily1.578425 g (~1.58), including canola-based tempura residual omega3 estimated1.4 g per sandwich, never classified as EPA/DHA. Stored per-meal ALA and reusable recalculation script replace the earlier unknown marker. Add0.77 g ALA proxy to the existing8-wing extra meal so actual mode can apply the known dated adjustment. Other nutrients, food portions, calories and Plan1 unchanged.",
     "2026-12-06: Move all current-plan fruit from breakfast to a daily20:00 evening snack. Keep quantities, breakfast cereal/soy/supplements, meal times, exercise, and drinks unchanged. Split existing nutritional estimates without changing daily totals; split ALA recipes and weekly counts accordingly. Plan1 unchanged.",
-    "2026-12-06: Restore omitted magnesium200 mg to current-plan breakfast and shopping (existing120-capsule/$16.49/one-per-day budget,$0.96 weekly). Keep current plan without vitamin D or fish-oil supplements per user preference after dietary review; explicit active/excluded supplement list prevents accidental import from Plan1. Original restored snapshot predates these supplement additions, so do not subtract25 mcg D,0.9 g EPA/DHA,13 kcal or1.425 g fat from Plan2 totals. Rebuild food-only vitamin D and EPA/DHA from current ingredient quantities and existing reference composition, replacing accumulated historical estimates. Other nutrient and energy totals unchanged; alternate Plan1 preserved."
+    "2026-12-06: Restore omitted magnesium200 mg to current-plan breakfast and shopping (existing120-capsule/$16.49/one-per-day budget,$0.96 weekly). Keep current plan without vitamin D or fish-oil supplements per user preference after dietary review; explicit active/excluded supplement list prevents accidental import from Plan1. Original restored snapshot predates these supplement additions, so do not subtract25 mcg D,0.9 g EPA/DHA,13 kcal or1.425 g fat from Plan2 totals. Rebuild food-only vitamin D and EPA/DHA from current ingredient quantities and existing reference composition, replacing accumulated historical estimates. Other nutrient and energy totals unchanged; alternate Plan1 preserved.",
+    "2026-12-06: Add12 Bubly355 mL cans weekly alongside existing12 Fresca cans; Sunday lunch/dinner each gets one503 mL Sparkling Ice bottle and daily20:00 snack one, nine bottles total. Orange Mango, Black Raspberry and Kiwi Strawberry three bottles each. Ice$1.27/bottle, Bubly Cherry$6.98/case12 from Walmart product pages checked2026-12-06. Ice minerals use https://sparklingice.ca/faq/:10 mg sodium,60 mg potassium per503 mL. Additional weekly80 mg sodium and480 mg potassium; zero labelled energy delta. Plan1 unchanged.",
+    "2026-12-06: Move the current-plan fruit and Sparkling Ice snack from20:00 to22:00 at user request; quantities unchanged."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -388,8 +390,8 @@
     "stockServingReference": "https://voila.ca/products/knorr-instant-stock-mix-chicken-for-a-great-flavour-150-g/900852EA"
   },
   "weeklyDrinkNutrition": {
-    "sodium": 430,
-    "potassium": 60
+    "sodium": 440,
+    "potassium": 120
   },
   "broccoliAllocation": {
     "meal": "pasta",
@@ -917,9 +919,22 @@
   "fruitTiming": {
     "breakfastFraction": 0,
     "snackFraction": 1,
-    "snackTime": "20:00",
+    "snackTime": "22:00",
     "days": "every day",
     "quantitiesUnchanged": true,
     "nutritionAllocation": "Transfer fruit estimates using existing mixed-fruit and lateWeekFruitAllocation references; retain each period’s existing rounded breakfast-plus-fruit totals as residual breakfast estimates. This timing-only change does not reconcile historical differences between the two breakfast estimates. ALA is recalculated from ingredient recipes."
+  },
+  "beverageShopping": {
+    "checked_on": "2026-12-06",
+    "sparklingIceBottles": 9,
+    "bublyCans": 12,
+    "frescaCans": 12,
+    "sparklingIceFlavours": {
+      "Orange Mango": 3,
+      "Black Raspberry": 3,
+      "Kiwi Strawberry": 3
+    },
+    "sparklingIceUnitPriceCad": 1.27,
+    "bublyCasePriceCad": 6.98
   }
 }

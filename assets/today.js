@@ -21,7 +21,7 @@
       [/饺|dumpling/i,'🥟'], [/卷饼|wrap|tortilla/i,'🌯'], [/面包|bread/i,'🍞'], [/米饭|rice/i,'🍚'], [/土豆|potato/i,'🥔'],
       [/西葫芦|zucchini/i,'🥒'], [/菠菜|spinach/i,'🥬'], [/胡萝卜|carrot/i,'🥕'], [/豌豆|peas/i,'🫛'], [/鹰嘴豆|chickpea/i,'🫘'],
       [/豆奶|soy milk/i,'🥛'], [/kiwi|奇异果/i,'🥝'], [/水果|fruit/i,'🍇'], [/核桃|walnut/i,'🌰'], [/谷物|cereal/i,'🥣'],
-      [/Fresca|Sparkling Ice|Fuze|气泡水|冰茶/i,'🥤'], [/肌酸|维生素|镁|creatine|vitamin|magnesium|omega/i,'💊']
+      [/Fresca|Bubly|Sparkling Ice|Fuze|气泡水|冰茶/i,'🥤'], [/肌酸|维生素|镁|creatine|vitamin|magnesium|omega/i,'💊']
     ]) if (pattern.test(text)) return emoji;
     return '🍽️';
   }
@@ -85,14 +85,14 @@
     for (const [kind, zh, english] of [['lunch', '午餐', 'Lunch'], ['dinner', '晚餐', 'Dinner']]) {
       const row = rows.find((item) => cell(item, 2) === zh);
       if (!row) continue;
-      const drink = row.dataset.drink === 'sparkling-ice'
+      const drink = row.dataset.drinkZh ? label(row.dataset.drinkZh, row.dataset.drinkEn) : row.dataset.drink === 'sparkling-ice'
             ? label('Sparkling Ice 橙芒果味气泡水 251.5 mL', '251.5 mL Sparkling Ice Orange Mango')
             : row.dataset.drink === 'fuze' ? label('Fuze Tea 无糖冰茶 250 mL', '250 mL Fuze Tea Zero Sugar')
         : label('Fresca 1罐（355 mL）', '1 can of Fresca (355 mL)');
-      const food = [...[3, 4, 5].map((index) => (en && row.cells[index]?.dataset.en ? row.cells[index].dataset.en : translated(cell(row, index)))).filter(Boolean), drink].flatMap(text => splitFoods(text).map(text => ({text,emoji:foodEmoji(text)})));
+      const food = [...[3, 4, 5].map((index) => (en && row.cells[index]?.dataset.en ? row.cells[index].dataset.en : translated(cell(row, index)))).filter(Boolean), drink, ...(row.dataset.extraDrinkZh ? [label(row.dataset.extraDrinkZh, row.dataset.extraDrinkEn)] : [])].flatMap(text => splitFoods(text).map(text => ({text,emoji:foodEmoji(text)})));
       addMeal(kind, `${kind === 'lunch' ? '🍱' : '🍽️'} ${label(zh, english)}`, food, cell(row, 6));
     }
-    if (drink) addMeal('beverage', snack ? (drink.time ? label('🍎 傍晚加餐', '🍎 Evening Snack') : label('🌙 睡前加餐', '🌙 Bedtime Snack')) : label('🥛 餐外饮品', '🥛 Between-Meal Drinks'), drink.foodItems || (en ? drink.foodEn : drink.foodZh), drink.kcal);
+    if (drink) addMeal('beverage', snack ? (drink.time ? label('🍎 晚上加餐', '🍎 Evening Snack') : label('🌙 睡前加餐', '🌙 Bedtime Snack')) : label('🥛 餐外饮品', '🥛 Between-Meal Drinks'), drink.foodItems || (en ? drink.foodEn : drink.foodZh), drink.kcal);
   }
 
   function renderActivities(day) {

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 饮食
-description: 每周餐单、早餐与傍晚加餐
+description: 每周餐单、早餐与晚上加餐
 permalink: /plans/plan-2/diet/
 diet: true
 meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
@@ -14,9 +14,9 @@ meal_activities_script: /assets/meal-plans/plan-2/meal-activities.js
 <p>周日午餐前做饭，准备上1–上7；周三晚餐前做饭，准备下1–下7；周六下午购物。</p>
 <p>周日—周二早餐：{{ site.data.meal_plan_content['plan-2'].nutrition.meals.fruit_breakfast.foodZh }}。</p>
 <p>周三—周六早餐：{{ site.data.meal_plan_content['plan-2'].nutrition.meals.kiwi_breakfast.foodZh }}。</p>
-<p data-en="Lunch and Dinner Drinks: Split One 503 mL Bottle of Sparkling Ice Orange Mango Between the First Two Meals (251.5 mL Each); Have One 355 mL Can of Fresca with Each of the Other 12 Meals.">午晚餐饮料：前两餐（上1、上2）均分1瓶503 mL的Sparkling Ice橙芒果味气泡水，每餐251.5 mL；其余12餐每餐Fresca 1罐（355 mL）。</p>
-<p>周日—周二20:00加餐：{{ site.data.meal_plan_content['plan-2'].nutrition.meals.fruit_snack.foodZh }}。</p>
-<p>周三—周六20:00加餐：{{ site.data.meal_plan_content['plan-2'].nutrition.meals.kiwi_snack.foodZh }}。</p>
+<p data-en="Sunday Lunch and Dinner: One 503 mL Bottle of Sparkling Ice Each. Other 12 Meals: One 355 mL Can Each of Fresca and Bubly. Every Day at 22:00: One 503 mL Bottle of Sparkling Ice with Fruit. Weekly Sparkling Ice: Orange Mango, Black Raspberry and Kiwi Strawberry, Three Bottles Each.">周日午、晚餐：各1瓶Sparkling Ice（503 mL）。其余12餐：Fresca和Bubly各1罐（各355 mL）。每天22:00水果加餐：Sparkling Ice 1瓶（503 mL）。每周橙芒果、黑覆盆子、草莓猕猴桃各3瓶。</p>
+<p>周日—周二22:00加餐：{{ site.data.meal_plan_content['plan-2'].nutrition.meals.fruit_snack.foodZh }}。</p>
+<p>周三—周六22:00加餐：{{ site.data.meal_plan_content['plan-2'].nutrition.meals.kiwi_snack.foodZh }}。</p>
 </noscript>
 
 

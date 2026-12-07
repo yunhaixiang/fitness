@@ -27,7 +27,7 @@ for (const file of ['shopping.md', 'plans/plan-2/shopping.md']) {
     }
   });
 }
-test('Plan 2 uses whole little-potato bags and the same weekly drink as Plan 1', () => {
+test('Plan 2 uses whole little-potato bags and its expanded weekly drinks', () => {
   const shopping = read('plans/plan-2/shopping.md');
   assert.match(shopping, /The Little Potato Company Little Yellows/);
   assert.match(shopping, /data-price-id="9" data-weekly-cost="2.98" data-purchase-group="weekly"/);
@@ -35,5 +35,6 @@ test('Plan 2 uses whole little-potato bags and the same weekly drink as Plan 1',
   assert.match(read('plans/plan-2/cooking.md'), /Wash 340 g \(½ of a 680 g bag\)/);
   assert.doesNotMatch(shopping + read('plans/plan-2/diet.md'), /Fuze|Organic Yellow Potatoes/);
   const row = html => html.match(/<tr data-price-id="8"[\s\S]*?<\/tr>/)[0];
-  assert.equal(row(shopping), row(read('shopping.md')));
+  assert.match(row(shopping), /3 Bottles \/ Week/);
+  assert.match(shopping, /data-price-id="bubly" data-weekly-cost="6.98"/);
 });

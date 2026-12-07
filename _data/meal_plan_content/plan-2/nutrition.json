@@ -167,18 +167,23 @@
       "epaDha": "0.3453"
     },
     "fruit_snack": {
-      "label": "周日—周二20:00水果加餐",
+      "label": "周日—周二22:00水果加餐",
       "kind": "snack",
-      "time": "20:00",
+      "time": "22:00",
       "foodItems": [
         {
           "emoji": "🍓",
           "zh": "Metro混合水果盘约 467 g",
           "en": "Metro mixed fruit about 467 g"
+        },
+        {
+          "emoji": "🥤",
+          "zh": "Sparkling Ice 1瓶（503 mL；三种口味轮换）",
+          "en": "1 bottle of Sparkling Ice (503 mL; rotate three flavours)"
         }
       ],
-      "foodZh": "Metro混合水果盘约 467 g",
-      "foodEn": "Metro mixed fruit about 467 g",
+      "foodZh": "Metro混合水果盘约 467 g，Sparkling Ice 1瓶（503 mL；三种口味轮换）",
+      "foodEn": "Metro mixed fruit about 467 g, 1 bottle of Sparkling Ice (503 mL; rotate three flavours)",
       "kcal": "196",
       "protein": "2.6",
       "carbs": "47.2",
@@ -186,19 +191,19 @@
       "saturatedFat": "0.2",
       "fibre": "4.7",
       "sugar": "38.8",
-      "sodium": "23",
+      "sodium": "33",
       "cholesterol": "0",
       "calcium": "48",
       "iron": "1.2",
-      "potassium": "811",
+      "potassium": "871",
       "ala": "0.1605",
       "vitaminD": "0.0000",
       "epaDha": "0.0000"
     },
     "kiwi_snack": {
-      "label": "周三—周六20:00水果加餐",
+      "label": "周三—周六22:00水果加餐",
       "kind": "snack",
-      "time": "20:00",
+      "time": "22:00",
       "foodItems": [
         {
           "emoji": "🍊",
@@ -214,10 +219,15 @@
           "emoji": "🍇",
           "zh": "无籽绿葡萄约114 g（454 g盒装的¼）",
           "en": "About 114 g green seedless grapes (¼ of a 454 g pack)"
+        },
+        {
+          "emoji": "🥤",
+          "zh": "Sparkling Ice 1瓶（503 mL；三种口味轮换）",
+          "en": "1 bottle of Sparkling Ice (503 mL; rotate three flavours)"
         }
       ],
-      "foodZh": "小橘子¼袋（2 lb装；去皮果肉约170 g），猕猴桃1个，无籽绿葡萄约114 g（454 g盒装的¼）",
-      "foodEn": "¼ bag of mandarins (2 lb bag; about 170 g peeled flesh), 1 kiwi, About 114 g green seedless grapes (¼ of a 454 g pack)",
+      "foodZh": "小橘子¼袋（2 lb装；去皮果肉约170 g），猕猴桃1个，无籽绿葡萄约114 g（454 g盒装的¼），Sparkling Ice 1瓶（503 mL；三种口味轮换）",
+      "foodEn": "¼ bag of mandarins (2 lb bag; about 170 g peeled flesh), 1 kiwi, About 114 g green seedless grapes (¼ of a 454 g pack), 1 bottle of Sparkling Ice (503 mL; rotate three flavours)",
       "kcal": "220",
       "protein": "3.0",
       "carbs": "56.1",
@@ -225,11 +235,11 @@
       "saturatedFat": "0.2",
       "fibre": "5.2",
       "sugar": "45.6",
-      "sodium": "8",
+      "sodium": "18",
       "cholesterol": "0",
       "calcium": "88",
       "iron": "0.8",
-      "potassium": "756",
+      "potassium": "816",
       "ala": "0.0782",
       "vitaminD": "0.0000",
       "epaDha": "0.0000"

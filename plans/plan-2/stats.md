@@ -152,7 +152,7 @@ nutrition: true
 </tr>
 <tr data-nutrient="sodium">
 <td>钠</td>
-<td style="text-align: right;">2,366 mg</td>
+<td style="text-align: right;">2,378 mg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="calcium">
@@ -167,7 +167,7 @@ nutrition: true
 </tr>
 <tr data-nutrient="potassium">
 <td>钾</td>
-<td style="text-align: right;">4,277 mg</td>
+<td style="text-align: right;">4,346 mg</td>
 <td>—</td>
 </tr>
 <tr data-nutrient="vitaminD" data-estimate-note-zh="仅计算当前食物，不含鱼油或维生素D补剂；按参考成分估算，鱼种与烹调会影响实际值。" data-estimate-note-en="Current food only, excluding fish oil and vitamin D supplements; reference estimates vary with fish and cooking.">
