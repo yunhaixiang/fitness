@@ -6,7 +6,7 @@
     "weight": 25,
     "kind": "each",
     "support": false,
-    "min": 8,
+    "min": 9,
     "max": 12,
     "sets": 3,
     "unilateral": false
@@ -18,7 +18,7 @@
     "weight": 25,
     "kind": "each",
     "support": false,
-    "min": 10,
+    "min": 11,
     "max": 15,
     "sets": 3,
     "unilateral": false
@@ -66,7 +66,7 @@
     "weight": 0.0,
     "kind": "bodyweight",
     "support": false,
-    "min": 10,
+    "min": 12,
     "max": 15,
     "sets": 3,
     "unilateral": false
@@ -78,7 +78,7 @@
     "weight": 25,
     "kind": "dumbbell",
     "support": false,
-    "min": 10,
+    "min": 11,
     "max": 15,
     "sets": 3,
     "unilateral": false
@@ -126,7 +126,7 @@
     "weight": 25,
     "kind": "each",
     "support": false,
-    "min": 12,
+    "min": 14,
     "max": 20,
     "sets": 3,
     "unilateral": false
@@ -150,7 +150,7 @@
     "weight": 25,
     "kind": "dumbbell",
     "support": false,
-    "min": 8,
+    "min": 10,
     "max": 12,
     "sets": 3,
     "unilateral": true
