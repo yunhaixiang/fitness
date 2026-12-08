@@ -30,7 +30,7 @@
     "weight": 25,
     "kind": "each",
     "support": false,
-    "min": 6,
+    "min": 7,
     "max": 10,
     "sets": 3,
     "unilateral": false
@@ -114,7 +114,7 @@
     "weight": 0.0,
     "kind": "bodyweight",
     "support": false,
-    "min": 6,
+    "min": 7,
     "max": 10,
     "sets": 3,
     "unilateral": false
