@@ -960,3 +960,18 @@ html[lang="en"] .nutrient-tier-line{grid-template-columns:72px minmax(0,1fr)}
 .today-training-card .today-training-time{margin:5px 0 10px}
 
 @media(min-width:701px){.today-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}}
+
+/* One progression card per movement, with direct links from workout cards. */
+.training-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;align-items:start}
+.training-stats-exercise{min-width:0;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);scroll-margin-top:100px}
+.training-stats-exercise-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.training-stats-exercise-heading h3{margin:0;font-size:18px}
+.training-stats-badge{font-size:12px;color:var(--muted);padding:4px 8px;border:1px solid var(--line);border-radius:20px}
+.training-stats-badge.is-up{color:var(--accent)}
+.training-stats-exercise>p{font-size:13px;line-height:1.7;margin:6px 0;overflow-wrap:anywhere}
+.training-stats-exercise .training-stats-charts{grid-template-columns:minmax(0,1fr);gap:0}
+.training-stats-exercise.is-linked,.training-stats-exercise:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.training-stats-details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.training-stats-details>summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.training-statistics-link{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+@media(max-width:760px){.training-stats-grid{grid-template-columns:minmax(0,1fr)}.training-stats-exercise{padding:18px}}

@@ -119,7 +119,10 @@
     if(x.unilateral)set.append(el('small','training-hint',tr('次数按每侧填写，两侧做完后勾选。','Enter reps per side; check done after both sides.')));
     const saveStatus=el('span','training-save-status'),retry=el('button','',tr('重试保存','Retry save'));retry.type='button';retry.hidden=true;retry.addEventListener('click',()=>save(states.get(x.id)));
     const next=el('p','training-advice'),compare=el('p','training-comparison'),details=el('details','training-history'),summary=el('summary','',tr('最近8次记录','Last 8 recorded sessions')),historyList=el('div');details.open=demo;details.append(summary,historyList);
-    controls.append(last,set,saveStatus,retry,compare,next,details);card.append(controls);card.classList.add('has-training-log');
+    const statistics=el('a','training-statistics-link',tr('查看渐进超负荷 ↗','View progression ↗'));
+    statistics.href=`${document.body.dataset.baseurl||''}/tracker/?exercise=${encodeURIComponent(x.id)}#training-progress`;
+    statistics.setAttribute('aria-label',tr(`查看${x.name}的渐进超负荷统计`,`View progression for ${window.fitnessI18n?.translate(x.name)||x.name}`));
+    controls.append(last,set,saveStatus,retry,compare,next,details,statistics);card.append(controls);card.classList.add('has-training-log');
     const plannedWeight=card.querySelector('.visual-exercise-weight');plannedWeight.textContent=tr('计划参考：','Plan reference: ')+plannedWeight.textContent;
     card.querySelector('.visual-exercise-dose').textContent=tr(`目标：3组 × ${x.min}–${x.max}次`,`Target: 3 sets × ${x.min}–${x.max} reps`)+(x.unilateral?tr('／侧',' / side'):'');
     const v={card,set,last,inputs,w,legacy,save:saveStatus,retry,next,compare,historyList,oldBoxes};if(!views.has(x.id))views.set(x.id,[]);views.get(x.id).push(v);

@@ -51,11 +51,14 @@
  const names=x=>en?(root.fitnessI18n?.translate(x.name)||x.name):x.name;
  const states={up:tr('↑ 进步','↑ Improved'),stable:tr('→ 持平','→ Stable'),down:tr('↓ 回落','↓ Lower'),adjusted:tr('重量／次数调整','Load / reps trade-off'),insufficient:tr('待积累记录','More records needed')};
  const unit=x=>x.kind==='each'?tr('lb／每只','lb each'):x.kind==='plates'?tr('lb 配重片','lb plates'):x.kind==='machine'?tr('lb 器械刻度','lb machine setting'):'lb';
- let payload=null,plan='home',selected='',loading=false;
+ const requested=new URLSearchParams(location.search).get('exercise');
+ const target=Object.prototype.hasOwnProperty.call(catalog,requested)?catalog[requested]:null;
+ let payload=null,plan=target?.plan||'home',loading=false,focusPending=Boolean(target);
  const heading=el('h2',tr('渐进超负荷','Progressive Overload'));
  const controls=el('div',undefined,'training-stats-controls');
  const planSelect=el('select');planSelect.setAttribute('aria-label',tr('训练计划','Training plan'));
  for(const [value,label] of [['home',tr('在家','Home')],['gym',tr('健身馆','Gym')]]){const o=el('option',label);o.value=value;planSelect.append(o);}
+ planSelect.value=plan;
  const refresh=el('button',tr('刷新记录','Refresh records'),'small-button');refresh.type='button';
  const message=el('p',undefined,'training-stats-message');message.setAttribute('role','status');
  const content=el('div');controls.append(planSelect,refresh);host.append(heading,controls,message,content);
@@ -86,28 +89,35 @@
   const weekly=el('details');weekly.append(el('summary',tr('每周训练概览','Weekly training overview')));
   const table=el('table',undefined,'training-stats-table');const head=el('tr');for(const label of [tr('周一开始','Week starting Monday'),tr('训练日','Training days'),tr('完成组','Completed sets')])head.append(el('th',label));table.append(head);
   for(const week of [...report.weeks].reverse()){const row=el('tr');for(const v of [week.date,week.days,week.sets])row.append(el('td',String(v)));table.append(row);}weekly.append(table);content.append(weekly);
-  const selector=el('select');selector.setAttribute('aria-label',tr('查看动作','Select exercise'));selector.className='training-stats-select';
-  if(!report.movements.some(m=>m.exercise.id===selected))selected=(report.movements.find(m=>m.history.some(s=>s.count))||report.movements[0])?.exercise.id;
-  for(const m of report.movements){const opt=el('option',`${names(m.exercise)} · ${states[m.status]}`);opt.value=m.exercise.id;selector.append(opt);}selector.value=selected;
-  selector.addEventListener('change',()=>{selected=selector.value;render();});content.append(selector);
-  const movement=report.movements.find(m=>m.exercise.id===selected);if(!movement)return;
-  const {exercise,history,current,previous}=movement;
-  const summary=el('div',undefined,'training-stats-exercise');summary.append(el('h3',names(exercise)),el('strong',states[movement.status]));
-  if(current){
-   const weight=exercise.kind==='bodyweight'?tr('自重','Bodyweight'):exercise.support?tr('支撑重量不用于比较','Support weight excluded from comparison'):`${current.weight} ${unit(exercise)}`;
-   summary.append(el('p',`${current.entry.date} · ${weight} · ${current.sets.map(s=>s.reps).join(' / ')} ${tr('次','reps')}`));
-   if(previous)summary.append(el('p',tr('上次完整记录：','Previous complete session: ')+`${previous.entry.date} · ${exercise.kind==='bodyweight'||exercise.support?'':previous.weight+' '+unit(exercise)+' · '}${previous.sets.map(s=>s.reps).join(' / ')} ${tr('次','reps')}`));
-  }else summary.append(el('p',tr('还没有完整三组记录。','No full three-set session yet.')));
-  const charts=el('div',undefined,'training-stats-charts');
-  if(exercise.kind!=='bodyweight'&&!exercise.support)charts.append(chart(movement.completed,'weight',tr('完整训练的重量 · ','Load in complete sessions · ')+unit(exercise)));
-  charts.append(chart(movement.completed,'reps',tr('完整训练的三组总次数','Total reps across three completed sets')));summary.append(charts);
-  const historyTable=el('table',undefined,'training-stats-table');const h=el('tr');for(const label of [tr('日期','Date'),tr('重量','Load'),tr('三组次数','Three sets')])h.append(el('th',label));historyTable.append(h);
-  for(const s of [...history].reverse()){
-   const row=el('tr');const weights=exercise.kind==='bodyweight'?tr('自重','Bodyweight'):s.uniform?`${s.weight} ${unit(exercise)}`:s.count?tr('逐组不同','Mixed loads'):'—';
-   const reps=(s.entry.sets||[]).map(set=>valid(set)?`${set.reps}${!s.uniform&&exercise.kind!=='bodyweight'?' @ '+set.weight+' lb':''}`:set.state==='skip'?tr('跳过','Skip'):'—').join(' / ');
-   row.append(el('td',s.entry.date),el('td',weights),el('td',reps));historyTable.append(row);
+  const grid=el('div',undefined,'training-stats-grid');content.append(grid);
+  for(const movement of report.movements){
+   const {exercise,history,current,previous}=movement;
+   const summary=el('article',undefined,'training-stats-exercise');summary.id='progress-'+exercise.id;summary.dataset.exerciseId=exercise.id;summary.tabIndex=-1;
+   const title=el('h3',names(exercise));title.id=summary.id+'-title';summary.setAttribute('aria-labelledby',title.id);
+   const header=el('div',undefined,'training-stats-exercise-heading');header.append(title,el('span',states[movement.status],'training-stats-badge is-'+movement.status));summary.append(header);
+   if(current){
+    const weight=exercise.kind==='bodyweight'?tr('自重','Bodyweight'):exercise.support?tr('支撑重量不用于比较','Support weight excluded from comparison'):`${current.weight} ${unit(exercise)}`;
+    summary.append(el('p',tr('最近完整记录：','Latest complete session: ')+`${current.entry.date} · ${weight} · ${current.sets.map(s=>s.reps).join(' / ')} ${tr('次','reps')}`));
+    if(previous)summary.append(el('p',tr('上次完整记录：','Previous complete session: ')+`${previous.entry.date} · ${exercise.kind==='bodyweight'||exercise.support?'':previous.weight+' '+unit(exercise)+' · '}${previous.sets.map(s=>s.reps).join(' / ')} ${tr('次','reps')}`));
+   }else summary.append(el('p',tr('还没有完整三组记录。','No full three-set session yet.')));
+   if(movement.completed.length){
+   const charts=el('div',undefined,'training-stats-charts');
+   if(exercise.kind!=='bodyweight'&&!exercise.support)charts.append(chart(movement.completed,'weight',tr('完整训练的重量 · ','Load in complete sessions · ')+unit(exercise)));
+   charts.append(chart(movement.completed,'reps',tr('完整训练的三组总次数','Total reps across three completed sets')));summary.append(charts);
+   }
+   const historyTable=el('table',undefined,'training-stats-table');const h=el('tr');for(const label of [tr('日期','Date'),tr('重量','Load'),tr('三组次数','Three sets')])h.append(el('th',label));historyTable.append(h);
+   for(const s of [...history].reverse()){
+    const row=el('tr');const weights=exercise.kind==='bodyweight'?tr('自重','Bodyweight'):s.uniform?`${s.weight} ${unit(exercise)}`:s.count?tr('逐组不同','Mixed loads'):'—';
+    const reps=(s.entry.sets||[]).map(set=>valid(set)?`${set.reps}${!s.uniform&&exercise.kind!=='bodyweight'?' @ '+set.weight+' lb':''}`:set.state==='skip'?tr('跳过','Skip'):'—').join(' / ');
+    row.append(el('td',s.entry.date),el('td',weights),el('td',reps));historyTable.append(row);
+   }
+   const scroll=el('div',undefined,'training-stats-history');scroll.append(historyTable);
+   const details=el('details',undefined,'training-stats-details');details.append(el('summary',tr('历史记录','Session history')+` · ${history.length}`),scroll);summary.append(details);grid.append(summary);
   }
-  const scroll=el('div',undefined,'training-stats-history');scroll.append(historyTable);summary.append(scroll);content.append(summary);
+  if(focusPending){
+   const card=document.getElementById('progress-'+target.id);
+   if(card){card.classList.add('is-linked');requestAnimationFrame(()=>{card.scrollIntoView({block:'start'});card.focus({preventScroll:true});});focusPending=false;}
+  }
   content.append(el('p',tr('自重变化、动作幅度和动作质量未量化；这些是训练表现记录，不直接代表肌肉增长。','Bodyweight changes, range of motion and technique are not quantified. These track training performance, not muscle growth.'),'training-stats-note'));
  }
  async function load(){
@@ -122,7 +132,7 @@
    if(payload)message.textContent+=tr(' 下方保留上次读取的数据。',' Previously loaded data remains below.');
   }finally{loading=false;refresh.disabled=false;}
  }
- planSelect.addEventListener('change',()=>{plan=planSelect.value;selected='';render();});refresh.addEventListener('click',load);
+ planSelect.addEventListener('change',()=>{plan=planSelect.value;focusPending=false;render();});refresh.addEventListener('click',load);
  document.querySelector('[data-tab="trainingProgress"]')?.addEventListener('click',()=>{if(!payload)load();});
  if(location.hash==='#training-progress')load();
 })(typeof window==='undefined'?globalThis:window);
