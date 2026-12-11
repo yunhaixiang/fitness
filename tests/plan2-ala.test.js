@@ -42,7 +42,7 @@ test('ALA actual view includes extra wings once and stops adding them outside th
 test('ALA rebuild is deterministic without changing calories, fat or other nutrients',()=>{
  // In-memory calculation only: test never rewrites the working tree.
  const result=JSON.parse(execFileSync('python3',['-B','-c',"import importlib.util,json; s=importlib.util.spec_from_file_location('ala','scripts/recalculate-plan2-ala.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); b,v,d=m.calculate(); print(json.dumps({'meals':v,'daily':d}))"],{encoding:'utf8'}));
- assert.ok(Math.abs(result.daily-1.5784250789282406)<1e-12);
+ assert.ok(Math.abs(result.daily-1.5738563074996692)<1e-12);
  assert.equal(+data.meals.pasta.kcal,756);
  assert.equal(+data.meals.pasta.fat,26.3);
 });

@@ -56,18 +56,18 @@
       "label": "周三—周六早餐",
       "foodZh": "高纤维谷物早餐 35 g，无糖豆奶 270 mL，一水肌酸 5 g，甘氨酸镁 200 mg",
       "foodEn": "High-fibre cereal 35 g, Unsweetened soy milk 270 mL, Creatine monohydrate 5 g, Magnesium bisglycinate 200 mg",
-      "kcal": "171",
+      "kcal": "191",
       "protein": "11.1",
-      "fat": "5.7",
-      "saturatedFat": "0.6",
-      "carbs": "31.2",
-      "fibre": "19.3",
-      "sugar": "-4.4",
+      "fat": "5.4",
+      "saturatedFat": "0.7",
+      "carbs": "36.8",
+      "fibre": "17.4",
+      "sugar": "3.3",
       "cholesterol": "0",
       "sodium": "221",
-      "calcium": "484",
-      "iron": "6.0",
-      "potassium": "417",
+      "calcium": "467",
+      "iron": "5.8",
+      "potassium": "451",
       "foodItems": [
         {
           "emoji": "🥣",
@@ -206,19 +206,9 @@
       "time": "22:00",
       "foodItems": [
         {
-          "emoji": "🍊",
-          "zh": "小橘子¼袋（2 lb装；去皮果肉约170 g）",
-          "en": "¼ bag of mandarins (2 lb bag; about 170 g peeled flesh)"
-        },
-        {
           "emoji": "🥝",
-          "zh": "猕猴桃1个",
-          "en": "1 kiwi"
-        },
-        {
-          "emoji": "🍇",
-          "zh": "无籽绿葡萄约114 g（454 g盒装的¼）",
-          "en": "About 114 g green seedless grapes (¼ of a 454 g pack)"
+          "zh": "猕猴桃2个",
+          "en": "2 kiwis"
         },
         {
           "emoji": "🥤",
@@ -226,21 +216,21 @@
           "en": "1 bottle of Sparkling Ice (503 mL; rotate three flavours)"
         }
       ],
-      "foodZh": "小橘子¼袋（2 lb装；去皮果肉约170 g），猕猴桃1个，无籽绿葡萄约114 g（454 g盒装的¼），Sparkling Ice 1瓶（503 mL；三种口味轮换）",
-      "foodEn": "¼ bag of mandarins (2 lb bag; about 170 g peeled flesh), 1 kiwi, About 114 g green seedless grapes (¼ of a 454 g pack), 1 bottle of Sparkling Ice (503 mL; rotate three flavours)",
-      "kcal": "220",
-      "protein": "3.0",
-      "carbs": "56.1",
-      "fat": "0.9",
-      "saturatedFat": "0.2",
-      "fibre": "5.2",
-      "sugar": "45.6",
-      "sodium": "18",
+      "foodZh": "猕猴桃2个，Sparkling Ice 1瓶（503 mL；三种口味轮换）",
+      "foodEn": "2 kiwis, 1 bottle of Sparkling Ice (503 mL; rotate three flavours)",
+      "kcal": "103",
+      "protein": "1.7",
+      "carbs": "25.8",
+      "fat": "0.5",
+      "saturatedFat": "0.1",
+      "fibre": "2.3",
+      "sugar": "20.1",
+      "sodium": "15",
       "cholesterol": "0",
-      "calcium": "88",
-      "iron": "0.8",
-      "potassium": "816",
-      "ala": "0.0782",
+      "calcium": "28",
+      "iron": "0.3",
+      "potassium": "574",
+      "ala": "0.0702",
       "vitaminD": "0.0000",
       "epaDha": "0.0000"
     }

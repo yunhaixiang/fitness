@@ -53,7 +53,8 @@
     "2026-12-06: Move all current-plan fruit from breakfast to a daily20:00 evening snack. Keep quantities, breakfast cereal/soy/supplements, meal times, exercise, and drinks unchanged. Split existing nutritional estimates without changing daily totals; split ALA recipes and weekly counts accordingly. Plan1 unchanged.",
     "2026-12-06: Restore omitted magnesium200 mg to current-plan breakfast and shopping (existing120-capsule/$16.49/one-per-day budget,$0.96 weekly). Keep current plan without vitamin D or fish-oil supplements per user preference after dietary review; explicit active/excluded supplement list prevents accidental import from Plan1. Original restored snapshot predates these supplement additions, so do not subtract25 mcg D,0.9 g EPA/DHA,13 kcal or1.425 g fat from Plan2 totals. Rebuild food-only vitamin D and EPA/DHA from current ingredient quantities and existing reference composition, replacing accumulated historical estimates. Other nutrient and energy totals unchanged; alternate Plan1 preserved.",
     "2026-12-06: Add12 Bubly355 mL cans weekly alongside existing12 Fresca cans; Sunday lunch/dinner each gets one503 mL Sparkling Ice bottle and daily20:00 snack one, nine bottles total. Orange Mango, Black Raspberry and Kiwi Strawberry three bottles each. Ice$1.27/bottle, Bubly Cherry$6.98/case12 from Walmart product pages checked2026-12-06. Ice minerals use https://sparklingice.ca/faq/:10 mg sodium,60 mg potassium per503 mL. Additional weekly80 mg sodium and480 mg potassium; zero labelled energy delta. Plan1 unchanged.",
-    "2026-12-06: Move the current-plan fruit and Sparkling Ice snack from20:00 to22:00 at user request; quantities unchanged."
+    "2026-12-06: Move the current-plan fruit and Sparkling Ice snack from20:00 to22:00 at user request; quantities unchanged.",
+    "2026-12-11: Current Plan2 late-week fruit restored to eight kiwis weekly, two each Wednesday–Saturday at22:00. Remove mandarins and grapes from current recipes/shopping. Restore907 g SunGold box at prior user-confirmed CAD10.87. Use existing81.63 g edible/kiwi SunGold proxy, retain snack drink minerals and all other drinks. Align identical late-week breakfast with early-week breakfast estimates, removing historical negative sugar residual. Reaggregate macros/minerals, energy, ALA and shopping totals. Plan1 retained."
   ],
   "removedMushroomPerMeal": {
     "kcal": 14.985,
@@ -922,7 +923,7 @@
     "snackTime": "22:00",
     "days": "every day",
     "quantitiesUnchanged": true,
-    "nutritionAllocation": "Transfer fruit estimates using existing mixed-fruit and lateWeekFruitAllocation references; retain each period’s existing rounded breakfast-plus-fruit totals as residual breakfast estimates. This timing-only change does not reconcile historical differences between the two breakfast estimates. ALA is recalculated from ingredient recipes."
+    "nutritionAllocation": "Fruit estimated separately from breakfast; late-week snack is two kiwis plus one Sparkling Ice. Both identical breakfasts use the same existing early-week breakfast estimate; historical residual discrepancy corrected on 2026-12-11."
   },
   "beverageShopping": {
     "checked_on": "2026-12-06",
@@ -936,5 +937,34 @@
     },
     "sparklingIceUnitPriceCad": 1.27,
     "bublyCasePriceCad": 6.98
+  },
+  "currentLateWeekFruit": {
+    "updated": "2026-12-11",
+    "days": "Wednesday–Saturday",
+    "kiwisPerDay": 2,
+    "kiwisPerWeek": 8,
+    "time": "22:00",
+    "packageGrams": 907,
+    "priceCad": 10.87,
+    "priceBasis": "Previously user-confirmed 907 g box price; eight fruit is the planning count, not a pack guarantee.",
+    "edibleGramsEach": 81.63,
+    "nutritionPer100g": {
+      "kcal": 63,
+      "protein": 1.02,
+      "carbs": 15.79,
+      "fat": 0.28,
+      "saturatedFat": 0.065,
+      "fibre": 1.4,
+      "sugar": 12.3,
+      "sodium": 3,
+      "cholesterol": 0,
+      "epaDha": 0,
+      "calcium": 17,
+      "iron": 0.21,
+      "potassium": 315,
+      "vitaminD": 0.0,
+      "vitaminB12": 0.0,
+      "iodine": 0.3
+    }
   }
 }
